@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {WasherHeroImage} from "@/components/WasherHeroImage";
 import Link from "next/link";
 import {Phone,ShieldCheck,Home,ArrowRight,AlertTriangle,MapPin,Wrench,Check,ChevronRight,CircleDollarSign,Settings2,HeartHandshake} from "lucide-react";
 import {phone,phoneDisplay} from "@/lib/catalog";
@@ -13,7 +14,7 @@ const faq=[["Можно ли отремонтировать машину на д
 export default function Page(){const schema={"@context":"https://schema.org","@graph":[{"@type":"Service",name:"Ремонт стиральных машин в Гродно",url:absoluteUrl(path),provider:{"@type":"Organization",name:"Codera",telephone:phone,url:absoluteUrl("/")},areaServed:{"@type":"City",name:"Гродно",containedInPlace:{"@type":"Country",name:"Беларусь"}}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Главная",item:absoluteUrl("/")},{"@type":"ListItem",position:2,name:"Ремонт стиральных машин в Гродно",item:absoluteUrl(path)}]}]};return <div className="washer-page coffee-page washer-service"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
 <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Стоимость</a><a href="#warranty">Гарантия</a><a href="#faq">Вопросы</a></nav><details className="codera-mobile-menu"><summary aria-label="Открыть меню">☰</summary><div><a href="#problems">Неисправности</a><a href="#brands">Производители</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Цены</a><a href="#warranty">Гарантия</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></div></details><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
  <main>
- <section className="hero washer-shared-hero"><div className="container">
+ <section className="hero washer-shared-hero"><div className="washer-hero-art" aria-hidden="true"><WasherHeroImage/></div><div className="container">
  <div className="crumbs"><Link href="/">Главная</Link><ChevronRight size={13}/><span>Гродно</span><ChevronRight size={13}/><span>Ремонт стиральных машин</span></div>
  <div className="hero-grid">
   <div className="hero-copy">
