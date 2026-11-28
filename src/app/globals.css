@@ -567,3 +567,36 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .brand-logo-card .brand-logo-image[src$="logo-1.png"]{filter:none!important;height:29px!important;max-height:29px!important}
 @media(min-width:1151px){.coffee-page .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.coffee-page .case-grid{grid-template-columns:1fr!important}.coffee-page .case-solution{padding:10px 12px}.coffee-page .brand-logo-card .brand-logo-image[src$="logo-1.png"]{height:25px!important;max-height:25px!important}}
+
+/* Compact, server-rendered diagnostic library. Native details work without JS. */
+.coffee-page .compact-fault-grid,.coffee-page .error-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
+.coffee-page .compact-fault,.coffee-page .error-brand{min-width:0;border:1px solid #393939;border-radius:10px;background:#232323;overflow:hidden}
+.coffee-page .compact-fault summary,.coffee-page .error-brand summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px;min-height:60px}
+.coffee-page .compact-fault summary::-webkit-details-marker,.coffee-page .error-brand summary::-webkit-details-marker{display:none}
+.coffee-page .compact-fault summary:focus-visible,.coffee-page .error-brand summary:focus-visible{outline:2px solid #ff9027;outline-offset:-3px}
+.coffee-page .compact-fault summary strong,.coffee-page .error-brand summary strong{font-size:14px;line-height:1.35;flex:1}
+.coffee-page .fault-no{font-size:11px;font-weight:800;color:#ff9b3f;background:#392919;padding:7px;border-radius:6px;flex-shrink:0}
+.coffee-page .fault-plus{margin-left:auto;flex-shrink:0;color:#f28b28;font-size:22px;line-height:1;transition:transform .15s}
+.coffee-page details[open]>summary>.fault-plus{transform:rotate(45deg)}
+.coffee-page .fault-body{padding:0 12px 12px;color:#e3e3e3;font-size:13px;line-height:1.6}
+.coffee-page .fault-body p{margin:9px 0 0}
+.coffee-page .fault-body b{color:#ffad60}
+.coffee-page .brand-error-section{padding-top:35px;padding-bottom:35px}
+.coffee-page .error-brand{background:#fff;border-color:#ddd;color:#191919}
+.coffee-page .error-brand summary{min-height:64px;padding:9px 11px}
+.coffee-page .error-brand summary>span:nth-child(2){flex:1;min-width:0}
+.coffee-page .error-brand summary strong,.coffee-page .error-brand summary small{display:block}
+.coffee-page .error-brand summary small{color:#626262;font-size:10px;line-height:1.4;margin-top:3px}
+.coffee-page .error-brand-logo{display:flex;align-items:center;justify-content:center;width:55px;min-width:55px;height:34px;background:#242424;border-radius:5px;padding:6px}
+.coffee-page .error-brand-logo .brand-logo-image{display:block!important;position:static!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important}
+.coffee-page .error-brand-logo .brand-logo-fallback{font-size:9px;color:#fff}
+.coffee-page .error-brand-body{padding:0 12px 12px}
+.coffee-page .error-entry{padding:12px 0;border-top:1px solid #e6e6e6}
+.coffee-page .error-entry h3{font-size:14px;margin:0 0 6px;color:#9b490d;overflow-wrap:anywhere}
+.coffee-page .error-entry p{font-size:12px;line-height:1.6;margin:5px 0;color:#333}
+.coffee-page .error-source,.coffee-page .error-contact{display:block;font-size:12px;line-height:1.5;color:#93470c;text-decoration:underline;margin-top:9px;overflow-wrap:anywhere}
+.coffee-page .error-contact{font-weight:700;display:flex;align-items:center;gap:5px}
+.coffee-page .error-safety{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:#694423;margin:16px 0 0}
+.coffee-page .error-safety svg{flex-shrink:0}
+@media(max-width:950px){.coffee-page .compact-fault-grid,.coffee-page .error-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.coffee-page .compact-fault-grid,.coffee-page .error-brand-grid{grid-template-columns:1fr}.coffee-page .compact-fault summary,.coffee-page .error-brand summary{min-height:54px}.coffee-page .brand-error-section{padding-top:26px;padding-bottom:26px}}
