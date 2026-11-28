@@ -89,13 +89,6 @@ export const coffeeBrandErrors = [
         "model": "Автоматические модели с цифровыми кодами"
       },
       {
-        "code": "E11 / E19",
-        "meaning": "Температурные условия могут мешать запуску.",
-        "action": "Дать прибору естественно достичь комнатной температуры; при повторении обратиться в сервис.",
-        "source": "https://dev.usa.philips.com/c-t/XC000004106/i-see-an-error-code-on-my-philips-espresso-machine",
-        "model": "Автоматические модели с цифровыми кодами"
-      },
-      {
         "code": "E14",
         "meaning": "Перегрев машины.",
         "action": "Выключить и дать остыть; при повторении проверить систему нагрева.",
@@ -127,6 +120,20 @@ export const coffeeBrandErrors = [
         "code": "E22 · Автоматические модели",
         "meaning": "Код требует сервисного обращения.",
         "action": "Передать модель и код специалисту.",
+        "source": "https://www.philips.co.za/c-t/XC000004106/i-see-an-error-code-on-my-philips-espresso-machine",
+        "model": "Автоматические модели"
+      },
+      {
+        "code": "E11 · Автоматические модели",
+        "meaning": "Для моделей из публичной справки: требуется температурная адаптация.",
+        "action": "Дать прибору естественно прогреться.",
+        "source": "https://www.philips.co.za/c-t/XC000004106/i-see-an-error-code-on-my-philips-espresso-machine",
+        "model": "Автоматические модели"
+      },
+      {
+        "code": "E19 · Автоматические модели",
+        "meaning": "Для моделей из публичной справки: требуется температурная адаптация.",
+        "action": "При повторении уточнить сервисную платформу.",
         "source": "https://www.philips.co.za/c-t/XC000004106/i-see-an-error-code-on-my-philips-espresso-machine",
         "model": "Автоматические модели"
       }
@@ -304,6 +311,62 @@ export const coffeeBrandErrors = [
         "action": "Промыть и установить блок, закрыть дверцу.",
         "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages",
         "model": "EQ.500 / EQ.6 plus"
+      },
+      {
+        "code": "Please restart appliance · EQ.500",
+        "meaning": "Загрязнение или блокировка заварочного блока либо общий сбой.",
+        "action": "Перезапустить по инструкции, очистить доступный блок; при повторении проверить привод.",
+        "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages-eq500",
+        "model": "EQ.500"
+      },
+      {
+        "code": "Close · EQ.500",
+        "meaning": "Дверца не распознана или машина перегрета.",
+        "action": "Проверить закрытие и дать остыть.",
+        "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages-eq500",
+        "model": "EQ.500"
+      },
+      {
+        "code": "Please empty drip tray and reinsert · EQ.500",
+        "meaning": "Поддон не распознан после опорожнения либо загрязнён.",
+        "action": "Очистить поддон и выполнить процедуру при включённой машине согласно инструкции.",
+        "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages-eq500",
+        "model": "EQ.500"
+      },
+      {
+        "code": "Fill bean container · EQ.500",
+        "meaning": "Зёрна могут не поступать в кофемолку из-за маслянистости.",
+        "action": "Проверить свободную подачу зёрен и чистоту бункера.",
+        "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages-eq500",
+        "model": "EQ.500"
+      },
+      {
+        "code": "Calc’nClean слишком часто · EQ.500",
+        "meaning": "Неверная настройка жёсткости, фильтр или средство обслуживания.",
+        "action": "Проверить настройки и использовать рекомендованное средство.",
+        "source": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/coffee-machines/eq-500/display-messages-eq500",
+        "model": "EQ.500"
+      },
+      {
+        "code": "Overvoltage or undervoltage · EQ.700",
+        "meaning": "Проблема сетевого питания.",
+        "action": "Прекратить использование при нестабильном напряжении; проверить питание.",
+        "source": "https://www.siemens-home.bsh-group.com/uk/customer-service/support/troubleshooting/coffee-machines/eq-700/display-messages",
+        "model": "EQ.700"
+      },
+      {
+        "code": "Error in water system · EQ.700",
+        "meaning": "Сбой водяного контура.",
+        "action": "Выполнить штатный перезапуск; при повторении диагностика гидравлики.",
+        "source": "https://www.siemens-home.bsh-group.com/uk/customer-service/support/troubleshooting/coffee-machines/eq-700/display-messages",
+        "model": "EQ.700"
+      },
+      {
+        "code": "Please insert brewing unit · EQ.700",
+        "meaning": "Заварочный узел или крышка не установлены правильно.",
+        "action": "Проверить фиксацию съёмных элементов по инструкции.",
+        "source": "https://www.siemens-home.bsh-group.com/uk/customer-service/support/troubleshooting/coffee-machines/eq-700/display-messages",
+        "model": "EQ.700"
       }
     ]
   },
@@ -339,6 +402,27 @@ export const coffeeBrandErrors = [
         "action": "Выключить прибор, следовать руководству; при повторении проверить механизм.",
         "source": "https://www.manualslib.com/guide/3109552/nivona-caferomatica-930-coffee-espresso-machine-manual.html",
         "model": "CafeRomatica 930"
+      },
+      {
+        "code": "Error 1 · NICR 720/725/740",
+        "meaning": "Температура машины слишком низкая.",
+        "action": "Дать естественно прогреться до комнатной температуры; при повторении проверить датчик.",
+        "source": "https://www.libble.eu/nivona-cafe-romatica-nicr-720/online-manual-603456/?page=0029",
+        "model": "NICR 720/725/740"
+      },
+      {
+        "code": "Error 2 · NICR 720/725/740",
+        "meaning": "Не достигнута рабочая температура.",
+        "action": "После акклиматизации при повторении проверить контур нагрева.",
+        "source": "https://www.libble.eu/nivona-cafe-romatica-nicr-720/online-manual-603456/?page=0029",
+        "model": "NICR 720/725/740"
+      },
+      {
+        "code": "Error 3 · NICR 720/725/740",
+        "meaning": "Заварочный блок заблокирован или неверно позиционирован.",
+        "action": "Не извлекать силой; диагностика привода и датчиков.",
+        "source": "https://www.libble.eu/nivona-cafe-romatica-nicr-720/online-manual-603456/?page=0029",
+        "model": "NICR 720/725/740"
       }
     ]
   },
@@ -489,7 +573,7 @@ export const coffeeBrandErrors = [
       },
       {
         "code": "03",
-        "meaning": "Заварочный блок не возвращается в исходное положение.",
+        "meaning": "Заварочный блок не возвращается из рабочего положения.",
         "action": "Не прикладывать силу; требуется проверка механизма.",
         "source": "https://www.gaggia-na.com/pages/babila-error-codes",
         "model": "Babila"
@@ -577,6 +661,13 @@ export const coffeeBrandErrors = [
         "action": "Проверить установку и закрытие согласно инструкции.",
         "source": "https://www.nespresso.com/us/en/machine-assistance/vertuo-plus",
         "model": "Vertuo Plus / Next"
+      },
+      {
+        "code": "Двойное оранжевое мигание · Vertuo Next",
+        "meaning": "Возможна проблема распознавания капсулы или запуска.",
+        "action": "Проверить капсулу и закрытие, выполнить штатную очистку; при повторении обратиться в сервис.",
+        "source": "https://www.contact.nespresso.com/faq-3/au/en",
+        "model": "Vertuo Next"
       }
     ]
   },
@@ -598,6 +689,13 @@ export const coffeeBrandErrors = [
         "action": "Проверить установку блока и закрытие дверцы.",
         "source": "https://device.report/m/32ad44c4ab5b63efdb2b6ad827f6b2077e5e1fe5254baf3d5439afff00caf68c",
         "model": "BCC01 / BCC02"
+      },
+      {
+        "code": "Индикатор декальцинации · BCC02",
+        "meaning": "Наступил срок удаления накипи.",
+        "action": "Выполнить штатную программу с подходящим средством.",
+        "source": "https://www.smeg.com/za/full-automatic-coffee-machines/how-to",
+        "model": "BCC02"
       }
     ]
   },
