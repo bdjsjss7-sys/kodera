@@ -61,3 +61,47 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 @media(max-width:1200px){.coffee-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.coffee-page .hero-contact{grid-column:1/-1;max-width:500px;margin:6px 0 0}.coffee-page .hero-visual{margin:0}.coffee-page .top-inner nav{display:none}}
 @media(max-width:760px){.coffee-page .hero-grid{grid-template-columns:1fr}.coffee-page .hero-copy{padding:25px 0 0}.coffee-page .hero h1{font-size:clamp(36px,9vw,52px);letter-spacing:-1.6px}.coffee-page .hero-visual{height:360px;margin:-5px -17px 0}.coffee-page .machine-photo-wrap{mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}.coffee-page .hero-contact{margin-top:0;max-width:none}.coffee-page .floating-note{top:8%;right:7%;padding:11px}.coffee-page .problem-grid{grid-template-columns:repeat(2,1fr)}.coffee-page .hero-benefits{gap:13px}.coffee-page .brand-list span{font-size:12px;padding:9px 11px}.coffee-page .form-label h2{font-size:20px}}
 @media(max-width:410px){.coffee-page .hero-visual{height:300px}.coffee-page .floating-note{font-size:10px}.coffee-page .hero-actions .btn{width:100%}}
+
+/* Informational sections for coffee machine repair landing */
+.coffee-page .coffee-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.coffee-page .coffee-type-card{background:#fff;border:1px solid #e5e3e1;border-radius:18px;padding:25px;position:relative;min-height:215px;box-shadow:0 10px 29px #1b16100a}
+.coffee-page .coffee-type-card .type-icon{width:57px;height:57px;display:grid;place-items:center;color:#e46b00;border-radius:15px;background:#fff0e1}
+.coffee-page .coffee-type-card .type-count{position:absolute;right:25px;top:23px;color:#ccc;font-size:13px;font-weight:800}
+.coffee-page .coffee-type-card h3{font-size:20px;margin:22px 0 10px;letter-spacing:-.5px}
+.coffee-page .coffee-type-card p{font-size:13px;color:#656970;line-height:1.65;margin:0}
+.coffee-page .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.coffee-page .case-card{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.coffee-page .case-card h3{grid-column:1/-1;font-size:21px;letter-spacing:-.7px;margin:0}
+.coffee-page .case-mark{grid-column:1/-1;width:38px;height:38px;background:#fff2e7;color:#e87300;display:grid;place-items:center;border-radius:12px}
+.coffee-page .case-card div span{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#e47300;font-weight:900}
+.coffee-page .case-card div p{font-size:13px;color:#545a60;line-height:1.65;margin:9px 0 0}
+.coffee-page .cost-explain{background:#171716;border-radius:23px;color:white;padding:42px;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.coffee-page .cost-intro h2{font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-1px;margin:15px 0}
+.coffee-page .cost-intro p{font-size:14px;line-height:1.7;color:#c7c3bf;margin-bottom:25px}
+.coffee-page .cost-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.coffee-page .cost-cell{background:#242323;border:1px solid #403b35;border-radius:15px;padding:21px}
+.coffee-page .cost-cell span{color:#ff8c18;font-size:13px;font-weight:850}
+.coffee-page .cost-cell h3{margin:12px 0 7px;font-size:16px}
+.coffee-page .cost-cell p{font-size:12px;line-height:1.6;color:#c5c1bc;margin:0}
+.coffee-page .care-section{background:#f1f0ef;padding-bottom:70px;margin-top:65px}
+.coffee-page .care-heading{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:26px}
+.coffee-page .care-heading h2{font-size:clamp(28px,3vw,39px);letter-spacing:-1.3px;margin:12px 0}
+.coffee-page .care-heading p{max-width:670px;color:#6b6d70;font-size:14px;line-height:1.7}
+.coffee-page .care-emblem{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:#25170d;color:#ff9217;flex-shrink:0}
+.coffee-page .care-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.coffee-page .care-card{padding:25px;border-radius:16px;background:#fff;border:1px solid #e4e3e1;min-height:200px}
+.coffee-page .care-index{font-size:27px;color:#ef7b0e;font-weight:900}
+.coffee-page .care-card h3{font-size:17px;margin:17px 0 10px}
+.coffee-page .care-card p{font-size:13px;line-height:1.7;color:#666;margin:0}
+.coffee-page .safety-note{display:flex;align-items:flex-start;gap:16px;padding:20px 23px;margin-top:19px;border:1px solid #eccda9;border-radius:14px;background:#fff8f0}
+.coffee-page .safety-note svg{flex-shrink:0;color:#c66b13}
+.coffee-page .safety-note p{margin:0;font-size:13px;line-height:1.65}
+.coffee-page .prepare-panel{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;padding:34px;background:#fff;border-radius:20px;border:1px solid #e5e3e0}
+.coffee-page .prepare-panel h2{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;line-height:1.15;margin:14px 0}
+.coffee-page .prepare-panel p{color:#666;font-size:14px;line-height:1.6}
+.coffee-page .prepare-panel ol{margin:0;padding:0;list-style:none}
+.coffee-page .prepare-panel li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eeece9;font-size:13px;line-height:1.6}
+.coffee-page .prepare-panel li:last-child{border-bottom:0}
+.coffee-page .prepare-panel li span{background:#fff0e1;min-width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:#e66b00}
+@media(max-width:950px){.coffee-page .coffee-type-grid,.coffee-page .care-grid{grid-template-columns:repeat(2,1fr)}.coffee-page .cost-explain,.coffee-page .prepare-panel{grid-template-columns:1fr}.coffee-page .cost-explain{gap:24px}.coffee-page .case-card{grid-template-columns:1fr}.coffee-page .case-grid{gap:11px}}
+@media(max-width:600px){.coffee-page .coffee-type-grid,.coffee-page .care-grid,.coffee-page .case-grid,.coffee-page .cost-grid{grid-template-columns:1fr}.coffee-page .coffee-type-card,.coffee-page .care-card{min-height:auto}.coffee-page .case-card{padding:20px}.coffee-page .cost-explain{padding:24px}.coffee-page .care-emblem{display:none}.coffee-page .prepare-panel{padding:24px}.coffee-page .section{padding-top:49px}.coffee-page .safety-note{padding:16px}}

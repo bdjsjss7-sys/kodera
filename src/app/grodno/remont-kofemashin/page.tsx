@@ -33,7 +33,41 @@ const steps=[
  ["04","Стоимость","Согласовываем работы и цену до ремонта"],
  ["05","Результат","Выполняем ремонт и объясняем результат"]
 ];
+const machineTypes=[
+ {name:"Автоматические",detail:"Кофемашины со встроенной кофемолкой и автоматическим приготовлением напитков.",icon:Coffee},
+ {name:"Рожковые",detail:"Модели с холдером, помпой, бойлером или термоблоком.",icon:Settings2},
+ {name:"Капсульные",detail:"Компактные системы с капсулами, помпой и узлом прокалывания.",icon:Droplets},
+ {name:"Встраиваемые",detail:"Кофемашины, интегрированные в кухонный гарнитур. Возможность выезда уточняется.",icon:Home}
+];
+const diagnosticCases=[
+ {title:"Кофе стал слабым",cause:"Возможны износ жерновов, ошибки дозировки, состояние заварочного узла или настройки.",next:"Проверяем фактическую дозу, помол, состояние заварочного механизма и пролив."},
+ {title:"Вода остаётся в поддоне",cause:"Причина может быть в уплотнениях, соединениях или штатном сбросе воды.",next:"Находим источник влаги и проверяем гидросистему под нагрузкой."},
+ {title:"Кофемашина не запускается",cause:"Проверке подлежат питание, кнопки, цепи защиты и электронный модуль.",next:"После внешней проверки выполняется диагностика цепей питания и управления."},
+ {title:"На дисплее ошибка",cause:"Код зависит от производителя и модели. Одинаковое сообщение не всегда означает одну и ту же поломку.",next:"Уточняем точную модель и текст ошибки, затем проводим проверку узла."}
+];
+const careItems=[
+ ["Очищайте съёмные детали","Промывайте поддон и контейнер для жмыха по инструкции к вашей модели."],
+ ["Следите за системой молока","После молочных напитков запускайте предусмотренную производителем очистку."],
+ ["Используйте подходящую воду","Качество воды и настройки жёсткости влияют на образование накипи."],
+ ["Не игнорируйте уведомления","Очистку и декальцинацию выполняйте средствами, разрешёнными производителем."],
+];
+const priceFactors=[
+ ["Модель и конструкция","У разных брендов и моделей неодинаковый доступ к деталям и объём разборки."],
+ ["Что именно неисправно","Схожие симптомы бывают при разных причинах, поэтому необходима проверка."],
+ ["Стоимость запчастей","Оригинальная деталь или совместимый аналог обсуждаются до установки."],
+ ["Условия ремонта","Возможность работы на дому и необходимость повторного визита уточняются заранее."]
+];
+const prepareItems=[
+ "Подготовьте марку и модель с шильдика или документов.",
+ "Запишите ошибку на дисплее или сделайте её фотографию.",
+ "Если машина протекает или пахнет горелым, отключите питание и не включайте повторно.",
+ "Освободите место вокруг прибора и сохраните комплектующие, которые уже снимали.",
+ "Сообщите, проводилась ли ранее чистка, ремонт или замена деталей."
+];
 const faq=[
+ ["Нужно ли самостоятельно разбирать кофемашину до приезда мастера?","Нет. При работе с электрическими и нагревательными узлами самостоятельная разборка может быть опасной. Лучше сообщить симптомы и модель."],
+ ["Можно ли пользоваться кофемашиной, если она течёт?","Если источник протечки неясен, лучше прекратить использование и отключить прибор от сети, если это безопасно. Вода может попасть на электрические части."],
+ ["Поможет ли обычная декальцинация при любой ошибке?","Нет. Удаление накипи помогает только при определённых загрязнениях и не заменяет диагностику неисправных датчиков, электрики или механики."],
  ["Можно ли отремонтировать кофемашину на дому?","Многие неисправности можно устранить на месте. Если потребуется оборудование мастерской, специалист заранее объяснит причину и варианты дальнейшей работы."],
  ["Сколько стоит ремонт кофемашины?","Цена зависит от модели, причины неисправности, сложности работ и необходимых деталей. Стоимость согласовывается после диагностики, до начала ремонта."],
  ["Какие марки кофемашин вы обслуживаете?","В перечне — De’Longhi, Philips, Saeco, Bosch, Siemens, Jura, Nivona, Krups, Melitta и другие. Возможность ремонта конкретной модели уточняется при обращении."],
@@ -47,7 +81,7 @@ function Machine(){return <div className="machine-photo-wrap">
   <div className="machine-photo-caption"><Coffee size={15}/> Ремонт и обслуживание кофемашин</div>
  </div>}
 export default function CoffeePage(){return <div className="coffee-page">
- <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#prices">Стоимость</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
+ <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#prices">Стоимость</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
  <main>
  <section className="hero"><div className="container">
  <div className="crumbs"><Link href="/">Главная</Link><ChevronRight size={13}/><span>Гродно</span><ChevronRight size={13}/><span>Ремонт кофемашин</span></div>
@@ -55,13 +89,26 @@ export default function CoffeePage(){return <div className="coffee-page">
  <div className="hero-benefits"><span><Home size={20}/>На дому</span><span><ShieldCheck size={20}/>Условия гарантии</span><span><CircleDollarSign size={20}/>Цена до ремонта</span></div>
  <div className="hero-actions"><a href={`tel:${phone}`} className="btn primary"><Phone size={18}/> Вызвать мастера <ArrowRight size={17}/></a><a href="#prices" className="btn outline">Узнать стоимость</a></div><p className="hero-note"><Check size={15}/> Звонок напрямую по номеру Codera</p></div>
  <div className="hero-visual"><div className="light-glow"/><Machine/><div className="floating-note"><Clock3 size={24}/><div><strong>Выезд на дом</strong><small>Время согласуем по телефону</small></div></div></div>
- <div className="hero-contact"><div className="form-label"><span className="accent-icon"><Phone size={19}/></span><div><h2>Быстрая заявка</h2><p>Уточним неисправность и время выезда</p></div></div><div className="contact-number"><Phone size={18}/>{phoneDisplay}</div><p className="contact-hint">Свяжитесь с нами напрямую. Онлайн-форма будет доступна после подключения системы заявок.</p><a className="btn primary full" href={`tel:${phone}`}><Phone size={17}/> Позвонить мастеру</a><small><ShieldCheck size={14}/> Без регистрации и лишних шагов</small></div></div>
+ <div className="hero-contact"><div className="form-label"><span className="accent-icon"><Phone size={19}/></span><div><h2>Связаться с мастером</h2><p>Уточним неисправность и время выезда</p></div></div><div className="contact-number"><Phone size={18}/>{phoneDisplay}</div><p className="contact-hint">Для связи достаточно звонка. Форма онлайн-заявки появится после подключения системы обработки обращений.</p><a className="btn primary full" href={`tel:${phone}`}><Phone size={17}/> Позвонить мастеру</a><small><ShieldCheck size={14}/> Без регистрации и лишних шагов</small></div></div>
  </div></section>
  <section className="brand-strip" id="brands"><div className="container brands-inner"><span>Обслуживаем<br/>кофемашины разных марок</span><div className="brand-list">{brands.map((b)=><span key={b}>{b}</span>)}</div></div></section>
  <section className="section container" id="problems"><div className="section-heading"><span className="eyebrow orange">ДИАГНОСТИКА</span><h2>Что случилось с вашей кофемашиной?</h2><p>Выберите похожий симптом или расскажите мастеру, что происходит с вашей кофемашиной.</p></div><div className="problem-grid">{problems.map(({icon:Icon,label,desc})=><a key={label} className="problem-card" href={`tel:${phone}`}><Icon size={27}/><strong>{label}</strong><small>{desc}</small><span className="tiny-arrow"><ArrowUpRight size={15}/></span></a>)}</div></section>
+ <section className="section container" id="types">
+   <div className="section-heading"><span className="eyebrow orange">РАЗНЫЕ КОНСТРУКЦИИ</span><h2>Какие кофемашины ремонтируем</h2><p>Устройство кофемашины определяет метод диагностики. При обращении назовите марку и модель: так проще заранее понять, какие работы возможны на выезде.</p></div>
+   <div className="coffee-type-grid">{machineTypes.map(({name,detail,icon:Icon},i)=><article className="coffee-type-card" key={name}><div className="type-icon"><Icon size={27}/></div><span className="type-count">0{i+1}</span><h3>{name}</h3><p>{detail}</p></article>)}</div>
+ </section>
+ <section className="container section" id="diagnostics">
+   <div className="section-heading"><span className="eyebrow orange">НЕ ТОЛЬКО СИМПТОМЫ</span><h2>Что может стоять за поломкой</h2><p>Одно и то же проявление бывает связано с несколькими узлами. Не обещаем замену определённой детали без проверки.</p></div>
+   <div className="case-grid">{diagnosticCases.map((item)=><article key={item.title} className="case-card"><span className="case-mark"><Wrench size={18}/></span><h3>{item.title}</h3><div><span>Возможные причины</span><p>{item.cause}</p></div><div><span>Что проверяет мастер</span><p>{item.next}</p></div></article>)}</div>
+ </section>
  <section className="container"><div className="dark-benefits"><div><span className="eyebrow">CODERA</span><h2>Ремонт без лишних сложностей</h2></div><div className="benefit"><Home/><strong>Ремонт на дому</strong><span>По согласованному адресу</span></div><div className="benefit"><ClipboardCheck/><strong>Диагностика</strong><span>Проверка причины поломки</span></div><div className="benefit"><ShieldCheck/><strong>Прозрачные условия</strong><span>Цена до начала работ</span></div><div className="benefit"><HeartHandshake/><strong>Связь с мастером</strong><span>Объясним варианты ремонта</span></div></div></section>
  <section className="section container" id="prices"><div className="split-section"><div className="price-panel"><span className="eyebrow orange">БЕЗ НЕОЖИДАННЫХ ДОПЛАТ</span><h2>Стоимость ремонта кофемашин</h2><p>Стоимость зависит от модели и характера неисправности. Согласовываем цену до начала работ, чтобы вы понимали, за что платите.</p><div className="prices">{services.map(([name,price])=><div key={name}><span>{name}</span><strong>{price}</strong></div>)}</div><a href={`tel:${phone}`} className="text-link">Уточнить стоимость <ArrowRight size={17}/></a></div><div className="feature-photo"><div className="coffee-bean-art" role="img" aria-label="Приготовление свежего эспрессо"/><div className="photo-message"><span className="eyebrow">КОФЕ СНОВА ДОЛЖЕН БЫТЬ ВКУСНЫМ</span><h3>Бережно к технике. Внимательно к деталям.</h3><p>Проверяем неисправность, объясняем варианты ремонта и согласовываем дальнейшие действия.</p></div></div></div></section>
  <section className="section process-section"><div className="container"><div className="section-heading"><span className="eyebrow orange">ПРОЦЕСС</span><h2>Как проходит ремонт?</h2></div><div className="steps-grid">{steps.map(([n,title,desc])=><div className="step-card" key={n}><span>{n}</span><strong>{title}</strong><p>{desc}</p></div>)}</div></div></section>
+ <section className="container section" id="estimate">
+   <div className="cost-explain"><div className="cost-intro"><span className="eyebrow">ПОНЯТНАЯ СМЕТА</span><h2>Из чего складывается стоимость ремонта</h2><p>Не называем случайные цены по телефону. После диагностики важно знать причину, объём работ, стоимость деталей и условия гарантии.</p><a className="btn primary" href={`tel:${phone}`}>Обсудить неисправность <ArrowRight size={17}/></a></div><div className="cost-grid">{priceFactors.map(([title,description],i)=><div className="cost-cell" key={title}><span>{String(i+1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></div>)}</div></div>
+ </section>
+ <section className="section care-section" id="care"><div className="container"><div className="care-heading"><div><span className="eyebrow orange">ПОЛЕЗНО ЗНАТЬ</span><h2>Как продлить срок службы кофемашины</h2><p>Несложные действия помогают поддерживать гигиену и исправность техники. Всегда ориентируйтесь на руководство именно вашей модели.</p></div><div className="care-emblem"><Coffee size={45}/></div></div><div className="care-grid">{careItems.map(([title,description],i)=><article className="care-card" key={title}><div className="care-index">{String(i+1).padStart(2,"0")}</div><h3>{title}</h3><p>{description}</p></article>)}</div><div className="safety-note"><AlertTriangle size={23}/><p><strong>Если есть запах гари, дым, искрение или течь рядом с электрикой,</strong> прекратите использование, обесточьте прибор, если это безопасно, и обратитесь к специалисту. Не разбирайте подключённую к сети кофемашину.</p></div></div></section>
+ <section className="section container" id="prepare"><div className="prepare-panel"><div><span className="eyebrow orange">ПЕРЕД ОБРАЩЕНИЕМ</span><h2>Что подготовить для диагностики</h2><p>Эти сведения помогут точнее описать неисправность и сократить лишние уточнения.</p></div><ol>{prepareItems.map(text=><li key={text}><span><Check size={17}/></span>{text}</li>)}</ol></div></section>
  <section className="container section"><div className="local-grid"><div><span className="eyebrow orange">ВАШ ГОРОД</span><h2>Выезд по Гродно и ближайшим районам</h2><p>Страница предназначена для клиентов из Гродно. Адрес, модель кофемашины, наличие нужных запчастей и время выезда уточняются индивидуально.</p><div className="districts">{["Центр","Девятовка","Ольшанка","Вишневец","Форты","Погораны"].map(x=><span key={x}><MapPin size={14}/>{x}</span>)}</div></div><div className="local-info"><MapPin size={30}/><h3>Обслуживание на дому</h3><p>Назовите свой адрес. Мы подтвердим возможность выезда и детали обращения.</p><a href={`tel:${phone}`} className="btn primary">Уточнить выезд <ArrowRight size={16}/></a></div></div></section>
  <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow orange">ОТВЕТЫ НА ВОПРОСЫ</span><h2>Часто спрашивают</h2><p>Без мелкого шрифта и обещаний, которые нельзя проверить.</p></div><div className="faq-list">{faq.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></div></section>
  <section className="container section final-section"><div className="final-banner"><div className="final-art"><Coffee size={74}/></div><div><span className="eyebrow">CODERA • ГРОДНО</span><h2>Нужен ремонт кофемашины?</h2><p>Позвоните, расскажите о неисправности и согласуйте дальнейшие действия.</p></div><a href={`tel:${phone}`} className="btn primary">Позвонить сейчас <ArrowRight size={18}/></a></div></section>
