@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Phone, MapPin, Clock3, ShieldCheck, BadgeCheck, CircleDollarSign, Wrench, Droplets, Coffee, Settings2, AlertTriangle, Check, Plug, Thermometer, Volume2, Star, ArrowUpRight, Home, ClipboardCheck, CalendarDays, ChevronRight, HelpCircle, HeartHandshake, Sparkles } from "lucide-react";
 import {phone,phoneDisplay} from "@/lib/catalog";
+import { BrandLogo } from "@/components/BrandLogo";
+import { HeroPhoto } from "@/components/HeroPhoto";
 export const metadata: Metadata = {
  title:"Ремонт кофемашин в Гродно — выезд на дом",
  description:"Ремонт и обслуживание кофемашин в Гродно. Типовые неисправности, марки кофемашин, порядок работ, согласование стоимости. Телефон +375 (29) 529-36-44.",
@@ -75,10 +77,7 @@ const faq=[
  ["Можно ли вызвать мастера по Гродно?","Да, оставьте обращение по телефону. Адрес и возможность выезда согласуем перед назначением мастера."],
  ["Есть ли гарантия?","Условия гарантии зависят от выполненных работ и оформляются при заказе. Срок и покрытие уточняются до ремонта."]
 ];
-function Machine(){return <div className="premium-machine-scene">
-<img className="premium-machine-image" src="/coffee-hero.jpg" alt="Кофемашина с дисплеем на кухне" fetchPriority="high" />
-<span className="premium-image-filter" aria-hidden="true"/>
-</div>}
+function Machine(){return <div className="premium-machine-scene"><HeroPhoto/></div>}
 export default function CoffeePage(){return <div className="coffee-page">
  <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#prices">Стоимость</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
  <main>
@@ -101,7 +100,7 @@ export default function CoffeePage(){return <div className="coffee-page">
  <section className="brand-strip" id="brands"><div className="container brands-inner">
  <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Проверим возможность ремонта вашей модели при обращении. Указанные бренды не означают официальное партнёрство.</p></div>
  <div className="brand-list" role="list" aria-label="Производители кофемашин">
-  {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><img className="brand-logo-image" src={`/brands/${brand==="De’Longhi"?"delonghi":brand.toLowerCase()}.svg`} alt={brand} loading="lazy"/><span className="brand-logo-text">{brand}</span></div>)}
+  {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><BrandLogo name={brand} slug={brand==="De’Longhi"?"delonghi":brand.toLowerCase()} /></div>)}
  </div></div></section>
  <section className="section container issues-section" id="problems">
  <div className="section-heading editorial-heading"><div><span className="eyebrow orange">01 / НАЙДИТЕ СВОЮ ПРОБЛЕМУ</span><h2>Что случилось с кофемашиной?</h2><p>Выберите симптом. Карточка покажет, что стоит проверить, без открытия приложений и навязчивых звонков.</p></div><a href="#diagnostics" className="quiet-arrow">Разбор неисправностей <ArrowRight size={17}/></a></div>

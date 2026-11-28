@@ -7,9 +7,7 @@ const files=[
   "https://images.pexels.com/photos/12090814/pexels-photo-12090814.jpeg?auto=compress&cs=tinysrgb&w=2200",
   "https://images.pexels.com/photos/13096241/pexels-photo-13096241.jpeg?auto=compress&cs=tinysrgb&w=2200"
  ],type:"image/jpeg"},
- {path:path.join(outputDir,"brands","philips.svg"),urls:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Philips_logo_new.svg"],type:"image/svg+xml"},
- {path:path.join(outputDir,"brands","saeco.svg"),urls:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Saeco.svg"],type:"image/svg+xml"},
- {path:path.join(outputDir,"brands","jura.svg"),urls:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Jura_Logo.svg"],type:"image/svg+xml"}
+ {path:path.join(outputDir,"brands","polaris.jpg"),urls:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo_polaris.jpg"],type:"image/jpeg"},
 ];
 async function download({path:dest,urls,type}){
  try{const s=await fs.stat(dest);if(s.size>800)return;}catch{}
