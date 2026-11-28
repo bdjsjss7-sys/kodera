@@ -76,9 +76,9 @@ const faq=[
  ["Есть ли гарантия?","Условия гарантии зависят от выполненных работ и оформляются при заказе. Срок и покрытие уточняются до ремонта."]
 ];
 function Machine(){return <div className="premium-machine-scene">
-  <img className="premium-machine-image" src="https://images.pexels.com/photos/16850663/pexels-photo-16850663.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Современная кофемашина с цифровым управлением готовит эспрессо" fetchPriority="high" />
+  <img className="premium-machine-image" src="https://images.pexels.com/photos/20007217/pexels-photo-20007217.jpeg?auto=compress&cs=tinysrgb&w=1350" alt="Домашняя кофемашина, свежий кофе и кофейные зёрна на кухне" fetchPriority="high" />
   <span className="premium-image-filter" aria-hidden="true"/>
-  <div className="premium-image-tag"><span className="tag-dot"/> РЕМОНТ КОФЕМАШИН · ГРОДНО</div>
+  <div className="premium-image-tag"><span className="tag-dot"/> КОФЕМАШИНЫ · СЕРВИС НА ДОМУ</div>
  </div>}
 export default function CoffeePage(){return <div className="coffee-page">
  <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#prices">Стоимость</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
@@ -88,14 +88,14 @@ export default function CoffeePage(){return <div className="coffee-page">
  <div className="hero-grid">
   <div className="hero-copy">
    <span className="eyebrow coffee-label"><Coffee size={16}/> Выездной ремонт бытовой техники</span>
-   <h1>Ремонт<br/>кофемашин <em>в Гродно</em></h1>
-   <p className="hero-lead">Когда любимая кофемашина перестала радовать, поможем разобраться в причине. Диагностика, обслуживание и ремонт с выездом на дом.</p>
+   <h1>Ремонт кофемашин <em>в Гродно</em></h1>
+   <p className="hero-lead">Кофемашина не включается, плохо готовит кофе или протекает? Проведём диагностику, объясним причину и согласуем ремонт на дому.</p>
    <div className="hero-benefits"><span><Home size={20}/> Выезд на дом</span><span><ShieldCheck size={20}/> Согласование работ</span><span><CircleDollarSign size={20}/> Понятная стоимость</span></div>
-   <div className="hero-actions"><a href={`tel:${phone}`} className="btn primary"><Phone size={18}/> Вызвать мастера <ArrowRight size={17}/></a><a href="#problems" className="btn outline">Выбрать неисправность</a></div>
+   <div className="hero-actions"><a href={`tel:${phone}`} className="btn primary"><Phone size={18}/> Связаться с мастером <ArrowRight size={17}/></a><a href="#problems" className="btn outline">Выбрать неисправность</a></div>
    <div className="hero-note hero-microtrust"><Check size={15}/> Заранее уточним модель, проблему и удобное время</div>
   </div>
-  <div className="hero-visual"><Machine/><div className="floating-note"><Clock3 size={24}/><div><strong>Выезд по Гродно</strong><small>Время по согласованию</small></div></div></div>
-  <div className="hero-contact"><div className="form-label"><span className="accent-icon"><Phone size={19}/></span><div><h2>Нужен мастер?</h2><p>Обсудим неисправность и варианты ремонта</p></div></div><div className="contact-number"><Phone size={18}/>{phoneDisplay}</div><div className="hero-contact-separator"></div><div className="hero-contact-steps"><div><Check size={16}/> Уточним модель и симптомы</div><div><Check size={16}/> Согласуем время обращения</div><div><Check size={16}/> Стоимость работ до ремонта</div></div><a className="btn primary full" href={`tel:${phone}`}><Phone size={17}/> Позвонить мастеру <ArrowRight size={16}/></a><small><ShieldCheck size={14}/> Онлайн-форма появится после подключения CRM</small></div>
+  <div className="hero-visual"><Machine/></div>
+  <aside className="hero-contact" aria-label="Связаться с сервисом"><div className="form-label"><span className="accent-icon"><Phone size={19}/></span><div><h2>Нужен мастер?</h2><p>Опишите проблему по телефону</p></div></div><a className="contact-number" href={`tel:${phone}`}><Phone size={18}/>{phoneDisplay}</a><div className="hero-contact-separator"></div><div className="hero-contact-steps"><div><Check size={16}/> Уточним модель и неисправность</div><div><Check size={16}/> Согласуем возможность выезда</div><div><Check size={16}/> Объясним условия ремонта</div></div><a className="btn primary full" href={`tel:${phone}`}><Phone size={17}/> Позвонить <ArrowRight size={16}/></a><small><ShieldCheck size={14}/> Стоимость согласуется до начала работ</small></aside>
  </div>
  <div className="hero-proofbar"><div><span className="proof-icon"><ShieldCheck size={23}/></span><span><strong>Согласование стоимости</strong><small>До начала ремонта</small></span></div><div><span className="proof-icon"><Home size={23}/></span><span><strong>Выезд к клиенту</strong><small>Дом или офис по согласованию</small></span></div><div><span className="proof-icon"><Settings2 size={23}/></span><span><strong>Работа с разными марками</strong><small>Philips, De’Longhi, Saeco и другие</small></span></div><div><span className="proof-icon"><HeartHandshake size={23}/></span><span><strong>Понятный процесс</strong><small>Диагностика, решение, результат</small></span></div></div>
  </div></section>
