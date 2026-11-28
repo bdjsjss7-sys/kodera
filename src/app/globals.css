@@ -809,3 +809,15 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .washer-hero-source{position:absolute;right:16px;bottom:3px;z-index:3;color:#c6bdb5!important;font-size:10px}
 @media(max-width:1100px){.coffee-page.washer-service .hero.washer-shared-hero{background-position:center,center,80% center!important;background-size:cover,cover,auto 100%!important}}
 @media(max-width:760px){.coffee-page.washer-service .hero.washer-shared-hero{background-image:linear-gradient(90deg,#0b0b0bec,#0b0b0b80),linear-gradient(0deg,#0b0b0b 5%,transparent 70%,#0b0b0b70),url("https://images.pexels.com/photos/4700391/pexels-photo-4700391.jpeg?auto=compress&cs=tinysrgb&w=900")!important;background-size:cover,cover,auto 55%!important;background-position:center,center,65% top!important}.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1{font-size:clamp(32px,8.5vw,49px)!important}}
+
+/* Dedicated image layer: no dependence on conflicting coffee background rules. */
+.coffee-page.washer-service .hero.washer-shared-hero{background:#0b0b0b!important;isolation:isolate;overflow:hidden}
+.coffee-page.washer-service .hero.washer-shared-hero::before,.coffee-page.washer-service .hero.washer-shared-hero::after{content:none!important}
+.coffee-page.washer-service .hero.washer-shared-hero .container{position:relative;z-index:2}
+.washer-hero-art{position:absolute;z-index:0;inset:0 15% 0 32%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 18%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 18%,black 80%,transparent)}
+.washer-hero-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;opacity:.94}
+.washer-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0b,transparent 15%,transparent 88%,#0b0b0b70)}
+.coffee-page.washer-service .hero-contact a.contact-number{color:#151515!important}
+.coffee-page.washer-service .hero-contact a.contact-number svg{color:#ff8516!important}
+@media(max-width:1100px){.washer-hero-art{inset:0 0 0 38%;opacity:.68}}
+@media(max-width:760px){.washer-hero-art{inset:0 0 40% 25%;opacity:.4}.washer-hero-art img{object-position:right top}}
