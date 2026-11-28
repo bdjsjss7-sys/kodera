@@ -299,7 +299,6 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .brand-eyebrow{font-size:10px;color:#ff9a37;letter-spacing:1.45px;font-weight:900;margin-bottom:10px}
 .coffee-page .brand-heading h2{font-size:22px;font-weight:850;line-height:1.16;letter-spacing:-.6px;margin:0 0 11px}
 .coffee-page .brand-heading p{font-size:12px;line-height:1.55;color:#b4aeaa;margin:0}
-.coffee-page .brand-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .coffee-page .brand-logo-card{min-height:72px;min-width:0;border:1px solid #393533;border-radius:12px;background:linear-gradient(145deg,#242221,#181716);display:flex;align-items:center;justify-content:center;padding:14px 10px;box-shadow:inset 0 1px 0 #ffffff0c;overflow:hidden}
 .coffee-page .brand-logo-card img{display:block;max-width:95%;width:auto;height:25px;object-fit:contain}
 .coffee-page .brand-logo-fallback{display:none}
@@ -424,7 +423,6 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
   background-size:cover,cover,cover;
   background-repeat:no-repeat;
 }
-.coffee-page .hero .hero-visual{display:none!important}
 @media(max-width:900px){
  .coffee-page .hero{background-position:center,center,63% center}
 }
@@ -462,7 +460,6 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
  pointer-events:none;
 }
 .coffee-page .hero > .container {position:relative;z-index:1}
-.coffee-page .hero .hero-visual {display:none!important}
 @media(max-width:1000px){
  .coffee-page .hero::before{background-size:auto 90%;background-position:54% 40%;opacity:.72}
  .coffee-page .hero::after{background:linear-gradient(90deg,rgba(9,9,9,.94),rgba(9,9,9,.6) 62%,rgba(9,9,9,.45)),linear-gradient(0deg,#090909,transparent 55%,#090909)}
