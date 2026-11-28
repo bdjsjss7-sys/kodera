@@ -538,3 +538,23 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
  .coffee-page .brand-logo-card .brand-logo-image{max-width:112px!important;max-height:28px!important;height:28px!important}
 }
 @media(max-width:400px){.coffee-page .brand-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Compact, neutral manufacturer tiles. */
+.coffee-page .brand-strip{padding:18px 0!important}
+.coffee-page .brands-inner{display:grid!important;grid-template-columns:215px minmax(0,1fr)!important;gap:22px!important;padding-top:0!important;padding-bottom:0!important}
+.coffee-page .brand-list{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important}
+.coffee-page .brand-logo-card{height:42px!important;min-height:42px!important;padding:6px 9px!important;border-radius:6px!important;background:#fafafa!important;border:1px solid #e4e4e4!important}
+.coffee-page .brand-logo-card:hover{background:#fff!important;border-color:#e69a51!important}
+.coffee-page .brand-logo-card .brand-logo-image{width:100%!important;max-width:95px!important;height:23px!important;max-height:23px!important;object-fit:contain!important;filter:brightness(0)!important}
+.coffee-page .brand-logo-card .brand-logo-fallback{color:#222!important;font-size:12px!important}
+.coffee-page .brand-heading h2{font-size:20px!important;line-height:1.15!important}
+.coffee-page .brand-heading p{margin-bottom:0!important}
+.coffee-page .brand-logo-card .brand-logo-image:is([src$="delonghi.svg"],[src$="electrolux.svg"],[src$="tchibo.svg"],[src$="saeco.svg"]){filter:brightness(0) saturate(100%) invert(16%) sepia(70%) saturate(1800%) hue-rotate(190deg)!important}
+.coffee-page .brand-logo-card .brand-logo-image[src$="philips.svg"]{filter:brightness(0) saturate(100%) invert(28%) sepia(95%) saturate(2600%) hue-rotate(194deg)!important}
+.coffee-page .brand-logo-card .brand-logo-image:is([src$="bosch.svg"],[src$="jura.svg"],[src$="melitta.svg"],[src$="ariete.svg"]){filter:brightness(0) saturate(100%) invert(16%) sepia(96%) saturate(6400%) hue-rotate(350deg)!important}
+.coffee-page .brand-logo-card .brand-logo-image[src$="miele.svg"]{filter:brightness(0) saturate(100%) invert(12%) sepia(94%) saturate(4900%) hue-rotate(343deg)!important}
+.coffee-page .brand-logo-card .brand-logo-image[src$="siemens.svg"]{filter:brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1300%) hue-rotate(137deg)!important}
+.coffee-page .brand-logo-card .brand-logo-image[src$="nespresso.svg"]{filter:brightness(0) saturate(100%) invert(15%) sepia(20%) saturate(800%) hue-rotate(338deg)!important}
+@media(max-width:1150px){.coffee-page .brands-inner{grid-template-columns:1fr!important;gap:12px!important}.coffee-page .brand-list{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(max-width:700px){.coffee-page .brand-strip{padding:15px 0!important}.coffee-page .brand-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}.coffee-page .brand-logo-card{height:38px!important;min-height:38px!important;padding:5px 7px!important}.coffee-page .brand-logo-card .brand-logo-image{max-width:80px!important;height:20px!important;max-height:20px!important}}
+@media(max-width:380px){.coffee-page .brand-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
