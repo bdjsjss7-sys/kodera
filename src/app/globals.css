@@ -886,3 +886,11 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 @media(max-width:1150px){.coffee-page.washer-service .top-inner nav{gap:9px}}
 @media(max-width:760px){.coffee-page.washer-service .washer-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.coffee-page.washer-service .washer-care-grid{grid-template-columns:1fr}.coffee-page.washer-service .washer-care-grid summary{min-height:60px}}
+
+/* Dishwasher technical photography: consistent proportions, uncropped components. */
+.dishwasher-service .dishwasher-technical-photos{margin-top:24px;gap:14px}
+.dishwasher-service .dishwasher-technical-photos figure{background:var(--washer-card);border-color:var(--washer-line);display:flex;flex-direction:column}
+.dishwasher-service .dishwasher-technical-photos img,.dishwasher-service .dishwasher-technical-photos figure:nth-child(2) img{height:215px;object-fit:contain;background:#e5e1dc;padding:8px}
+.dishwasher-service .dishwasher-technical-photos figcaption{flex:1;padding:16px}
+.dishwasher-service .dishwasher-technical-photos figcaption h3{font-size:16px}
+@media(max-width:760px){.dishwasher-service .dishwasher-technical-photos{grid-template-columns:1fr}.dishwasher-service .dishwasher-technical-photos img,.dishwasher-service .dishwasher-technical-photos figure:nth-child(2) img{height:200px}}
