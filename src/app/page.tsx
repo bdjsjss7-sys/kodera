@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type {Metadata} from "next";
+export const metadata:Metadata={alternates:{canonical:"/"}};
 import { ArrowRight, Coffee, MapPin, Phone, Wrench, ShieldCheck } from "lucide-react";
 import { phone,phoneDisplay,applianceTypes,cities } from "@/lib/catalog";
 export default function Home(){return <main className="home">
@@ -7,5 +9,5 @@ export default function Home(){return <main className="home">
  <section className="container section"><div className="section-heading"><span className="eyebrow orange">НАПРАВЛЕНИЯ</span><h2>Все виды техники, отдельные страницы</h2><p>Новые направления открываются по мере подготовки информации и подключения мастеров.</p></div><div className="catalog-grid">{applianceTypes.map(([slug,name])=><div className="catalog-tile" key={slug}><Wrench size={21}/><strong>{name}</strong>{slug==="remont-kofemashin"?<Link href="/grodno/remont-kofemashin/">Открыть <ArrowRight size={14}/></Link>:<span>Скоро</span>}</div>)}</div></section>
  <section className="container section"><div className="section-heading"><span className="eyebrow orange">ГЕОГРАФИЯ</span><h2>Города Беларуси</h2></div><div className="cities-grid">{cities.map(c=><div className="city-tile" key={c.slug}><MapPin size={19}/>{c.name}</div>)}</div></section>
  <section className="container home-bottom"><Coffee/><div><h2>Начинаем с ремонта кофемашин в Гродно</h2><p>Уже доступна первая страница сервиса. Остальные услуги подключим постепенно.</p></div><Link className="btn primary" href="/grodno/remont-kofemashin/">Смотреть страницу <ArrowRight size={17}/></Link></section>
- <footer className="footer"><div className="container"><strong>Codera</strong><span>Проект находится в разработке</span><a href={`tel:${phone}`}>{phoneDisplay}</a></div></footer>
+ <section className="container section"><div className="section-heading"><h2>Справочник неисправностей кофемашин</h2><p>Сообщения дисплея и диагностика по производителям и моделям.</p><Link href="/spravochnik/kofemashiny/" className="btn primary">Открыть справочник <ArrowRight size={17}/></Link></div></section><footer className="footer"><div className="container"><strong>Codera</strong><span>Проект находится в разработке</span><a href={`tel:${phone}`}>{phoneDisplay}</a></div></footer>
  </main>}
