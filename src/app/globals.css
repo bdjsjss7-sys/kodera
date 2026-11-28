@@ -910,3 +910,24 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page.dishwasher-service .dishwasher-technical-photos figure:hover{border-color:#bd936c;box-shadow:0 5px 16px #2b211a12}
 @media(max-width:900px){.coffee-page.dishwasher-service .dishwasher-technical-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.coffee-page.dishwasher-service .dishwasher-technical-photos{grid-template-columns:1fr;gap:12px}.coffee-page.dishwasher-service .washer-technical{padding-block:28px}}
+
+/* Dishwasher search and cost estimator: existing Codera colors, accessible controls. */
+.dishwasher-service .dw-search-controls{display:grid;grid-template-columns:1.5fr 1fr auto;align-items:end;gap:12px;margin:22px 0 12px}
+.dishwasher-service .dw-search-controls label,.dishwasher-service .dw-calc-fields label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:13px;font-weight:700}
+.dishwasher-service .dw-search-controls label span{display:flex;align-items:center;gap:7px}
+.dishwasher-service .dw-search-controls input,.dishwasher-service .dw-search-controls select,.dishwasher-service .dw-search-controls button,.dishwasher-service .dw-calc-fields select{width:100%;min-height:44px;border:1px solid #827266;border-radius:8px;padding:10px 12px;font:inherit;box-sizing:border-box}
+.dishwasher-service .dw-search-controls input,.dishwasher-service .dw-search-controls select,.dishwasher-service .dw-search-controls button{color:#faf5ef;background:#302c28;color-scheme:dark}
+.dishwasher-service .dw-search-controls button{cursor:pointer}
+.dishwasher-service .dw-search-controls input::placeholder{color:#c2b9b0}
+.dishwasher-service .dw-search-controls :focus-visible,.dishwasher-service .dw-calc-fields :focus-visible{outline:2px solid #f69a49;outline-offset:3px}
+.dishwasher-service .dw-results{font-size:13px;color:#f0c399}
+.dishwasher-service .dw-calculator{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;background:#faf9f7;border:1px solid #dcd6cf;border-radius:14px;padding:22px}
+.dishwasher-service .dw-calculator h3{display:flex;align-items:center;gap:9px;margin:8px 0 12px;font-size:23px}
+.dishwasher-service .dw-calculator h3 svg{color:#a84d0c;flex-shrink:0}
+.dishwasher-service .dw-calc-fields{display:grid;gap:12px;margin-top:16px}
+.dishwasher-service .dw-calc-fields select{background:white;color:#26221f;border-color:#cfc7be}
+.dishwasher-service .dw-calc-result{display:flex;flex-direction:column;gap:10px;align-items:flex-start;border-radius:12px;background:#28231e;color:#fff7f0;padding:20px}
+.dishwasher-service .dw-calc-result strong{font-size:clamp(24px,3vw,38px);line-height:1.2;color:#ffad62}
+.dishwasher-service .dw-calc-result p{font-size:13px;color:#e2d7cc;margin:0;overflow-wrap:anywhere}
+.dishwasher-service .dw-calc-result .washer-btn{margin-top:auto}
+@media(max-width:700px){.dishwasher-service .dw-search-controls,.dishwasher-service .dw-calculator{grid-template-columns:1fr}.dishwasher-service .dw-calculator{padding:15px;gap:15px}}
