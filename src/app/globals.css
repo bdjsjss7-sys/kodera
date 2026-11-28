@@ -868,3 +868,21 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page.washer-service .washer-contact-section .washer-warranty{margin-top:0}
 .coffee-page.washer-service .washer-footer{max-width:none;background:#171615;color:#d9d2ca;border-top:1px solid #3c352e;padding-inline:clamp(20px,4.6vw,76px)}
 @media(max-width:760px){.coffee-page.washer-service .washer-section{padding-inline:16px;padding-block:30px}.coffee-page.washer-service .washer-tone-light+.washer-tone-light{padding-top:18px}.coffee-page.washer-service .washer-dark+.washer-tone-light,.coffee-page.washer-service .washer-tone-dark+.washer-tone-light{padding-top:35px}.coffee-page.washer-service .washer-contact-section{padding-top:10px}.coffee-page.washer-service .washer-footer{padding-bottom:85px}}
+
+/* Practical washer care: compact, accessible and integrated into the warm light zone. */
+.coffee-page.washer-service .washer-care-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin:20px 0}
+.coffee-page.washer-service .washer-care-grid details{background:var(--washer-card);border:1px solid var(--washer-line);border-radius:10px;overflow:hidden}
+.coffee-page.washer-service .washer-care-grid summary{min-height:70px;padding:12px 15px}
+.coffee-page.washer-service .washer-care-grid summary small{display:block;color:#a84d0c;font-weight:750;font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.coffee-page.washer-service .washer-care-grid summary strong{display:block;font-size:14px;line-height:1.35}
+.coffee-page.washer-service .washer-care-body{padding:0 15px 14px}
+.coffee-page.washer-service .washer-care-body p{font-size:13px;margin:8px 0}
+.coffee-page.washer-service .washer-care-why{border-top:1px solid var(--washer-line);padding-top:9px;color:#6b4a2c}
+.coffee-page.washer-service .washer-care-alert{display:flex;align-items:flex-start;gap:14px;background:#30271e;color:#f7f4f0;border:1px solid #715135;border-radius:12px;padding:18px;margin:20px 0 12px}
+.coffee-page.washer-service .washer-care-alert svg{color:#ffad62;flex-shrink:0}
+.coffee-page.washer-service .washer-care-alert h3{margin:0}
+.coffee-page.washer-service .washer-care-alert a{color:#ffbd86;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.coffee-page.washer-service .washer-care>.washer-muted a{color:#87400e;text-decoration:underline}
+@media(max-width:1150px){.coffee-page.washer-service .top-inner nav{gap:9px}}
+@media(max-width:760px){.coffee-page.washer-service .washer-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.coffee-page.washer-service .washer-care-grid{grid-template-columns:1fr}.coffee-page.washer-service .washer-care-grid summary{min-height:60px}}
