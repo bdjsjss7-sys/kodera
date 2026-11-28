@@ -765,3 +765,19 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 @media(max-width:1050px){.washer-nav nav{display:none}.washer-menu{display:block;position:relative}.washer-menu>summary{font-size:24px;padding:5px 10px;min-height:44px}.washer-menu>div{position:absolute;right:0;top:48px;z-index:20;width:220px;background:#222;border:1px solid #555;border-radius:8px;padding:7px}.washer-menu a{display:block;padding:9px;font-size:13px}.washer-brands{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:760px){.washer-container{padding-inline:16px}.washer-nav{gap:10px;min-height:62px}.washer-logo{font-size:23px}.washer-phone{font-size:11px;margin-left:auto}.washer-hero-grid{grid-template-columns:1fr;gap:18px}.washer-hero h1{letter-spacing:-1px}.washer-hero aside img{max-height:280px;object-fit:cover}.washer-section{padding-block:26px}.washer-brands{grid-template-columns:repeat(3,minmax(0,1fr))}.washer-faults,.washer-errors,.washer-types{grid-template-columns:repeat(2,minmax(0,1fr))}.washer-prices{grid-template-columns:1fr}.washer-warranty{grid-template-columns:auto 1fr;gap:12px;padding:15px}.washer-warranty>.washer-btn,.washer-warranty>.washer-actions{grid-column:1/-1}.washer-footer{padding-bottom:85px}.washer-mobile-contact{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:50;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#171717;color:white;border-top:1px solid #594b3e}.washer-mobile-contact .washer-btn{font-size:13px;padding:8px}}
 @media(max-width:480px){.washer-faults,.washer-errors,.washer-types{grid-template-columns:1fr}.washer-actions>.washer-btn{flex:1 1 100%}.washer-prices>div{font-size:13px}.washer-hero aside img{max-height:245px}.washer-phone svg{display:none}.washer-warranty>svg{width:30px}}
+
+/* Real washer photography, with visible licensing credits. */
+.washer-hero aside{background:#211d19}
+.washer-hero aside img{width:100%;height:clamp(300px,35vw,475px);object-fit:contain;background:#211d19}
+.washer-photo-credit{display:block;font-size:10px!important;line-height:1.5;color:#666}
+.washer-page .hero-credit{padding:5px 12px;color:#c8b8a8}
+.washer-photo-credit a{text-decoration:underline}
+.washer-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.washer-photo-grid figure{margin:0;overflow:hidden;border:1px solid #ddd;border-radius:12px;background:#fff}
+.washer-photo-grid img{display:block;width:100%;height:190px;object-fit:cover;background:#dedede}
+.washer-photo-grid figure:nth-child(2) img{object-fit:contain;background:white}
+.washer-photo-grid figcaption{padding:12px 15px}
+.washer-photo-grid figcaption h3{margin-top:0}
+.washer-photo-grid figcaption p{font-size:13px}
+@media(max-width:760px){.washer-hero aside img{height:300px;max-height:none}.washer-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.washer-photo-grid{grid-template-columns:1fr}.washer-hero aside img{height:260px}.washer-photo-grid img{height:175px}}
