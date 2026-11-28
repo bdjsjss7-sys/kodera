@@ -22,12 +22,54 @@ const problems=[
 ];
 const brands=["De’Longhi","Philips","Saeco","Bosch","Siemens","Jura","Nivona","Krups","Melitta","Polaris","Miele","Gaggia","Nespresso","Smeg","Ariete","Bork","Redmond","Electrolux","Tchibo","Kenwood","Kaffit"];
 const services=[
- ["Диагностика","По результатам проверки"],
- ["Чистка и декальцинация","По состоянию кофемашины"],
- ["Ремонт кофемолки","После диагностики"],
- ["Ремонт гидросистемы","После диагностики"],
- ["Замена уплотнений","После осмотра"],
- ["Ремонт электроники","По характеру неисправности"]
+  [
+    "Диагностика неисправности",
+    "от 30 BYN"
+  ],
+  [
+    "Декальцинация и очистка кофейных масел",
+    "от 45 BYN"
+  ],
+  [
+    "Комплексное техническое обслуживание",
+    "от 85 BYN"
+  ],
+  [
+    "Обслуживание заварочного блока",
+    "от 45 BYN"
+  ],
+  [
+    "Замена уплотнений, устранение протечки",
+    "от 35 BYN"
+  ],
+  [
+    "Ремонт гидросистемы, помпы или клапанов",
+    "от 45 BYN"
+  ],
+  [
+    "Ремонт и настройка кофемолки",
+    "от 50 BYN"
+  ],
+  [
+    "Ремонт привода заварочного блока",
+    "от 60 BYN"
+  ],
+  [
+    "Ремонт капучинатора и паровой системы",
+    "от 45 BYN"
+  ],
+  [
+    "Ремонт нагревательного узла",
+    "от 55 BYN"
+  ],
+  [
+    "Замена датчиков и восстановление проводки",
+    "от 40 BYN"
+  ],
+  [
+    "Ремонт электронной платы управления",
+    "от 75 BYN"
+  ]
 ];
 const steps=[
  ["01","Заявка","Расскажите, что случилось с кофемашиной"],
@@ -156,11 +198,11 @@ const faq=[
  ["Какие марки кофемашин вы обслуживаете?","В перечне — De’Longhi, Philips, Saeco, Bosch, Siemens, Jura, Nivona, Krups, Melitta и другие. Возможность ремонта конкретной модели уточняется при обращении."],
  ["Сколько времени занимает ремонт?","Это зависит от неисправности и наличия запчастей. Срок специалист уточнит после диагностики."],
  ["Можно ли вызвать мастера по Гродно?","Да, оставьте обращение по телефону. Адрес и возможность выезда согласуем перед назначением мастера."],
- ["Есть ли гарантия?","Условия гарантии зависят от выполненных работ и оформляются при заказе. Срок и покрытие уточняются до ремонта."]
+ ["Есть ли гарантия?","На все виды выполненных работ предусмотрена гарантия до 24 месяцев. Конкретный срок и покрытие согласуются и фиксируются при оформлении заказа."]
 ];
 function Machine(){return <div className="premium-machine-scene"><HeroPhoto/></div>}
 export default function CoffeePage(){return <div className="coffee-page">
- <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Стоимость</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
+ <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Стоимость</a><a href="#warranty">Гарантия</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><details className="codera-mobile-menu"><summary aria-label="Открыть меню">☰</summary><div><a href="#problems">Неисправности</a><a href="#brands">Производители</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Цены</a><a href="#warranty">Гарантия</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></div></details><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
  <main>
  <section className="hero"><div className="container">
  <div className="crumbs"><Link href="/">Главная</Link><ChevronRight size={13}/><span>Гродно</span><ChevronRight size={13}/><span>Ремонт кофемашин</span></div>
@@ -205,7 +247,7 @@ export default function CoffeePage(){return <div className="coffee-page">
  <p className="error-safety"><AlertTriangle size={20}/> При течи рядом с электрикой, запахе гари или дыме прекратите использование. Не разбирайте корпус и не обходите защитные блокировки.</p>
  </section>
  <section className="container benefit-wrap"><div className="dark-benefits"><div><span className="eyebrow">CODERA</span><h2>Ремонт без лишних сложностей</h2></div><div className="benefit"><Home/><strong>Ремонт на дому</strong><span>По согласованному адресу</span></div><div className="benefit"><ClipboardCheck/><strong>Диагностика</strong><span>Проверка причины поломки</span></div><div className="benefit"><ShieldCheck/><strong>Прозрачные условия</strong><span>Цена до начала работ</span></div><div className="benefit"><HeartHandshake/><strong>Связь с мастером</strong><span>Объясним варианты ремонта</span></div></div></section>
- <section className="section container" id="prices"><div className="split-section"><div className="price-panel"><span className="eyebrow orange">БЕЗ НЕОЖИДАННЫХ ДОПЛАТ</span><h2>Стоимость ремонта кофемашин</h2><p>Стоимость зависит от модели и характера неисправности. Согласовываем цену до начала работ, чтобы вы понимали, за что платите.</p><div className="prices">{services.map(([name,price])=><div key={name}><span>{name}</span><strong>{price}</strong></div>)}</div><a href={`tel:${phone}`} className="text-link">Уточнить стоимость <ArrowRight size={17}/></a></div><div className="feature-photo"><div className="coffee-bean-art" role="img" aria-label="Приготовление свежего эспрессо"/><div className="photo-message"><span className="eyebrow">КОФЕ СНОВА ДОЛЖЕН БЫТЬ ВКУСНЫМ</span><h3>Бережно к технике. Внимательно к деталям.</h3><p>Проверяем неисправность, объясняем варианты ремонта и согласовываем дальнейшие действия.</p></div></div></div></section>
+ <section className="section container" id="prices"><div className="codera-price-heading"><div><span className="eyebrow orange">ПРОЗРАЧНАЯ СТОИМОСТЬ</span><h2>Цены на ремонт кофемашин в Гродно</h2><p>Ориентировочная начальная стоимость работ в белорусских рублях. Точную смету согласуем до ремонта.</p></div><a href={`tel:${phone}`} className="btn primary"><Phone size={17}/> Уточнить стоимость</a></div><div className="codera-price-grid">{services.map(([name,price])=><div className="codera-price-row" key={name}><span>{name}</span><strong>{price}</strong></div>)}</div><p className="codera-price-note">Указана стоимость работ без запчастей и расходных материалов. Сложность, модель, условия выезда и диагностики могут влиять на итоговую сумму. Дополнительные работы выполняются после согласования.</p><div className="codera-warranty" id="warranty"><span className="codera-warranty-icon"><ShieldCheck size={36}/></span><div><span className="eyebrow">ГАРАНТИЯ НА ВЫПОЛНЕННЫЕ РАБОТЫ</span><h2>До 24 месяцев</h2><p>Гарантия предусмотрена на все виды выполненных работ. Конкретный срок и объём покрытия зависят от ремонта и использованных деталей и фиксируются при оформлении заказа. При повторном проявлении связанной с ремонтом неисправности свяжитесь с нами для гарантийной проверки.</p></div><a href={`tel:${phone}`} className="btn outline">Уточнить условия</a></div></section>
  <section className="section process-section"><div className="container"><div className="section-heading"><span className="eyebrow orange">ПРОЦЕСС</span><h2>Как проходит ремонт?</h2></div><div className="steps-grid">{steps.map(([n,title,desc])=><div className="step-card" key={n}><span>{n}</span><strong>{title}</strong><p>{desc}</p></div>)}</div></div></section>
  <section className="container section" id="estimate">
    <div className="cost-explain"><div className="cost-intro"><span className="eyebrow">ПОНЯТНАЯ СМЕТА</span><h2>Из чего складывается стоимость ремонта</h2><p>Не называем случайные цены по телефону. После диагностики важно знать причину, объём работ, стоимость деталей и условия гарантии.</p><a className="btn primary" href={`tel:${phone}`}>Обсудить неисправность <ArrowRight size={17}/></a></div><div className="cost-grid">{priceFactors.map(([title,description],i)=><div className="cost-cell" key={title}><span>{String(i+1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></div>)}</div></div>
@@ -218,6 +260,7 @@ export default function CoffeePage(){return <div className="coffee-page">
  <section className="section container" id="prepare"><div className="prepare-panel"><div><span className="eyebrow orange">ПЕРЕД ОБРАЩЕНИЕМ</span><h2>Что подготовить для диагностики</h2><p>Эти сведения помогут точнее описать неисправность и сократить лишние уточнения.</p></div><ol>{prepareItems.map(text=><li key={text}><span><Check size={17}/></span>{text}</li>)}</ol></div></section>
  <section className="container section"><div className="local-grid"><div><span className="eyebrow orange">ВАШ ГОРОД</span><h2>Выезд по Гродно и ближайшим районам</h2><p>Страница предназначена для клиентов из Гродно. Адрес, модель кофемашины, наличие нужных запчастей и время выезда уточняются индивидуально.</p><div className="districts">{["Центр","Девятовка","Ольшанка","Вишневец","Форты","Погораны"].map(x=><span key={x}><MapPin size={14}/>{x}</span>)}</div></div><div className="local-info"><MapPin size={30}/><h3>Обслуживание на дому</h3><p>Назовите свой адрес. Мы подтвердим возможность выезда и детали обращения.</p><a href={`tel:${phone}`} className="btn primary">Уточнить выезд <ArrowRight size={16}/></a></div></div></section>
  <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow orange">ОТВЕТЫ НА ВОПРОСЫ</span><h2>Часто спрашивают</h2><p>Без мелкого шрифта и обещаний, которые нельзя проверить.</p></div><div className="faq-list">{faq.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></div></section>
- <section className="container section final-section"><div className="final-banner"><div className="final-art"><Coffee size={74}/></div><div><span className="eyebrow">CODERA • ГРОДНО</span><h2>Нужен ремонт кофемашины?</h2><p>Позвоните, расскажите о неисправности и согласуйте дальнейшие действия.</p></div><a href={`tel:${phone}`} className="btn primary">Позвонить сейчас <ArrowRight size={18}/></a></div></section>
+ <section className="container section final-section" id="contact"><div className="final-banner"><div className="final-art"><Coffee size={74}/></div><div><span className="eyebrow">CODERA • ГРОДНО</span><h2>Нужен ремонт кофемашины?</h2><p>Позвоните или отправьте SMS с маркой, моделью и описанием неисправности. Согласуем дальнейшие действия.</p></div><div className="codera-contact-actions"><a href={`tel:${phone}`} className="btn primary"><Phone size={17}/> Позвонить сейчас</a><a href={`sms:${phone}`} className="btn outline">Написать SMS</a><a href={`tel:${phone}`} className="codera-contact-number">{phoneDisplay}</a></div></div></section>
  </main><footer className="footer"><div className="container footer-inner"><Link href="/" className="logo"><span className="logo-mark">C</span>Codera</Link><p>Ремонт бытовой техники на дому<br/>Страница в разработке</p><a href={`tel:${phone}`}>{phoneDisplay}</a><Link href="/">Все направления</Link></div></footer>
+ <div className="codera-mobile-contact" aria-label="Связаться с мастером"><a href={`tel:${phone}`} className="btn primary"><Phone size={19}/> Позвонить</a><a href={`sms:${phone}`} className="btn outline">Написать SMS</a></div>
  </div>}
