@@ -6,42 +6,58 @@ export const washerErrors = [
       {
         "code": "4C / 4E / E1",
         "title": "Не набирает воду",
-        "action": "Проверить кран, шланг, фильтр; мастер проверит клапан и уровень."
+        "action": "Проверить кран, шланг, фильтр; мастер проверит клапан и уровень.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "5C / 5E",
         "title": "Не сливает воду",
-        "action": "Проверить доступный фильтр и сливной шланг."
+        "action": "Проверить доступный фильтр и сливной шланг.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "UE / Ub",
         "title": "Дисбаланс белья",
-        "action": "Распределить бельё и проверить устойчивость машины."
+        "action": "Распределить бельё и проверить устойчивость машины.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "dE / dC",
         "title": "Проблема закрытия люка",
-        "action": "Проверить закрытие и отсутствие белья в проёме."
+        "action": "Проверить закрытие и отсутствие белья в проёме.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "LC / LE",
         "title": "Обнаружена утечка воды",
-        "action": "Прекратить стирку, перекрыть воду и безопасно обесточить."
+        "action": "Прекратить стирку, перекрыть воду и безопасно обесточить.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "3C / 3E",
         "title": "Сбой двигателя",
-        "action": "Диагностика привода, обратной связи и электроники."
+        "action": "Диагностика привода, обратной связи и электроники.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "HC / HE",
         "title": "Нарушение нагрева",
-        "action": "Проверка нагревателя и температурного контура."
+        "action": "Проверка нагревателя и температурного контура.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       },
       {
         "code": "Sud / 5ud",
         "title": "Избыточная пена",
-        "action": "Дождаться завершения штатной процедуры, проверить дозировку средства."
+        "action": "Дождаться завершения штатной процедуры, проверить дозировку средства.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
       }
     ]
   },
@@ -52,62 +68,86 @@ export const washerErrors = [
       {
         "code": "IE",
         "title": "Не набирает воду",
-        "action": "Проверить подачу воды."
+        "action": "Проверить подачу воды.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "OE",
         "title": "Не сливает воду",
-        "action": "Проверить фильтр и сливной тракт."
+        "action": "Проверить фильтр и сливной тракт.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "UE",
         "title": "Дисбаланс белья",
-        "action": "Распределить загрузку."
+        "action": "Распределить загрузку.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "dE / dE1 / dE2",
         "title": "Люк не закрыт или не заблокирован",
-        "action": "Проверить закрытие; диагностика замка при повторении."
+        "action": "Проверить закрытие; диагностика замка при повторении.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "LE",
         "title": "Двигатель не вращается нормально",
-        "action": "Проверить привод и датчик положения ротора по модели."
+        "action": "Проверить привод и датчик положения ротора по модели.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "FE",
         "title": "Переполнение водой",
-        "action": "Перекрыть воду; диагностика клапана и датчика уровня."
+        "action": "Перекрыть воду; диагностика клапана и датчика уровня.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "PE",
         "title": "Ошибка датчика уровня",
-        "action": "Проверка прессостата, трубки и цепей."
+        "action": "Проверка прессостата, трубки и цепей.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "tE",
         "title": "Ошибка температурного контура",
-        "action": "Проверка датчика и нагревателя."
+        "action": "Проверка датчика и нагревателя.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "PF",
         "title": "Прерывание питания",
-        "action": "Проверить питание; при повторении диагностика."
+        "action": "Проверить питание; при повторении диагностика.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "CL",
         "title": "Блокировка от детей",
-        "action": "Отключить по инструкции конкретной модели."
+        "action": "Отключить по инструкции конкретной модели.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "tCL",
         "title": "Напоминание об очистке барабана",
-        "action": "Запустить предусмотренный цикл очистки."
+        "action": "Запустить предусмотренный цикл очистки.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       },
       {
         "code": "CE",
         "title": "Перегрузка электрической цепи двигателя",
-        "action": "Прекратить использование при повторении; диагностика привода."
+        "action": "Прекратить использование при повторении; диагностика привода.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.lg.com/fr/support/support-produit/troubleshoot/help-library/cs-CT52000142-20155069425300/"
       }
     ]
   },
@@ -118,22 +158,30 @@ export const washerErrors = [
       {
         "code": "E17 / F17",
         "title": "Не набирает воду вовремя",
-        "action": "Проверить подачу воды и заливной тракт."
+        "action": "Проверить подачу воды и заливной тракт.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
       },
       {
         "code": "E18 / F18",
         "title": "Нарушение слива",
-        "action": "Проверить фильтр, шланг и помпу."
+        "action": "Проверить фильтр, шланг и помпу.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
       },
       {
         "code": "E23 / F23",
         "title": "Обнаружена протечка",
-        "action": "Перекрыть воду и безопасно обесточить машину."
+        "action": "Перекрыть воду и безопасно обесточить машину.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
       },
       {
         "code": "E36-10 / E30-80 / E36-25",
         "title": "Ошибка слива на совместимых сериях",
-        "action": "Проверить слив по инструкции модели."
+        "action": "Проверить слив по инструкции модели.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
       }
     ]
   },
@@ -144,17 +192,23 @@ export const washerErrors = [
       {
         "code": "E10",
         "title": "Нарушение набора воды",
-        "action": "Проверить кран и заливной шланг."
+        "action": "Проверить кран и заливной шланг.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
       },
       {
         "code": "E20",
         "title": "Нарушение слива воды",
-        "action": "Проверить доступный сливной фильтр и шланг."
+        "action": "Проверить доступный сливной фильтр и шланг.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
       },
       {
         "code": "E40",
         "title": "Люк не закрыт или не заблокирован",
-        "action": "Проверить закрытие люка; при повторении диагностика замка."
+        "action": "Проверить закрытие люка; при повторении диагностика замка.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
       }
     ]
   },
@@ -165,17 +219,234 @@ export const washerErrors = [
       {
         "code": "F05",
         "title": "Засор сливного тракта или неисправность помпы",
-        "action": "Проверить сливной фильтр и помпу."
+        "action": "Проверить сливной фильтр и помпу.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
       },
       {
         "code": "F08",
         "title": "Ошибка нагрева",
-        "action": "Диагностика ТЭНа и управляющих цепей."
+        "action": "Диагностика ТЭНа и управляющих цепей.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
       },
       {
         "code": "F12",
         "title": "Ошибка электронного управления",
-        "action": "Проверка связи модулей и питания."
+        "action": "Проверка связи модулей и питания.",
+        "model": "Совместимые модели; уточнить точную серию",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
+      }
+    ]
+  },
+  {
+    "brand": "Gorenje",
+    "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html",
+    "entries": [
+      {
+        "code": "E2",
+        "title": "Ошибка блокировки люка",
+        "action": "Проверить закрытие люка без усилия; при повторении проверить замок и проводку.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E3",
+        "title": "Нарушение подачи воды",
+        "action": "Проверить кран, заливной шланг и фильтр; специалист проверит клапан и контроль уровня.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E6",
+        "title": "Ошибка нагрева воды",
+        "action": "Специалист проверит ТЭН, датчик температуры, проводку и управление нагревом.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E7 / E7.2",
+        "title": "Ошибка слива или предупреждение сливной системы",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E9 / E9.1",
+        "title": "Обнаружена утечка воды",
+        "action": "Перекрыть воду и безопасно отключить питание; не запускать до проверки.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E10",
+        "title": "Ошибка датчика уровня воды",
+        "action": "Специалист проверит датчик уровня, воздушную камеру и проводку.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E11",
+        "title": "Переполнение водой",
+        "action": "Перекрыть воду и безопасно отключить питание; не запускать до проверки.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      },
+      {
+        "code": "E12.1",
+        "title": "Превышение фазного тока двигателя",
+        "action": "Специалист проверит двигатель, обратную связь, проводку и модуль управления.",
+        "model": "Серии с таблицей E2–E12.1 (руководство 965977)",
+        "source": "https://partners.gorenje.com/fts/htmlNavodila/965977en.html"
+      }
+    ]
+  },
+  {
+    "brand": "Miele",
+    "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights",
+    "entries": [
+      {
+        "code": "F10",
+        "title": "Ограничена подача воды",
+        "action": "Проверить кран, заливной шланг и фильтр; специалист проверит клапан и контроль уровня.",
+        "model": "Модели из справочника Miele, уточнить номер прибора",
+        "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights"
+      },
+      {
+        "code": "F11",
+        "title": "Затруднён слив воды",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Модели из справочника Miele, уточнить номер прибора",
+        "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights"
+      },
+      {
+        "code": "F20",
+        "title": "Ошибка нагрева",
+        "action": "Специалист проверит ТЭН, датчик температуры, проводку и управление нагревом.",
+        "model": "Модели из справочника Miele, уточнить номер прибора",
+        "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights"
+      },
+      {
+        "code": "F53",
+        "title": "Сервисная ошибка F53",
+        "action": "Записать код и модель; требуется сервисная диагностика.",
+        "model": "Модели из справочника Miele, уточнить номер прибора",
+        "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights"
+      },
+      {
+        "code": "F63",
+        "title": "Сервисная ошибка F63",
+        "action": "Записать код и модель; требуется сервисная диагностика.",
+        "model": "Модели из справочника Miele, уточнить номер прибора",
+        "source": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/display_messages_and_indicator_lights"
+      }
+    ]
+  },
+  {
+    "brand": "AEG",
+    "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions",
+    "entries": [
+      {
+        "code": "E10 / E11",
+        "title": "Нарушение набора воды",
+        "action": "Проверить кран, заливной шланг и фильтр; специалист проверит клапан и контроль уровня.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      },
+      {
+        "code": "E20 / E21",
+        "title": "Нарушение слива",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      },
+      {
+        "code": "E40 / E41",
+        "title": "Ошибка закрытия люка",
+        "action": "Проверить закрытие люка без усилия; при повторении проверить замок и проводку.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      }
+    ]
+  },
+  {
+    "brand": "Zanussi",
+    "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions",
+    "entries": [
+      {
+        "code": "E10 / E11",
+        "title": "Нарушение набора воды",
+        "action": "Проверить кран, заливной шланг и фильтр; специалист проверит клапан и контроль уровня.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      },
+      {
+        "code": "E20 / E21",
+        "title": "Нарушение слива",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      },
+      {
+        "code": "E40 / E41",
+        "title": "Ошибка закрытия люка",
+        "action": "Проверить закрытие люка без усилия; при повторении проверить замок и проводку.",
+        "model": "Совместимые платформы Electrolux; сверить PNC",
+        "source": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+      }
+    ]
+  },
+  {
+    "brand": "Siemens",
+    "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge",
+    "entries": [
+      {
+        "code": "E17 / F17",
+        "title": "Превышено время набора воды",
+        "action": "Проверить кран, заливной шланг и фильтр; специалист проверит клапан и контроль уровня.",
+        "model": "Совместимые платформы BSH; сверить E-Nr",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
+      },
+      {
+        "code": "E18 / F18",
+        "title": "Нарушение слива",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Совместимые платформы BSH; сверить E-Nr",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
+      },
+      {
+        "code": "E23 / F23",
+        "title": "Обнаружена протечка",
+        "action": "Перекрыть воду и безопасно отключить питание; не запускать до проверки.",
+        "model": "Совместимые платформы BSH; сверить E-Nr",
+        "source": "https://www.bosch-home.fr/nos-services/aide-en-ligne/erreurs-lave-linge"
+      }
+    ]
+  },
+  {
+    "brand": "Hotpoint-Ariston",
+    "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes",
+    "entries": [
+      {
+        "code": "F05",
+        "title": "Нарушение слива",
+        "action": "После безопасного отключения и остывания воды проверить доступный сливной фильтр и шланг по инструкции; при повторении проверить помпу.",
+        "model": "Совместимые платформы Indesit; сверить модель",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
+      },
+      {
+        "code": "F08",
+        "title": "Ошибка нагрева",
+        "action": "Специалист проверит ТЭН, датчик температуры, проводку и управление нагревом.",
+        "model": "Совместимые платформы Indesit; сверить модель",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
+      },
+      {
+        "code": "F12",
+        "title": "Ошибка связи электронных модулей",
+        "action": "Записать код и модель; требуется сервисная диагностика.",
+        "model": "Совместимые платформы Indesit; сверить модель",
+        "source": "https://indesitservice.co.uk/washing-machine-repair/error-codes"
       }
     ]
   }
