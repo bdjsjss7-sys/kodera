@@ -388,3 +388,27 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .brand-lockup-polaris .brand-logo-text{font-size:19px;letter-spacing:1px}
 @media(max-width:1100px){.coffee-page .hero-grid{grid-template-columns:1fr;gap:22px}.coffee-page .hero-copy{max-width:610px}.coffee-page .hero-contact{grid-column:1!important;max-width:450px;justify-self:start;margin:0 0 10px}.coffee-page .hero-visual{inset:0 -35px 0 16%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#0b0b0b 0%,#0b0b0bd9 20%,#0b0b0ba0 60%,#0b0b0bb8 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 50%,#0b0b0ba0 100%)}.coffee-page .brands-inner{grid-template-columns:1fr;gap:16px}}
 @media(max-width:700px){.coffee-page .hero-grid{padding-bottom:25px}.coffee-page .hero-visual{inset:-10px -20px 0 0}.coffee-page .hero h1{font-size:clamp(39px,9vw,52px)}.coffee-page .premium-machine-image{object-position:55% 50%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#0b0b0bd9,#0b0b0b89 65%,#0b0b0bb8),linear-gradient(0deg,#0b0b0b,transparent 40%,#0b0b0bbd)}.coffee-page .brand-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Hero image only: approved mockup image is committed at /public/hero-reference.webp */
+.coffee-page .hero {
+  position: relative;
+  background-color: #0a0909;
+  background-image:
+    linear-gradient(90deg, #080808 0%, rgba(8,8,8,.96) 17%, rgba(8,8,8,.64) 37%, rgba(8,8,8,.08) 68%, rgba(8,8,8,.54) 100%),
+    linear-gradient(0deg, #080808 0%, transparent 22%, transparent 82%, rgba(8,8,8,.2) 100%),
+    url("/hero-reference.webp");
+  background-size: cover, cover, cover;
+  background-position: center, center, center 43%;
+  background-repeat: no-repeat;
+}
+.coffee-page .hero .hero-visual { display: none !important; }
+.coffee-page .hero .hero-grid { isolation: isolate; }
+.coffee-page .hero .hero-copy,.coffee-page .hero .hero-contact,.coffee-page .hero .hero-proofbar { position: relative; z-index: 2; }
+@media (max-width: 900px) {
+ .coffee-page .hero {
+  background-image: linear-gradient(90deg, rgba(8,8,8,.94),rgba(8,8,8,.56)),
+    linear-gradient(0deg,#080808,transparent 64%),
+    url("/hero-reference.webp");
+  background-position: center,center,62% 25%;
+ }
+}
