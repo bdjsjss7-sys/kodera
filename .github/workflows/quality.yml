@@ -21,3 +21,12 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: node scripts/check-site.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/check-mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-screenshots
+          path: qa-artifacts/
+          if-no-files-found: ignore
