@@ -931,3 +931,22 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .dishwasher-service .dw-calc-result p{font-size:13px;color:#e2d7cc;margin:0;overflow-wrap:anywhere}
 .dishwasher-service .dw-calc-result .washer-btn{margin-top:auto}
 @media(max-width:700px){.dishwasher-service .dw-search-controls,.dishwasher-service .dw-calculator{grid-template-columns:1fr}.dishwasher-service .dw-calculator{padding:15px;gap:15px}}
+
+/* Dishwasher editorial routes and internal navigation */
+.dw-seo-hero{background:#23211f;color:#f7f4f0;padding:20px 0}
+.dw-seo-hero h1{font-size:clamp(30px,4vw,52px);line-height:1.12;margin:18px 0;max-width:950px}
+.dw-seo-hero p{max-width:900px;color:#e2d7cc}
+.dw-seo-crumbs,.dw-seo-links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.dw-seo-crumbs{font-size:13px;color:#cbbfb3}
+.dw-seo-crumbs a,.dw-guide-link{color:#ffb777!important;text-decoration:underline}
+.dw-seo-content h2{margin:30px 0 12px}
+.dw-seo-content>p{max-width:900px;line-height:1.65;margin:12px 0}
+.dw-seo-content>p>a{color:#93430c;text-decoration:underline}
+.dw-seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.dw-seo-grid>a{display:block;background:#faf9f7;color:#28231f!important;border:1px solid #dedad5;border-radius:10px;padding:16px;text-decoration:none;overflow-wrap:anywhere}
+.dw-seo-grid>a:hover{border-color:#b77942}
+.dw-seo-grid>a p{font-size:13px;line-height:1.45;color:#625b54;margin:8px 0 0}
+.dw-seo-search{background:#292522;color:#f7f4f0;border-radius:12px;padding:20px;margin-top:24px}
+.dw-seo .top-inner> a:not(.logo){font-size:13px}
+@media(max-width:800px){.dw-seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-seo .top-inner>a:not(.logo):not(.btn){display:none}}
+@media(max-width:480px){.dw-seo-grid{grid-template-columns:1fr}.dw-seo-search{padding:12px}.dw-seo-hero h1{font-size:30px}}
