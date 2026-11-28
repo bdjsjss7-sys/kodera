@@ -1,9 +1,4 @@
-"use client";
-import { useState } from "react";
-export function HeroPhoto(){
- const [error,setError]=useState(false);
- return <>
- {!error&&<img className="premium-machine-image" src="/coffee-hero.jpg" alt="Кофемашина с цифровым управлением" fetchPriority="high" onError={()=>setError(true)}/>}
- <span className="premium-image-filter" aria-hidden="true"/>
- </>;
-}
+export function HeroPhoto(){return <>
+<img className="premium-machine-image" src="/hero-reference.webp" alt="Современная автоматическая кофемашина с двумя чашками эспрессо" fetchPriority="high"/>
+<span className="premium-image-filter" aria-hidden="true"/>
+</>}

@@ -355,3 +355,36 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .brand-logo-image[src$="saeco.svg"]{width:145px;height:43px}
 .coffee-page .brand-logo-image[src$="jura.svg"]{width:130px;height:48px}
 .coffee-page .brand-logo-image[src$="polaris.jpg"]{width:125px;height:44px;mix-blend-mode:screen}
+
+/* Final first-screen composition based on approved reference image.
+   Image is a local, project-owned crop, not a remote stock URL. */
+.coffee-page .hero{background:#0b0b0b;overflow:hidden}
+.coffee-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,335px);gap:clamp(20px,4vw,65px);min-height:535px;padding-bottom:36px}
+.coffee-page .hero-copy{max-width:540px;position:relative;z-index:2}
+.coffee-page .hero h1{font-size:clamp(44px,4.3vw,66px);letter-spacing:-2.4px;line-height:1.02;margin:18px 0 17px}
+.coffee-page .hero h1 em{margin-top:8px}
+.coffee-page .hero-lead{font-size:15px;max-width:465px;line-height:1.62;color:#e0dad6}
+.coffee-page .hero-visual{position:absolute;inset:-30px -65px -12px 27%;z-index:0;pointer-events:none}
+.coffee-page .premium-machine-scene{position:absolute;inset:0;border:0;background:#15100c;border-radius:0;box-shadow:none;overflow:hidden}
+.coffee-page .premium-machine-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;filter:brightness(1.07) contrast(1.04) saturate(1.13)}
+.coffee-page .premium-image-filter{inset:0;position:absolute;background:linear-gradient(90deg,#0b0b0b 0%,#0b0b0bc8 13%,#0b0b0b18 35%,#0b0b0b10 65%,#0b0b0bd1 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 25%,transparent 80%,#0b0b0b8a 100%)}
+.coffee-page .hero-contact{grid-column:2!important;z-index:2;justify-self:end;align-self:center;min-width:0;width:100%;max-width:335px;border-color:#b46b2b;background:#1c1612eb;backdrop-filter:blur(12px);box-shadow:0 15px 35px #000a}
+.coffee-page .hero-proofbar{margin-bottom:28px;z-index:2;grid-template-columns:repeat(4,minmax(0,1fr))}
+.coffee-page .brand-strip{padding-top:33px;padding-bottom:35px}
+.coffee-page .brands-inner{grid-template-columns:242px minmax(0,1fr);gap:35px}
+.coffee-page .brand-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.coffee-page .brand-logo-card{min-height:76px;padding:12px 9px;border-radius:13px;background:#191919;box-shadow:inset 0 1px 0 #ffffff10;border:1px solid #363636}
+.coffee-page .brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;height:100%}
+.coffee-page .brand-lockup .brand-logo-image{max-width:110px;width:auto;height:25px;object-fit:contain;filter:none!important;display:block}
+.coffee-page .brand-lockup .brand-logo-text{display:block!important;position:static;font-family:Arial,Helvetica,sans-serif;color:#f7f7f7;font-size:15px;font-style:normal;font-weight:850;line-height:1.05;letter-spacing:.1px;text-align:center;white-space:nowrap}
+.coffee-page .brand-lockup-delonghi .brand-logo-text{font-family:Georgia,serif;font-style:italic;color:#f7f7f7}
+.coffee-page .brand-lockup-philips .brand-logo-text{color:#2b95ff;letter-spacing:1px}
+.coffee-page .brand-lockup-bosch .brand-logo-text{color:#f44d4d}
+.coffee-page .brand-lockup-siemens .brand-logo-text{color:#36c2ba}
+.coffee-page .brand-lockup-jura .brand-logo-text{color:#ff4b4b;font-family:Georgia,serif;font-size:19px;font-style:italic}
+.coffee-page .brand-lockup-nivona .brand-logo-text{color:#f2f2f2}
+.coffee-page .brand-lockup-krups .brand-logo-text{font-size:18px;letter-spacing:2px}
+.coffee-page .brand-lockup-melitta .brand-logo-text{font-family:Georgia,serif;font-style:italic}
+.coffee-page .brand-lockup-polaris .brand-logo-text{font-size:19px;letter-spacing:1px}
+@media(max-width:1100px){.coffee-page .hero-grid{grid-template-columns:1fr;gap:22px}.coffee-page .hero-copy{max-width:610px}.coffee-page .hero-contact{grid-column:1!important;max-width:450px;justify-self:start;margin:0 0 10px}.coffee-page .hero-visual{inset:0 -35px 0 16%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#0b0b0b 0%,#0b0b0bd9 20%,#0b0b0ba0 60%,#0b0b0bb8 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 50%,#0b0b0ba0 100%)}.coffee-page .brands-inner{grid-template-columns:1fr;gap:16px}}
+@media(max-width:700px){.coffee-page .hero-grid{padding-bottom:25px}.coffee-page .hero-visual{inset:-10px -20px 0 0}.coffee-page .hero h1{font-size:clamp(39px,9vw,52px)}.coffee-page .premium-machine-image{object-position:55% 50%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#0b0b0bd9,#0b0b0b89 65%,#0b0b0bb8),linear-gradient(0deg,#0b0b0b,transparent 40%,#0b0b0bbd)}.coffee-page .brand-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

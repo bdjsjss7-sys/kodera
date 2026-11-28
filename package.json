@@ -6,9 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "predev": "node scripts/sync-assets.mjs",
-    "prebuild": "node scripts/sync-assets.mjs"
+    "lint": "eslint ."
   },
   "dependencies": {
     "next": "16.0.6",

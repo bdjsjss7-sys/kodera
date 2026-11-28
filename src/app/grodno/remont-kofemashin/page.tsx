@@ -85,8 +85,8 @@ export default function CoffeePage(){return <div className="coffee-page">
  <div className="crumbs"><Link href="/">Главная</Link><ChevronRight size={13}/><span>Гродно</span><ChevronRight size={13}/><span>Ремонт кофемашин</span></div>
  <div className="hero-grid">
   <div className="hero-copy">
-   <span className="eyebrow coffee-label"><Coffee size={16}/> Выездной ремонт бытовой техники</span>
-   <h1>Ремонт кофемашин <em>в Гродно</em></h1>
+   <span className="eyebrow coffee-label"><Coffee size={16}/> Выездной ремонт кофемашин</span>
+   <h1>Ремонт<br/>кофемашин <em>в Гродно</em></h1>
    <p className="hero-lead">Кофемашина не включается, плохо готовит кофе или протекает? Проведём диагностику, объясним причину и согласуем ремонт на дому.</p>
    <div className="hero-benefits"><span><Home size={20}/> Выезд на дом</span><span><ShieldCheck size={20}/> Согласование работ</span><span><CircleDollarSign size={20}/> Понятная стоимость</span></div>
    <div className="hero-actions"><a href={`tel:${phone}`} className="btn primary"><Phone size={18}/> Связаться с мастером <ArrowRight size={17}/></a><a href="#problems" className="btn outline">Выбрать неисправность</a></div>
