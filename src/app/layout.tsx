@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {siteUrl,indexingEnabled} from "@/lib/seo";
 export const metadata: Metadata = {
- metadataBase: new URL("https://codera.by"),
+ metadataBase: new URL(siteUrl),
  title:{default:"Codera — выездной ремонт бытовой техники",template:"%s | Codera"},
  description:"Ремонт бытовой техники на дому. Выбор услуги и города, понятные условия и связь с мастером.",
- robots:{index:false,follow:true}
+ robots:{index:indexingEnabled,follow:true}
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
  return <html lang="ru"><body>{children}</body></html>;
