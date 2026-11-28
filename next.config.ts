@@ -1,3 +1,3 @@
 import type { NextConfig } from "next";
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {trailingSlash:true,poweredByHeader:false,compress:true};
 export default nextConfig;
