@@ -781,3 +781,16 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .washer-photo-grid figcaption p{font-size:13px}
 @media(max-width:760px){.washer-hero aside img{height:300px;max-height:none}.washer-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.washer-photo-grid{grid-template-columns:1fr}.washer-hero aside img{height:260px}.washer-photo-grid img{height:175px}}
+
+/* Washer photography: integrate the hero with the service's editorial design. */
+.washer-page .washer-hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:35px}
+.washer-page .washer-hero h1{font-size:clamp(34px,4.25vw,57px);letter-spacing:-1.8px;line-height:1.1}
+.washer-page .washer-hero aside{border:0;background:transparent;border-radius:14px;isolation:isolate}
+.washer-page .washer-hero aside img{height:clamp(340px,35vw,480px);width:100%;object-fit:cover;object-position:center 53%;background:#211d19}
+.washer-page .washer-hero aside:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#171413b5,transparent 28%);z-index:1}
+.washer-page .washer-hero-caption{position:absolute;bottom:12px;left:16px;right:16px;z-index:2;background:#1d1916e8;border:1px solid #b18b6270;border-radius:8px}
+.washer-page .hero-credit{position:absolute;z-index:3;top:8px;right:10px;background:#151515aa;color:#fff;border-radius:4px}
+.washer-page .washer-editorial .washer-photo-grid img{height:230px;object-fit:cover;object-position:center}
+.washer-page .washer-editorial .washer-photo-grid figure:nth-child(3) img{object-position:center 65%}
+@media(max-width:760px){.washer-page .washer-hero-grid{grid-template-columns:1fr;gap:18px}.washer-page .washer-hero h1{font-size:clamp(32px,8vw,46px);letter-spacing:-1px}.washer-page .washer-hero aside img{height:300px;max-height:none}.washer-page .washer-editorial .washer-photo-grid img{height:210px}}
+@media(max-width:480px){.washer-page .washer-hero aside img{height:265px}.washer-page .washer-editorial .washer-photo-grid img{height:200px}}
