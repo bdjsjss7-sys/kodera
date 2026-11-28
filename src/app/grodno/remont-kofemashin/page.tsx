@@ -76,10 +76,9 @@ const faq=[
  ["Есть ли гарантия?","Условия гарантии зависят от выполненных работ и оформляются при заказе. Срок и покрытие уточняются до ремонта."]
 ];
 function Machine(){return <div className="premium-machine-scene">
-  <img className="premium-machine-image" src="https://images.unsplash.com/photo-1736276924647-886ef1a7cac3?auto=format&fit=crop&w=1800&q=85" alt="Кофемашина с чашкой свежего кофе" fetchPriority="high" />
-  <span className="premium-image-filter" aria-hidden="true"/>
-  <div className="premium-image-tag"><span className="tag-dot"/> КОФЕМАШИНЫ · СЕРВИС НА ДОМУ</div>
- </div>}
+<img className="premium-machine-image" src="/coffee-hero.jpg" alt="Кофемашина с дисплеем на кухне" fetchPriority="high" />
+<span className="premium-image-filter" aria-hidden="true"/>
+</div>}
 export default function CoffeePage(){return <div className="coffee-page">
  <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#prices">Стоимость</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
  <main>
@@ -100,9 +99,9 @@ export default function CoffeePage(){return <div className="coffee-page">
  <div className="hero-proofbar"><div><span className="proof-icon"><ShieldCheck size={23}/></span><span><strong>Согласование стоимости</strong><small>До начала ремонта</small></span></div><div><span className="proof-icon"><Home size={23}/></span><span><strong>Выезд к клиенту</strong><small>Дом или офис по согласованию</small></span></div><div><span className="proof-icon"><Settings2 size={23}/></span><span><strong>Работа с разными марками</strong><small>Philips, De’Longhi, Saeco и другие</small></span></div><div><span className="proof-icon"><HeartHandshake size={23}/></span><span><strong>Понятный процесс</strong><small>Диагностика, решение, результат</small></span></div></div>
  </div></section>
  <section className="brand-strip" id="brands"><div className="container brands-inner">
- <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Уточним модель и возможность обслуживания при обращении.</p></div>
+ <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Проверим возможность ремонта вашей модели при обращении. Указанные бренды не означают официальное партнёрство.</p></div>
  <div className="brand-list" role="list" aria-label="Производители кофемашин">
- {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><span className={`brand-logo brand-${brand.toLowerCase().replace(/[^a-z]/g,"")}`}>{brand}</span></div>)}
+  {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><img className="brand-logo-image" src={`/brands/${brand==="De’Longhi"?"delonghi":brand.toLowerCase()}.svg`} alt={brand} loading="lazy"/><span className="brand-logo-text">{brand}</span></div>)}
  </div></div></section>
  <section className="section container issues-section" id="problems">
  <div className="section-heading editorial-heading"><div><span className="eyebrow orange">01 / НАЙДИТЕ СВОЮ ПРОБЛЕМУ</span><h2>Что случилось с кофемашиной?</h2><p>Выберите симптом. Карточка покажет, что стоит проверить, без открытия приложений и навязчивых звонков.</p></div><a href="#diagnostics" className="quiet-arrow">Разбор неисправностей <ArrowRight size={17}/></a></div>

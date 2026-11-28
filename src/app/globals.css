@@ -333,3 +333,17 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .brand-krups{letter-spacing:1.8px}
 .coffee-page .brand-melitta{font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,1.3vw,23px)}
 .coffee-page .brand-polaris{letter-spacing:2px}
+
+/* Stable locally downloaded hero and actual local brand SVG marks */
+.coffee-page .hero{background:#0d0c0b}
+.coffee-page .premium-machine-scene{background:radial-gradient(ellipse at 66% 38%,#6c3f24,#16100e 60%,#090908);background-image:url("/coffee-hero-backup.svg");background-size:cover;background-position:center}
+.coffee-page .premium-machine-image{object-position:55% 45%;width:100%;height:100%;display:block;object-fit:cover;filter:brightness(1.06) contrast(1.06) saturate(1.08)}
+.coffee-page .premium-image-filter{background:linear-gradient(90deg,#090909 0%,#090909d9 15%,#0909097b 40%,#09090922 70%,#090909a8 100%),linear-gradient(0deg,#090909e1,transparent 27%,transparent 78%,#09090973)}
+.coffee-page .brand-logo-card{position:relative;min-height:84px;display:flex;align-items:center;justify-content:center}
+.coffee-page .brand-logo-image{display:block;width:100%;max-width:135px;height:39px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1)}
+.coffee-page .brand-logo-text{display:none}
+.coffee-page .brand-logo-image[src$="/brands/nivona.svg"]{width:60px;height:48px}
+.coffee-page .brand-logo-image[src$="/brands/melitta.svg"]{max-width:110px}
+.coffee-page .brand-logo-image[src$="/brands/krups.svg"]{max-width:110px}
+.coffee-page .brand-heading p{font-size:11px;line-height:1.6}
+@media(max-width:650px){.coffee-page .premium-machine-image{object-position:60% 50%}}
