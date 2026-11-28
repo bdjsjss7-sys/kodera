@@ -1,0 +1,33 @@
+name: Dishwasher quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CODERA_ENABLE_INDEXING: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-dishwasher.mjs
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: |
+          npm run start -- --port 3000 > /tmp/codera.log 2>&1 &
+          for i in $(seq 1 40); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 2; done
+          for route in /grodno/remont-posudomoechnyh-mashin/ /grodno/remont-posudomoechnyh-mashin/brand/bosch/ /grodno/remont-posudomoechnyh-mashin/neispravnosti/ne-slivaet-vodu/ /spravochnik/posudomoechnye-mashiny/ /spravochnik/posudomoechnye-mashiny/hotpoint-ariston/ /spravochnik/posudomoechnye-mashiny/bosch/e15/; do
+            curl -fsSL "http://localhost:3000$route" -o /tmp/page.html
+            grep -qi noindex /tmp/page.html
+          done
+          curl -fsS http://localhost:3000/codera-dishwasher-hero.webp >/dev/null
+      - run: npm audit --omit=dev
