@@ -76,7 +76,7 @@ const faq=[
  ["Есть ли гарантия?","Условия гарантии зависят от выполненных работ и оформляются при заказе. Срок и покрытие уточняются до ремонта."]
 ];
 function Machine(){return <div className="premium-machine-scene">
-  <img className="premium-machine-image" src="https://images.pexels.com/photos/31918436/pexels-photo-31918436.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Современная кофемашина с чашками кофе в домашней кухне" fetchPriority="high" />
+  <img className="premium-machine-image" src="https://images.unsplash.com/photo-1736276924647-886ef1a7cac3?auto=format&fit=crop&w=1800&q=85" alt="Кофемашина с чашкой свежего кофе" fetchPriority="high" />
   <span className="premium-image-filter" aria-hidden="true"/>
   <div className="premium-image-tag"><span className="tag-dot"/> КОФЕМАШИНЫ · СЕРВИС НА ДОМУ</div>
  </div>}
@@ -101,17 +101,8 @@ export default function CoffeePage(){return <div className="coffee-page">
  </div></section>
  <section className="brand-strip" id="brands"><div className="container brands-inner">
  <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Уточним модель и возможность обслуживания при обращении.</p></div>
- <div className="brand-list">
- <div className="brand-logo-card" title="De’Longhi"><span className="brand-wordmark delonghi">De’Longhi</span></div>
- <div className="brand-logo-card" title="Philips"><img src="https://cdn.simpleicons.org/philips/FFFFFF" alt="Philips" loading="lazy"/><span className="brand-logo-fallback">PHILIPS</span></div>
- <div className="brand-logo-card" title="Saeco"><span className="brand-wordmark saeco">Saeco</span></div>
- <div className="brand-logo-card" title="Bosch"><img src="https://cdn.simpleicons.org/bosch/FFFFFF" alt="Bosch" loading="lazy"/><span className="brand-logo-fallback">BOSCH</span></div>
- <div className="brand-logo-card" title="Siemens"><img src="https://cdn.simpleicons.org/siemens/FFFFFF" alt="Siemens" loading="lazy"/><span className="brand-logo-fallback">SIEMENS</span></div>
- <div className="brand-logo-card" title="Jura"><span className="brand-wordmark jura">JURA</span></div>
- <div className="brand-logo-card" title="Nivona"><span className="brand-wordmark nivona">NIVONA</span></div>
- <div className="brand-logo-card" title="Krups"><span className="brand-wordmark krups">KRUPS</span></div>
- <div className="brand-logo-card" title="Melitta"><span className="brand-wordmark melitta">Melitta</span></div>
- <div className="brand-logo-card" title="Polaris"><span className="brand-wordmark polaris">POLARIS</span></div>
+ <div className="brand-list" role="list" aria-label="Производители кофемашин">
+ {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><span className={`brand-logo brand-${brand.toLowerCase().replace(/[^a-z]/g,"")}`}>{brand}</span></div>)}
  </div></div></section>
  <section className="section container issues-section" id="problems">
  <div className="section-heading editorial-heading"><div><span className="eyebrow orange">01 / НАЙДИТЕ СВОЮ ПРОБЛЕМУ</span><h2>Что случилось с кофемашиной?</h2><p>Выберите симптом. Карточка покажет, что стоит проверить, без открытия приложений и навязчивых звонков.</p></div><a href="#diagnostics" className="quiet-arrow">Разбор неисправностей <ArrowRight size={17}/></a></div>
