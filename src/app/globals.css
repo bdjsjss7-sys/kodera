@@ -105,3 +105,66 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .prepare-panel li span{background:#fff0e1;min-width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:#e66b00}
 @media(max-width:950px){.coffee-page .coffee-type-grid,.coffee-page .care-grid{grid-template-columns:repeat(2,1fr)}.coffee-page .cost-explain,.coffee-page .prepare-panel{grid-template-columns:1fr}.coffee-page .cost-explain{gap:24px}.coffee-page .case-card{grid-template-columns:1fr}.coffee-page .case-grid{gap:11px}}
 @media(max-width:600px){.coffee-page .coffee-type-grid,.coffee-page .care-grid,.coffee-page .case-grid,.coffee-page .cost-grid{grid-template-columns:1fr}.coffee-page .coffee-type-card,.coffee-page .care-card{min-height:auto}.coffee-page .case-card{padding:20px}.coffee-page .cost-explain{padding:24px}.coffee-page .care-emblem{display:none}.coffee-page .prepare-panel{padding:24px}.coffee-page .section{padding-top:49px}.coffee-page .safety-note{padding:16px}}
+
+/* Codera visual redesign: editorial composition, photographic sections, compact diagnostics */
+.coffee-page .editorial-heading{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.coffee-page .editorial-heading>div{max-width:770px}
+.coffee-page .quiet-arrow{display:inline-flex;align-items:center;gap:9px;color:#da6909;font-size:13px;font-weight:800;white-space:nowrap;padding-bottom:5px}
+.coffee-page .issues-section .problem-grid{gap:12px}
+.coffee-page .issues-section .problem-card{min-height:150px;background:linear-gradient(135deg,#fff,#fafafa);padding:22px;border-radius:16px}
+.coffee-page .issues-section .problem-card:focus-visible{outline:3px solid #f58014;outline-offset:3px}
+.coffee-page .issue-icon{width:45px;height:45px;background:#fff2e7;border-radius:13px;display:grid;place-items:center;color:#e46b00;margin-bottom:2px}
+.coffee-page .issue-icon svg{color:inherit}
+.coffee-page .issues-section .problem-card strong{font-size:16px}
+.coffee-page .issues-section .problem-card small{font-size:12px}
+.coffee-page .issues-section .problem-card .tiny-arrow{opacity:.65}
+.coffee-page .coffee-showcase{padding-top:70px}
+.coffee-page .showcase-heading{display:flex;align-items:end;justify-content:space-between;gap:55px;margin-bottom:25px}
+.coffee-page .showcase-heading h2{font-size:clamp(29px,3.3vw,43px);font-weight:900;letter-spacing:-1.5px;line-height:1.13;margin:14px 0 0}
+.coffee-page .showcase-heading>p{max-width:440px;line-height:1.65;font-size:14px;color:#686a6c}
+.coffee-page .showcase-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;min-height:465px}
+.coffee-page .showcase-image{border-radius:22px;min-height:465px;position:relative;background:linear-gradient(0deg,#0e0807e8,transparent 57%),url("https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1300") center/cover no-repeat;overflow:hidden}
+.coffee-page .showcase-image-copy{position:absolute;bottom:36px;left:35px;right:25px;color:white}
+.coffee-page .showcase-image-copy span,.coffee-page .photo-corner{display:inline-block;color:#ffc287;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.coffee-page .showcase-image-copy strong{display:block;font-size:clamp(24px,3vw,35px);line-height:1.1;letter-spacing:-1.2px;max-width:355px;margin-top:12px}
+.coffee-page .showcase-image-copy p{font-size:13px;color:#e7d9ce}
+.coffee-page .showcase-types{background:#fff;border:1px solid #ece9e6;border-radius:22px;padding:14px 26px;display:flex;flex-direction:column;justify-content:center}
+.coffee-page .showcase-type-row{display:grid;grid-template-columns:30px 42px 1fr;gap:13px;align-items:center;border-bottom:1px solid #ebebeb;padding:16px 0}
+.coffee-page .showcase-type-row:last-child{border-bottom:0}
+.coffee-page .showcase-type-num{font-size:13px;color:#d67a21;font-weight:900}
+.coffee-page .showcase-type-icon{color:#f18112}
+.coffee-page .showcase-type-row h3{font-size:17px;margin:0 0 7px}
+.coffee-page .showcase-type-row p{font-size:12px;line-height:1.5;color:#656565;margin:0}
+.coffee-page .diagnostics-section{background:#191918;color:white;margin-top:65px;padding:74px 0 65px}
+.coffee-page .diagnostic-intro{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:25px}
+.coffee-page .diagnostic-intro h2{font-size:clamp(29px,3.5vw,45px);letter-spacing:-1.8px;line-height:1.1;margin:14px 0}
+.coffee-page .diagnostic-intro h2 em{font-style:normal;color:#ff922b}
+.coffee-page .diagnostic-intro>p{font-size:14px;color:#bab6b1;line-height:1.8;max-width:425px}
+.coffee-page .diagnostics-section .case-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.coffee-page .diagnostics-section .case-card{display:grid;grid-template-columns:1fr 1fr;gap:13px;background:#262625;border:1px solid #3b3937;border-radius:17px;padding:23px 25px;color:white}
+.coffee-page .case-top{display:flex;align-items:center;gap:12px;grid-column:1/-1;border-bottom:1px solid #41403d;padding-bottom:15px}
+.coffee-page .diagnostics-section .case-mark{display:grid;place-items:center;background:#392718;color:#ff992e;font-size:13px;font-weight:850;border-radius:8px;width:35px;height:35px}
+.coffee-page .diagnostics-section .case-top h3{margin:0;font-size:20px;letter-spacing:-.4px}
+.coffee-page .case-description{min-width:0}
+.coffee-page .diagnostics-section .case-description>span{color:#ff9b41;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:850}
+.coffee-page .diagnostics-section .case-description>span svg{display:inline-block;vertical-align:middle}
+.coffee-page .diagnostics-section .case-description p{color:#d2ccc5;font-size:12px;line-height:1.65;margin:9px 0 0}
+.coffee-page .diagnostic-footer{display:flex;gap:25px;align-items:center;justify-content:space-between;margin-top:25px}
+.coffee-page .diagnostic-footer>span{display:flex;align-items:center;gap:10px;font-size:13px;color:#d9d5d0}
+.coffee-page .diagnostic-footer>span svg{color:#ff8c1f}
+.coffee-page .benefit-wrap{padding-top:35px}
+.coffee-page .benefit-wrap .dark-benefits{margin-top:0;background:linear-gradient(135deg,#fff7ed,#fff);color:#161412;border:1px solid #f5dec6}
+.coffee-page .benefit-wrap .dark-benefits h2{color:#24201e}
+.coffee-page .benefit-wrap .dark-benefits .eyebrow{color:#dc7511}
+.coffee-page .benefit-wrap .benefit{border-color:#e5d9cf}
+.coffee-page .benefit-wrap .benefit span{color:#635d56}
+.coffee-page .editorial-photo-section{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:75px;margin-bottom:15px}
+.coffee-page .editorial-photo-photo{position:relative;min-height:370px;border-radius:20px 0 0 20px;overflow:hidden;background:linear-gradient(0deg,#120a0755,transparent 45%),url("https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1300") center/cover no-repeat}
+.coffee-page .photo-corner{position:absolute;bottom:21px;left:25px;background:#17110cba;border:1px solid #ffab5088;border-radius:30px;padding:9px 13px}
+.coffee-page .editorial-photo-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:0 20px 20px 0;background:#fff;border:1px solid #ece7e2;padding:36px 40px}
+.coffee-page .editorial-photo-text h2{font-size:clamp(25px,2.75vw,36px);font-weight:900;letter-spacing:-1.2px;line-height:1.18;margin:15px 0}
+.coffee-page .editorial-photo-text p{font-size:14px;line-height:1.8;color:#656467;margin:0 0 22px}
+.coffee-page .case-card .case-mark{grid-column:auto}
+@media(max-width:1050px){.coffee-page .showcase-heading,.coffee-page .diagnostic-intro{align-items:start;flex-direction:column;gap:10px}.coffee-page .showcase-layout{grid-template-columns:1fr 1fr}.coffee-page .editorial-photo-text{padding:28px}}
+@media(max-width:760px){.coffee-page .editorial-heading{align-items:start;flex-direction:column;gap:6px}.coffee-page .showcase-layout,.coffee-page .editorial-photo-section{grid-template-columns:1fr}.coffee-page .showcase-image{min-height:340px}.coffee-page .showcase-types{padding:10px 20px}.coffee-page .diagnostics-section{padding:52px 0}.coffee-page .diagnostics-section .case-grid{grid-template-columns:1fr}.coffee-page .diagnostic-footer{flex-direction:column;align-items:stretch}.coffee-page .diagnostic-footer .btn{width:100%}.coffee-page .editorial-photo-photo{min-height:275px;border-radius:20px 20px 0 0}.coffee-page .editorial-photo-text{border-radius:0 0 20px 20px}.coffee-page .issues-section .problem-card{min-height:155px}.coffee-page .case-top h3{font-size:18px}}
+@media(max-width:400px){.coffee-page .diagnostics-section .case-card{padding:18px;gap:10px}.coffee-page .showcase-image-copy{left:22px}.coffee-page .showcase-type-row{grid-template-columns:25px 34px 1fr;gap:8px}}
