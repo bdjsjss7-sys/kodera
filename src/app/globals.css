@@ -836,3 +836,35 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 @media(max-width:1150px){.coffee-page.washer-service .washer-brand-strip .brand-list{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 @media(max-width:700px){.coffee-page.washer-service .washer-brand-strip .brand-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}.coffee-page.washer-service .washer-brand-strip .washer-brand-image{max-width:80px!important;height:21px!important;max-height:21px!important}}
 @media(max-width:380px){.coffee-page.washer-service .washer-brand-strip .brand-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Washer service: continuous tonal rhythm, warm neutral surfaces, consistent cards. */
+.coffee-page.washer-service{--washer-paper:#f2f0ed;--washer-card:#faf9f7;--washer-line:#dedad5;--washer-dark:#23211f;--washer-dark-card:#2d2a27;--washer-dark-line:#49413a;background:var(--washer-paper)}
+.coffee-page.washer-service main{background:var(--washer-paper);overflow:hidden}
+.coffee-page.washer-service .washer-section{max-width:1440px;padding-inline:clamp(20px,4.6vw,76px);padding-block:44px}
+.coffee-page.washer-service .washer-dark{background:linear-gradient(180deg,#171615 0%,#24221f 100%);border-top:1px solid #342d25;color:#f7f4f0}
+.coffee-page.washer-service .washer-dark+.washer-tone-light{padding-top:52px}
+.coffee-page.washer-service .washer-tone-light{background:var(--washer-paper);color:#24211e}
+.coffee-page.washer-service .washer-tone-light+.washer-tone-light{padding-top:25px}
+.coffee-page.washer-service .washer-tone-dark{position:relative;isolation:isolate;color:#f7f4f0;background:var(--washer-dark)}
+.coffee-page.washer-service .washer-tone-dark::before{content:"";position:absolute;inset:0 -100vw;background:linear-gradient(120deg,#272421,#1e1c1a);z-index:-1}
+.coffee-page.washer-service .washer-tone-dark+.washer-tone-light{padding-top:52px}
+.coffee-page.washer-service .washer-section h2{font-weight:800;letter-spacing:-.8px;line-height:1.18}
+.coffee-page.washer-service .washer-tone-light .washer-kicker{color:#a84d0c}
+.coffee-page.washer-service .washer-tone-dark .washer-kicker{color:#ffad62}
+.coffee-page.washer-service .washer-tone-light .washer-types article,.coffee-page.washer-service .washer-tone-light .washer-photo-grid figure,.coffee-page.washer-service .washer-prices{background:var(--washer-card);border-color:var(--washer-line);box-shadow:0 3px 12px #2b211a06}
+.coffee-page.washer-service .washer-types,.coffee-page.washer-service .washer-photo-grid{align-items:stretch;gap:14px}
+.coffee-page.washer-service .washer-types article{height:100%}
+.coffee-page.washer-service .washer-photo-grid figcaption{padding:17px}
+.coffee-page.washer-service .washer-tone-light .washer-muted,.coffee-page.washer-service .washer-photo-credit{color:#66605b}
+.coffee-page.washer-service .washer-faults details,.coffee-page.washer-service .washer-errors>details,.coffee-page.washer-service .washer-faq details{background:var(--washer-dark-card);border:1px solid var(--washer-dark-line);border-radius:10px;color:#f7f4f0}
+.coffee-page.washer-service .washer-tone-dark .washer-muted,.coffee-page.washer-service .washer-errors summary small{color:#c3b9af}
+.coffee-page.washer-service .washer-errors details details{background:transparent;border-top-color:var(--washer-dark-line)}
+.coffee-page.washer-service .washer-errors a{color:#ffb777;text-decoration:underline;text-underline-offset:3px}
+.coffee-page.washer-service .washer-tone-dark summary:hover,.coffee-page.washer-service .washer-faults summary:hover{background:#ffffff08}
+.coffee-page.washer-service .washer-prices>div{border-color:#e4dfda}
+.coffee-page.washer-service .washer-warranty{background:linear-gradient(115deg,#30271e,#211d19);border-color:#715135}
+.coffee-page.washer-service .washer-local .washer-districts span{background:var(--washer-card);border-color:var(--washer-line)}
+.coffee-page.washer-service .washer-contact-section{padding-top:14px;padding-bottom:38px}
+.coffee-page.washer-service .washer-contact-section .washer-warranty{margin-top:0}
+.coffee-page.washer-service .washer-footer{max-width:none;background:#171615;color:#d9d2ca;border-top:1px solid #3c352e;padding-inline:clamp(20px,4.6vw,76px)}
+@media(max-width:760px){.coffee-page.washer-service .washer-section{padding-inline:16px;padding-block:30px}.coffee-page.washer-service .washer-tone-light+.washer-tone-light{padding-top:18px}.coffee-page.washer-service .washer-dark+.washer-tone-light,.coffee-page.washer-service .washer-tone-dark+.washer-tone-light{padding-top:35px}.coffee-page.washer-service .washer-contact-section{padding-top:10px}.coffee-page.washer-service .washer-footer{padding-bottom:85px}}
