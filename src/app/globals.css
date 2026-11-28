@@ -821,3 +821,10 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page.washer-service .hero-contact a.contact-number svg{color:#ff8516!important}
 @media(max-width:1100px){.washer-hero-art{inset:0 0 0 38%;opacity:.68}}
 @media(max-width:760px){.washer-hero-art{inset:0 0 40% 25%;opacity:.4}.washer-hero-art img{object-position:right top}}
+
+/* Local Codera hero artwork; photograph edges fade at the actual image boundary. */
+.coffee-page.washer-service .hero.washer-shared-hero .washer-hero-art{inset:12px 17% 55px 34%;display:flex;justify-content:center;align-items:center;mask-image:none;-webkit-mask-image:none;opacity:1}
+.coffee-page.washer-service .hero.washer-shared-hero .washer-hero-art img{display:block!important;position:relative;width:auto;max-width:100%;height:100%;object-fit:contain;opacity:1;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+.coffee-page.washer-service .hero.washer-shared-hero .washer-hero-art:after{background:linear-gradient(0deg,#0b0b0b,transparent 10%,transparent 94%,#0b0b0b)}
+@media(max-width:1100px){.coffee-page.washer-service .hero.washer-shared-hero .washer-hero-art{inset:0 0 0 35%;opacity:.55}}
+@media(max-width:760px){.coffee-page.washer-service .hero.washer-shared-hero .washer-hero-art{inset:0 0 44% 22%;opacity:.32}}
