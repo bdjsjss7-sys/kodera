@@ -19,7 +19,7 @@ const problems=[
  {icon:AlertTriangle,label:"Ошибка на дисплее",desc:"Появился код неисправности"},
  {icon:Volume2,label:"Шумит при работе",desc:"Посторонние звуки и вибрации"}
 ];
-const brands=["De’Longhi","Philips","Saeco","Bosch","Siemens","Jura","Nivona","Krups","Melitta","Polaris"];
+const brands=["De’Longhi","Philips","Saeco","Bosch","Siemens","Jura","Nivona","Krups","Melitta","Polaris","Miele","Gaggia","Nespresso","Smeg","Ariete","Bork","Redmond","Electrolux","Tchibo","Kenwood"];
 const services=[
  ["Диагностика","По результатам проверки"],
  ["Чистка и декальцинация","По состоянию кофемашины"],
@@ -98,7 +98,7 @@ export default function CoffeePage(){return <div className="coffee-page">
  <div className="hero-proofbar"><div><span className="proof-icon"><ShieldCheck size={23}/></span><span><strong>Согласование стоимости</strong><small>До начала ремонта</small></span></div><div><span className="proof-icon"><Home size={23}/></span><span><strong>Выезд к клиенту</strong><small>Дом или офис по согласованию</small></span></div><div><span className="proof-icon"><Settings2 size={23}/></span><span><strong>Работа с разными марками</strong><small>Philips, De’Longhi, Saeco и другие</small></span></div><div><span className="proof-icon"><HeartHandshake size={23}/></span><span><strong>Понятный процесс</strong><small>Диагностика, решение, результат</small></span></div></div>
  </div></section>
  <section className="brand-strip" id="brands"><div className="container brands-inner">
- <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Проверим возможность ремонта вашей модели при обращении. Указанные бренды не означают официальное партнёрство.</p></div>
+ <div className="brand-heading"><div className="brand-eyebrow">ПОПУЛЯРНЫЕ ПРОИЗВОДИТЕЛИ</div><h2>Ремонт кофемашин разных марок</h2><p>Работаем с разными производителями. Возможность ремонта конкретной модели уточним при обращении.</p></div>
  <div className="brand-list" role="list" aria-label="Производители кофемашин">
   {brands.map((brand)=><div className="brand-logo-card" role="listitem" key={brand}><BrandLogo name={brand} slug={brand==="De’Longhi"?"delonghi":brand.toLowerCase()} /></div>)}
  </div></div></section>
