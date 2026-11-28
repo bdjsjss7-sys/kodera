@@ -894,3 +894,19 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .dishwasher-service .dishwasher-technical-photos figcaption{flex:1;padding:16px}
 .dishwasher-service .dishwasher-technical-photos figcaption h3{font-size:16px}
 @media(max-width:760px){.dishwasher-service .dishwasher-technical-photos{grid-template-columns:1fr}.dishwasher-service .dishwasher-technical-photos img,.dishwasher-service .dishwasher-technical-photos figure:nth-child(2) img{height:200px}}
+
+/* Dishwasher: nine unified editorial cards, warmer surface and charcoal accents. */
+.coffee-page.dishwasher-service .washer-technical{padding-top:40px;padding-bottom:48px}
+.coffee-page.dishwasher-service .dishwasher-parts-intro{max-width:850px;color:#625a53}
+.coffee-page.dishwasher-service .dishwasher-technical-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
+.coffee-page.dishwasher-service .dishwasher-technical-photos figure{display:flex;flex-direction:column;overflow:hidden;margin:0;background:#faf9f7;border:1px solid #dcd6cf;border-radius:12px;box-shadow:0 3px 12px #2b211a09}
+.coffee-page.dishwasher-service .dishwasher-part-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ded9d2;border-bottom:1px solid #d4ccc2;display:flex;align-items:center;justify-content:center}
+.coffee-page.dishwasher-service .dishwasher-technical-photos .dishwasher-part-media img{display:block;width:100%;height:100%;object-fit:contain;padding:0;background:transparent}
+.coffee-page.dishwasher-service .dishwasher-part-number{position:absolute;top:10px;left:10px;background:#24211eee;color:#ffc08a;border:1px solid #ffffff35;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.6px}
+.coffee-page.dishwasher-service .dishwasher-technical-photos figcaption{display:flex;flex-direction:column;flex:1;padding:16px 18px 13px}
+.coffee-page.dishwasher-service .dishwasher-technical-photos figcaption h3{font-size:17px;line-height:1.3;margin:0 0 9px;color:#25221e}
+.coffee-page.dishwasher-service .dishwasher-technical-photos figcaption p{font-size:13px;line-height:1.55;color:#504a44;margin:0 0 13px}
+.coffee-page.dishwasher-service .dishwasher-technical-photos .washer-photo-credit{margin-top:auto;font-size:10px!important;color:#6b6157}
+.coffee-page.dishwasher-service .dishwasher-technical-photos figure:hover{border-color:#bd936c;box-shadow:0 5px 16px #2b211a12}
+@media(max-width:900px){.coffee-page.dishwasher-service .dishwasher-technical-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.coffee-page.dishwasher-service .dishwasher-technical-photos{grid-template-columns:1fr;gap:12px}.coffee-page.dishwasher-service .washer-technical{padding-block:28px}}
