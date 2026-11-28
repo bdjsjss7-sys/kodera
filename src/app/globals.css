@@ -794,3 +794,18 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .washer-page .washer-editorial .washer-photo-grid figure:nth-child(3) img{object-position:center 65%}
 @media(max-width:760px){.washer-page .washer-hero-grid{grid-template-columns:1fr;gap:18px}.washer-page .washer-hero h1{font-size:clamp(32px,8vw,46px);letter-spacing:-1px}.washer-page .washer-hero aside img{height:300px;max-height:none}.washer-page .washer-editorial .washer-photo-grid img{height:210px}}
 @media(max-width:480px){.washer-page .washer-hero aside img{height:265px}.washer-page .washer-editorial .washer-photo-grid img{height:200px}}
+
+/* Washer uses the established Codera service hero, not a separate card layout. */
+.coffee-page.washer-service .hero.washer-shared-hero{
+ position:relative;
+ background-color:#0b0b0b!important;
+ background-image:linear-gradient(90deg,#0b0b0b 0%,#0b0b0b 24%,#0b0b0be0 34%,#0b0b0b30 56%,#0b0b0b30 70%,#0b0b0b 94%),linear-gradient(0deg,#0b0b0b 0%,transparent 20%,transparent 80%,#0b0b0b60 100%),url("https://images.pexels.com/photos/4700391/pexels-photo-4700391.jpeg?auto=compress&cs=tinysrgb&w=1920")!important;
+ background-repeat:no-repeat!important;
+ background-size:cover,cover,auto 108%!important;
+ background-position:center,center,66% 50%!important;
+}
+.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1{font-size:clamp(38px,4.1vw,68px);line-height:1.06;letter-spacing:-1.8px}
+.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1 em{display:block}
+.washer-hero-source{position:absolute;right:16px;bottom:3px;z-index:3;color:#c6bdb5!important;font-size:10px}
+@media(max-width:1100px){.coffee-page.washer-service .hero.washer-shared-hero{background-position:center,center,80% center!important;background-size:cover,cover,auto 100%!important}}
+@media(max-width:760px){.coffee-page.washer-service .hero.washer-shared-hero{background-image:linear-gradient(90deg,#0b0b0bec,#0b0b0b80),linear-gradient(0deg,#0b0b0b 5%,transparent 70%,#0b0b0b70),url("https://images.pexels.com/photos/4700391/pexels-photo-4700391.jpeg?auto=compress&cs=tinysrgb&w=900")!important;background-size:cover,cover,auto 55%!important;background-position:center,center,65% top!important}.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1{font-size:clamp(32px,8.5vw,49px)!important}}
