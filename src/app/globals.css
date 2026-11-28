@@ -600,3 +600,12 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .error-safety svg{flex-shrink:0}
 @media(max-width:950px){.coffee-page .compact-fault-grid,.coffee-page .error-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.coffee-page .compact-fault-grid,.coffee-page .error-brand-grid{grid-template-columns:1fr}.coffee-page .compact-fault summary,.coffee-page .error-brand summary{min-height:54px}.coffee-page .brand-error-section{padding-top:26px;padding-bottom:26px}}
+
+/* Model-specific nested error rows keep the larger technical reference compact. */
+.coffee-page .error-entry-detail{padding:0;border-top:1px solid #e6e6e6}
+.coffee-page .error-entry-detail>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;min-height:0;padding:9px 3px}
+.coffee-page .error-entry-detail>summary h3{grid-column:1;grid-row:1;margin:0;font-size:13px}
+.coffee-page .error-entry-detail>summary small{grid-column:1;grid-row:2;margin:0}
+.coffee-page .error-entry-detail>summary .fault-plus{grid-column:2;grid-row:1/3;align-self:center;font-size:18px}
+.coffee-page .error-entry-content{padding:0 4px 9px}
+.coffee-page .error-entry-content .error-entry-disclaimer{font-size:11px;color:#686868}
