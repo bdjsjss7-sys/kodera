@@ -269,3 +269,49 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
  .coffee-page .hero-actions .btn{width:100%}
  .coffee-page .hero-proofbar{grid-template-columns:1fr}
 }
+
+
+/* Codera 2026: Full-width cinematic hero. Image is behind content, not a separate column. */
+.coffee-page .hero{background:#090909;isolation:isolate;position:relative;overflow:hidden}
+.coffee-page .hero:before{display:none}
+.coffee-page .hero .container{max-width:1510px;padding-left:clamp(20px,4.2vw,76px);padding-right:clamp(20px,4.2vw,76px);position:relative}
+.coffee-page .crumbs{position:relative;z-index:4;padding:23px 0 18px}
+.coffee-page .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,335px);gap:clamp(30px,5vw,80px);align-items:center;min-height:610px;position:relative;padding-bottom:75px}
+.coffee-page .hero-copy{grid-column:1;position:relative;z-index:3;max-width:610px;padding:0}
+.coffee-page .hero h1{font-size:clamp(46px,4.5vw,75px);line-height:1.04;letter-spacing:-2.9px;font-weight:900;max-width:660px;margin:23px 0}
+.coffee-page .hero h1 em{font-size:1.05em;display:block;margin:9px 0 0;color:#ff8a14}
+.coffee-page .hero-lead{max-width:515px;font-size:16px;line-height:1.66;color:#e8e1dc}
+.coffee-page .hero-benefits{gap:20px;margin:29px 0 27px}
+.coffee-page .hero-benefits span{color:#f0e7df;font-size:12px}
+.coffee-page .hero-actions .btn{min-height:54px;padding:13px 20px;font-size:13px}
+.coffee-page .hero-visual{position:absolute;inset:-60px -80px -60px 18%;height:auto;width:auto;margin:0;z-index:0;pointer-events:none}
+.coffee-page .premium-machine-scene{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;mask-image:none;-webkit-mask-image:none;overflow:hidden;background:#130e0a}
+.coffee-page .premium-machine-image{width:100%;height:100%;object-fit:cover;object-position:61% 50%;display:block;filter:brightness(.88) contrast(1.07) saturate(1.05)}
+.coffee-page .premium-image-filter{position:absolute;inset:0;background:linear-gradient(90deg,#090909 0%,#090909ed 14%,#090909a1 35%,#09090934 65%,#090909a6 100%),linear-gradient(0deg,#090909 0%,transparent 27%,transparent 76%,#0909097a 100%)}
+.coffee-page .premium-image-tag{display:none}
+.coffee-page .hero-contact{grid-column:2!important;position:relative;z-index:3;width:100%;min-width:0;max-width:335px;margin:0;justify-self:end;align-self:center;padding:27px 22px;background:#1d1815ed;border:1px solid #ac6e36;border-radius:19px;box-shadow:0 23px 65px #000b;backdrop-filter:blur(14px)}
+.coffee-page .hero-contact .contact-number{font-size:18px}
+.coffee-page .hero-proofbar{position:relative;z-index:3;margin:0 0 28px;grid-template-columns:repeat(4,minmax(0,1fr));background:#1b1715e8;border-color:#60472f;backdrop-filter:blur(12px)}
+.coffee-page .hero-proofbar>div{padding:17px 15px}
+.coffee-page .brand-strip{background:#121212;border-top:1px solid #292320;color:#fff;padding:34px 0 39px}
+.coffee-page .brands-inner{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center;padding-top:0;padding-bottom:0}
+.coffee-page .brand-heading{min-width:0}
+.coffee-page .brand-eyebrow{font-size:10px;color:#ff9a37;letter-spacing:1.45px;font-weight:900;margin-bottom:10px}
+.coffee-page .brand-heading h2{font-size:22px;font-weight:850;line-height:1.16;letter-spacing:-.6px;margin:0 0 11px}
+.coffee-page .brand-heading p{font-size:12px;line-height:1.55;color:#b4aeaa;margin:0}
+.coffee-page .brand-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.coffee-page .brand-logo-card{min-height:72px;min-width:0;border:1px solid #393533;border-radius:12px;background:linear-gradient(145deg,#242221,#181716);display:flex;align-items:center;justify-content:center;padding:14px 10px;box-shadow:inset 0 1px 0 #ffffff0c;overflow:hidden}
+.coffee-page .brand-logo-card img{display:block;max-width:95%;width:auto;height:25px;object-fit:contain}
+.coffee-page .brand-logo-fallback{display:none}
+.coffee-page .brand-wordmark{color:white;font-size:clamp(13px,1.2vw,19px);font-weight:900;line-height:1;letter-spacing:-.6px;white-space:nowrap}
+.coffee-page .brand-wordmark.delonghi{font-family:Georgia,serif;font-style:italic;font-size:19px}
+.coffee-page .brand-wordmark.saeco{font-style:italic;font-size:21px}
+.coffee-page .brand-wordmark.jura{letter-spacing:3px;font-size:20px;font-weight:850}
+.coffee-page .brand-wordmark.nivona{letter-spacing:1px}
+.coffee-page .brand-wordmark.krups{font-weight:950;letter-spacing:1px}
+.coffee-page .brand-wordmark.melitta{font-style:italic;font-family:Georgia,serif;font-size:20px}
+.coffee-page .brand-wordmark.polaris{letter-spacing:2px;font-size:17px}
+@media(max-width:1150px){.coffee-page .brands-inner{grid-template-columns:1fr;gap:18px}.coffee-page .brand-heading{max-width:600px}.coffee-page .brand-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:920px){.coffee-page .hero-grid{grid-template-columns:1fr;gap:28px;padding-bottom:34px;min-height:auto}.coffee-page .hero-copy{grid-column:1;max-width:610px;padding-top:12px}.coffee-page .hero-visual{inset:-50px -45px 0 8%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#090909 0%,#090909cf 25%,#0909099e 65%,#0909099e 100%),linear-gradient(0deg,#090909 0%,transparent 43%,#090909b8 100%)}.coffee-page .hero-contact{grid-column:1!important;justify-self:start;max-width:470px;width:100%;margin-bottom:0}.coffee-page .hero-proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.coffee-page .hero-grid{padding-bottom:24px}.coffee-page .hero h1{font-size:clamp(39px,9vw,52px)}.coffee-page .hero-visual{inset:-45px -20px -10px 0}.coffee-page .premium-machine-image{object-position:65% 50%}.coffee-page .premium-image-filter{background:linear-gradient(90deg,#090909e8 0%,#0909099d 55%,#090909a1 100%),linear-gradient(0deg,#0909098c,transparent 34%,#090909 100%)}.coffee-page .hero-contact{background:#1d1815f2}.coffee-page .hero-proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}.coffee-page .brand-list{grid-template-columns:repeat(2,minmax(0,1fr))}.coffee-page .brand-logo-card{min-height:65px}}
+@media(max-width:420px){.coffee-page .hero-proofbar{grid-template-columns:1fr}.coffee-page .hero h1{font-size:37px}.coffee-page .hero-actions .btn{width:100%}.coffee-page .brand-wordmark{font-size:17px}}
