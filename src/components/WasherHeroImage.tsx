@@ -1,6 +1,1 @@
-"use client";
-import {useState} from "react";
-export function WasherHeroImage(){
- const [failed,setFailed]=useState(false);
- return <img className="washer-main-photo" src={failed?"/washer-hero.svg":"/washer-hero.jpg"} alt="" fetchPriority="high" onError={()=>setFailed(true)}/>;
-}
+export function WasherHeroImage(){return <img className="washer-main-photo" src="/codera-washer-hero.webp" alt="" width={622} height={679} fetchPriority="high"/>;}
