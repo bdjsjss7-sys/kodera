@@ -22,7 +22,6 @@ export const applianceTypes = [
  ["remont-vytyazhek","Вытяжки"],
  ["remont-robotov-pylesosov","Роботы-пылесосы"],
  ["remont-pylesosov","Пылесосы"],
- ["remont-multivarok","Мультиварки"],
  ["remont-parogeneratorov","Парогенераторы"],
  ["remont-kondicionerov","Кондиционеры"],
  ["remont-vodonagrevateley","Водонагреватели"]
