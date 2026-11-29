@@ -16,7 +16,7 @@ try {
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto(url+"/grodno/remont-kofemashin/",{waitUntil:"domcontentloaded"});
   await page.screenshot({path:"qa-artifacts/service-"+width+".png",fullPage:false});
-  const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+  const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0).slice(0,15).map(e=>({tag:e.tagName,className:String(e.className),right:e.getBoundingClientRect().right}))}));
   assert(size.scroll<=size.viewport+2,"Horizontal overflow at "+width+": "+JSON.stringify(size));
   assert.equal(await page.locator("h1").count(),1);
   assert.equal(await page.locator(".brand-logo-card").count(),21);
