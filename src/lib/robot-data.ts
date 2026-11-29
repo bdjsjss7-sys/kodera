@@ -181,6 +181,15 @@ export const robotErrors=[
         "diagnosis": "Проверка воздушного тракта и фильтра.",
         "model": "Модели из справочной статьи Roborock Error 10",
         "source": "https://support.roborock.com/hc/en-us/articles/360035731571-What-should-I-do-when-error-10-occurs"
+      },
+      {
+        "code": "Error 42",
+        "title": "Заблокирована щётка обслуживания станции",
+        "cause": "Препятствие в механизме промывки.",
+        "action": "Отключите станцию от сети и очистите доступный узел по инструкции.",
+        "diagnosis": "Проверяем привод щётки и положение механизма.",
+        "model": "S7 MaxV Ultra и совместимые станции с моющей щёткой",
+        "source": "https://support.roborock.com/hc/en-us/articles/6569168939033-What-should-I-do-if-the-robot-alerts-Error-42-Maintenance-brush-jammed"
       }
     ]
   },
@@ -538,6 +547,24 @@ export const robotErrors=[
         "diagnosis": "Проверка питания, привода и связи.",
         "model": "Модели с сообщением LDS Abnormal",
         "source": "https://dreametech.zendesk.com/hc/en-us/articles/56992461043609-Robot-Vacuum-and-Mop-LDS-Abnormal"
+      },
+      {
+        "code": "Abnormal Washboard Water Level",
+        "title": "Ненормальный уровень воды в поддоне",
+        "cause": "Нарушение герметичности бака грязной воды, засор или неправильная установка поддона.",
+        "action": "Отключите станцию, проверьте посадку бака, уплотнение и съёмный поддон.",
+        "diagnosis": "Проверяем откачку, герметичность и контроль уровня.",
+        "model": "Роботы со станцией промывки, применимость по руководству",
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/55645216613401-Robot-Vacuum-and-Mop-Abnormal-Washboard-Water-Level"
+      },
+      {
+        "code": "Washboard Water Level Abnormal",
+        "title": "Ошибка уровня воды при промывке ролика",
+        "cause": "Нарушение уплотнения соединения бака грязной воды или отвода воды.",
+        "action": "Проверьте посадку и состояние доступного уплотнения по инструкции.",
+        "diagnosis": "Проверяем герметичность тракта и откачку.",
+        "model": "Aqua 10 Roller",
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/52091825769753-Aqua-10-Roller-Washboard-Water-Level-Abnormal"
       }
     ]
   },
@@ -561,6 +588,51 @@ export const robotErrors=[
         "diagnosis": "Диагностика LDS.",
         "model": "DEEBOT N20e Plus",
         "source": "https://help.ecovacs.com/ch-it/support/deebot-n20e-plus-white"
+      },
+      {
+        "code": "Water tank not installed or low water level",
+        "title": "Бак не установлен или мало воды",
+        "cause": "Посадка бака, недостаток воды или распознавание.",
+        "action": "Проверьте уровень и установите бак по инструкции.",
+        "diagnosis": "Проверяем контроль уровня и присутствия.",
+        "model": "DEEBOT T80S OMNI",
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+      },
+      {
+        "code": "Bumper is stuck",
+        "title": "Заклинил бампер",
+        "cause": "Механическое препятствие или нарушение сигнала.",
+        "action": "Выключите робот и осмотрите зазоры.",
+        "diagnosis": "Проверяем ход и датчики.",
+        "model": "DEEBOT T80S OMNI",
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+      },
+      {
+        "code": "Dust Bag installation error",
+        "title": "Ошибка установки мешка",
+        "cause": "Мешок отсутствует, установлен неправильно или не распознаётся.",
+        "action": "Установите совместимый мешок по инструкции.",
+        "diagnosis": "Проверяем посадку и распознавание.",
+        "model": "DEEBOT T80S OMNI",
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+      },
+      {
+        "code": "Water Tray Not Installed",
+        "title": "Поддон не установлен",
+        "cause": "Посадка поддона или распознавание.",
+        "action": "Установите поддон по руководству.",
+        "diagnosis": "Проверяем датчик и соединения.",
+        "model": "DEEBOT X9 PRO OMNI",
+        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni"
+      },
+      {
+        "code": "Clean Water Tank Anomaly",
+        "title": "Ошибка бака чистой воды",
+        "cause": "Недостаток воды, посадка бака или нарушение контроля.",
+        "action": "Проверьте бак по инструкции.",
+        "diagnosis": "Проверяем подачу и контроль уровня.",
+        "model": "DEEBOT X9 PRO OMNI",
+        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni"
       }
     ]
   },
