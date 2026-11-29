@@ -955,3 +955,42 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .dryer-service #error-codes .washer-errors details{background:#302b27;color:#f8f4ef;border-color:#51473e}.dryer-service #error-codes .washer-errors summary,.dryer-service #error-codes .washer-errors p,.dryer-service #error-codes .washer-errors strong{color:#f8f4ef}.dryer-service #error-codes .washer-errors a{color:#ffb779;text-decoration:underline}.dryer-service #error-codes .washer-errors small{color:#d9c4b0}.dryer-service #error-codes .washer-types article{background:#302b27;color:#f8f4ef}.dryer-service #error-codes .washer-types article p{color:#e4d7cc}
 
 .dryer-service .dryer-brand-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.dryer-service .dryer-brand-tabs button{border:1px solid #665646;border-radius:8px;background:#302b27;color:#fff;padding:10px 14px;cursor:pointer}.dryer-service .dryer-brand-tabs button[aria-pressed=true]{border-color:#ff9c45;color:#ffb77b;background:#3b2c20}.dryer-service .dryer-brand-tabs small{margin-left:5px}.dryer-service .dryer-error-list{display:grid;gap:8px}.dryer-service .dryer-error-list details{background:#302b27;border:1px solid #51473e;border-radius:9px;color:#f8f4ef}.dryer-service .dryer-error-list summary{display:grid;grid-template-columns:100px 140px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:15px;cursor:pointer;list-style:none}.dryer-service .dryer-error-list summary::-webkit-details-marker{display:none}.dryer-service .dryer-error-list summary>b,.dryer-service .dryer-error-list summary>span{color:#ffad62}.dryer-service .dryer-error-list details>div{padding:0 18px 14px;line-height:1.65}.dryer-service .dryer-error-list a{color:#ffad62;text-decoration:underline}.dryer-service .dryer-error-list summary:focus-visible,.dryer-service .dryer-brand-tabs button:focus-visible{outline:2px solid #ffad62;outline-offset:2px}@media(max-width:600px){.dryer-service .dryer-error-list summary{grid-template-columns:70px minmax(0,1fr) 18px;gap:8px}.dryer-service .dryer-error-list summary small{grid-column:2}.dryer-service .dryer-error-list summary strong{grid-column:1/3;grid-row:2}.dryer-service .dryer-error-list summary span{grid-column:3;grid-row:1}}
+
+/* Shared appliance error search. All entries server-rendered; filters only change visibility. */
+.codera-error-search{color:#f8f4ef;background:#23211f;padding:clamp(14px,2.5vw,28px);border:1px solid #51473e;border-radius:14px;margin:20px 0;min-width:0}
+.codera-error-search .ces-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.codera-error-search .ces-intro h3{font-size:24px;color:#fff;margin:0 0 8px}
+.codera-error-search .ces-intro p{color:#d9d0c7;max-width:760px;margin:0;line-height:1.5}
+.codera-error-search .ces-total{color:#ffb779;border:1px solid #66513e;border-radius:8px;padding:9px 12px;font-size:13px}
+.codera-error-search .ces-controls{display:grid;grid-template-columns:1.5fr 1fr auto;gap:12px;align-items:end;margin:22px 0 16px}
+.codera-error-search .ces-controls label{display:flex;flex-direction:column;gap:7px;color:#fff;font-size:13px;font-weight:700;min-width:0}
+.codera-error-search .ces-controls label span{display:flex;align-items:center;gap:8px}
+.codera-error-search input,.codera-error-search select,.codera-error-search button{font:inherit;color:#fff;background:#302b27;border:1px solid #76695e;border-radius:8px;min-height:44px;padding:10px 12px;box-sizing:border-box;color-scheme:dark}
+.codera-error-search input,.codera-error-search select{width:100%;min-width:0}
+.codera-error-search input::placeholder{color:#c6b8aa}
+.codera-error-search button{cursor:pointer}
+.codera-error-search .ces-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.codera-error-search .ces-tabs button{min-height:38px;padding:8px 12px;font-size:13px}
+.codera-error-search .ces-tabs button[aria-pressed=true]{color:#ffb779;border-color:#ff9c45;background:#3b2c20}
+.codera-error-search .ces-tabs small{margin-left:5px;color:#d9c4b0}
+.codera-error-search .ces-count{color:#ffcb9e;font-size:13px;margin:16px 0}
+.codera-error-search .ces-list{display:grid;gap:8px}
+.codera-error-search .ces-list details{display:block;background:#302b27;border:1px solid #51473e;border-radius:9px;color:#f8f4ef;margin:0}
+.codera-error-search .ces-list details[hidden]{display:none!important}
+.codera-error-search .ces-list details.ces-exact{border-color:#d18b4e}
+.codera-error-search .ces-list summary{display:grid;grid-template-columns:minmax(80px,1fr) minmax(90px,.8fr) minmax(0,2fr) 18px;gap:14px;align-items:center;padding:15px;cursor:pointer;list-style:none;color:#fff}
+.codera-error-search .ces-list summary::-webkit-details-marker{display:none}
+.codera-error-search .ces-code,.codera-error-search .ces-plus{color:#ffad62;font-weight:800;overflow-wrap:anywhere}
+.codera-error-search .ces-list summary small{color:#d9c4b0;overflow-wrap:anywhere}
+.codera-error-search .ces-list summary strong{color:#fff;overflow-wrap:anywhere}
+.codera-error-search details[open] .ces-plus{transform:rotate(45deg)}
+.codera-error-search .ces-body{padding:0 18px 16px;line-height:1.65;overflow-wrap:anywhere}
+.codera-error-search .ces-body p{color:#eee6dd;margin:9px 0}
+.codera-error-search .ces-body .ces-note,.codera-error-search .ces-model{font-size:13px;color:#d4c5b7}
+.codera-error-search a{color:#ffb779!important;text-decoration:underline}
+.codera-error-search .ces-links{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.codera-error-search .ces-empty{padding:18px;border:1px solid #665646;border-radius:9px}
+.codera-error-search .ces-safety{display:flex;gap:8px;align-items:flex-start;color:#f2c69e;font-size:13px;margin:18px 0 0}
+.codera-error-search .ces-safety svg{flex-shrink:0}
+.codera-error-search :focus-visible{outline:2px solid #ffad62;outline-offset:3px}
+@media(max-width:700px){.codera-error-search .ces-controls{grid-template-columns:1fr}.codera-error-search .ces-list summary{grid-template-columns:minmax(70px,1fr) minmax(0,1fr) 18px;gap:8px;padding:12px}.codera-error-search .ces-list summary strong{grid-column:1/3;grid-row:2}.codera-error-search .ces-list summary .ces-plus{grid-column:3;grid-row:1}.codera-error-search .ces-body{padding:0 12px 12px}}

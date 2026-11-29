@@ -1,0 +1,10 @@
+import {errorBrands,guidePath} from "@/lib/coffee-routes";
+import {washerErrors} from "@/lib/washer";
+import {dishwasherErrors} from "@/lib/dishwasher";
+import {dishwasherErrorPath,dishwasherSlug} from "@/lib/dishwasher-routes";
+import {dryerErrors} from "@/lib/dryer-errors";
+import type {SearchGroup} from "@/components/ApplianceErrorSearch";
+export const coffeeSearchGroups:SearchGroup[]=errorBrands.map(b=>({brand:b.brand,entries:b.entries.map(e=>({code:e.code,title:e.title,displayMessage:e.displayMessage,model:e.model,source:e.source,action:e.action,cause:e.meaning,href:guidePath(b.slug,e.slug)}))}));
+export const washerSearchGroups:SearchGroup[]=washerErrors.map(b=>({brand:b.brand,entries:b.entries}));
+export const dishwasherSearchGroups:SearchGroup[]=dishwasherErrors.map(b=>({brand:b.brand,entries:b.entries.map(e=>({...e,href:dishwasherErrorPath(dishwasherSlug(b.brand),dishwasherSlug(e.code))}))}));
+export const dryerSearchGroups:SearchGroup[]=dryerErrors;
