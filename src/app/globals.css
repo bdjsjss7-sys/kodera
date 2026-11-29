@@ -1119,3 +1119,5 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 
 /* Model-specific error filtering and accessible touch targets. */
 .codera-error-search .ces-model-filter{display:grid;gap:7px;margin:12px 0;color:#f7f1eb;font-size:13px;font-weight:600}.codera-error-search .ces-model-filter select{min-height:44px;width:100%;max-width:100%;padding:10px 12px;background:#302b27;border:1px solid #665646;border-radius:8px;color:#fff;font-size:14px}.robot-service .robot-logo-card>a:focus-visible{outline:2px solid #bf641e;outline-offset:-3px}.robot-service .dw-calc-result p{overflow-wrap:anywhere}@media(max-width:700px){.codera-error-search .ces-model-filter select{font-size:16px}}
+
+.vacuum-service .robot-visual img{width:100%;max-width:100%;height:auto}.vacuum-service .robot-logo-card strong{color:#292522;font-size:clamp(13px,2vw,19px);overflow-wrap:anywhere;text-align:center}.vacuum-service .robot-copy h1{font-size:clamp(29px,3.5vw,56px)}
