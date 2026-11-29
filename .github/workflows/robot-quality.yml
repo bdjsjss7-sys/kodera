@@ -29,3 +29,11 @@ jobs:
             grep -qi noindex /tmp/robot.html
           done
       - run: npm audit --omit=dev
+      - name: Install browser test tooling
+        run: npx playwright install --with-deps chromium
+      - name: Mobile and desktop smoke tests
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npm run start -- --port 3100 > /tmp/codera-browser.log 2>&1 &
+          for i in $(seq 1 40); do curl -fsS http://localhost:3100/ >/dev/null && break; sleep 2; done
+          node scripts/robot-browser.mjs
