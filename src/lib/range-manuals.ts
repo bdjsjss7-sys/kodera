@@ -972,6 +972,1036 @@ export const rangeManualModels=[
   {
     "brand": "GE",
     "model": "JBS55WKWW"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930BLTS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF500SVSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRS500PVBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JCBS280DMWW",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JD630STSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PRF700AYFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JCB630DKWW",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS93E",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF40HSVSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PCS940DMWW",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB480SYSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PB900YVFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JSS86SPSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB735SPSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PB935YPFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF400SVWW",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS86SPSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JSP47CFCC",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF600AVSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PS960SLSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB655SKSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS160DMBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JD630DTBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS700AY",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JS760SPSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF500PVSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS93XYPFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JS645SLSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JCAS300RPSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB480SMSS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JS760DPBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB258DMBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JCB630",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JD630DTWW",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JMP31BLBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PS960YPFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930YPFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS160DMCC",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRS600AVFS",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "GRF600AVBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "GE",
+    "model": "JB700BDBB",
+    "catalog": "https://www.manuals.co.uk/stoves/ge"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCRE3060BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE306LAF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FFEF3056TS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCFI3083AS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3052BS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3083AS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFI3060BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3062AS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3083AD",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3062AD",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3083BSS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFI3070BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3052AS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCFE2425AW",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFE3070BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCREB052BS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFI3070SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCFI3082SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3012BW",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCRE3060AF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FEF366DS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCRI3060BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3012AW",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCFE3083AS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3012BS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCRI3058AF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRI306LAF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3012BB",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCRI3060SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3022BS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FFEH2422US",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFE3070SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FED300ES",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FES365EC",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3022BW",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFE3059BF",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRC3022BB",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "GCFE3059SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRI3062SS",
+    "catalog": "https://www.manuals.co.uk/stoves/frigidaire"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKI6489NOX",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKI66441NX",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKI66440NX",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKR540402W",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "EKC54553OW",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKI66440NK",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "LKI561400W",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "EKC6351AOW",
+    "catalog": "https://www.manuals.co.uk/stoves/electrolux"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV46250WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66050XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66250XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV46050WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66030XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV69068XE",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI69060XE",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66050BA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV680TCXA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66480XV",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66250WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV65340WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV68310XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66060XE",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66250XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV68010WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV680DOBA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV668MN",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66078XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV9553H1W",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV667MXC",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV554MW",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66280XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV69360BA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV665MWC",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV46250BA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66278XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV66078WA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCV46250XA",
+    "catalog": "https://www.manuals.co.uk/stoves/zanussi"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCIW59209",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCW680009",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCEW5300090",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCIWS582597",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCW69493",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCX59009H",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCX682009",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCWS58363",
+    "catalog": "https://www.manuals.co.uk/stoves/hansa"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC 7704 W",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GEC6C40XAOT",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GEC5A61WG",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC647A21XV",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GECS6B70CLI",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "MEKIS510IB",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GEIT6E63XPG",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EI647A21W2",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GE6A10WB",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "E52108AW",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC6141WC",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EI647A21X2",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC605ASC",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "MEKIS510B",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC 52120AW",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EI57320AW",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GEITS5C70XPG",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "MEKIS510W",
+    "catalog": "https://www.manuals.co.uk/stoves/gorenje"
+  },
+  {
+    "brand": "Beko",
+    "model": "KS530",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDC653",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSE58300WCS",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDIA6731FCA",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDVC100K",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDVC90",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSM67320DXT",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "BD531AW",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "CUV6732XG",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KD533A",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDCA6732CM",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDVI90",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDC6731A",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDC6731W",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FTC6701K",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDI6731CK",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "BFCB60IMX",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FDC6731K",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C55K",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDC653S",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSM59305WDT",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C55FA",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSM59300XCS",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDVC563AW",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KDC5422A",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "XDC663",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Beko",
+    "model": "KTC611",
+    "catalog": "https://www.manuals.co.uk/stoves/beko"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID67V9KMW",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I5ESHWUK",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "K3E1WG",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IDE6VMB",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "KD3E1WG",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID67V9KMB",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "KD6C35W",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IT50EW S",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IDE6VMW",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "KD6C35X",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID5V92KMW/UK",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IT60V9KMW",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VMH2A(X)/NL",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IS5E4KHW/UK",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "KD6C35M",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID60C2(K)S",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID60C2W S",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I5E3KMW",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "K 3C11 (W)",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IS67V5KHW/UK",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VMH2A/NL",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I5ESH1XUK",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "KDP60SE S",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "ID67V9HCX",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IS5V4PHW",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "Indesit",
+    "model": "IDE6VMX",
+    "catalog": "https://www.manuals.co.uk/stoves/indesit"
+  },
+  {
+    "brand": "AEG",
+    "model": "CIX6540ACB",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CCX6740ACB",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CIX6540ACW",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CCB6741ACM",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "49176IW-MN",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CCB6740ACB",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CIB6743MCB",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CCB6760ACM",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CCB6443BBM",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
+  },
+  {
+    "brand": "AEG",
+    "model": "CIB6731ACM",
+    "catalog": "https://www.manuals.co.uk/stoves/aeg"
   }
 ];
 export const rangeManualExact=[
