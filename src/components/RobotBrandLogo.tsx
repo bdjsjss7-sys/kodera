@@ -16,9 +16,9 @@ Midea:[commons("Midea.svg")],
 Roidmi:[commons("Roidmi Logo RGB.svg")],
 Eufy:[commons("Eufy Logo.jpg")],
 Yeedi:[trademark("98417173"),trademark("97304123")],
-"360":[trademark("97911803")],
+"360":[],
 ILIFE:[trademark("90277134"),trademark("90277136")],
-Hobot:["https://cloud.tipo.gov.tw/S282/S282WV1/pic/20160227/100/007/219/pic_100007219_20110223_1.jpg"],
+Hobot:[],
 Kitfort:["https://kitfort.ru/local/templates/kitfort_new25(1)/img/logo-m.png"],
 Tefal:[commons("Tefal logo.svg")]
 };
