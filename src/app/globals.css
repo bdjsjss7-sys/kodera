@@ -1147,3 +1147,6 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 
 /* Vacuum service: broad search intent without changing the approved hero image. */
 .vacuum-service .robot-copy h1{max-width:650px;font-size:clamp(32px,4.2vw,64px);line-height:1.07}.vacuum-service .robot-copy h1 em{display:block}.vacuum-service #contact .washer-warranty p a{color:inherit;text-decoration:underline;text-underline-offset:3px}.vacuum-service .dw-seo-crumbs{flex-wrap:wrap;gap:8px 12px}.vacuum-service .dw-seo-crumbs span{overflow-wrap:anywhere}@media(max-width:520px){.vacuum-service .robot-copy h1{font-size:clamp(30px,8vw,40px)}}
+
+/* Prevent intrinsic-width content in vacuum grids, without hiding overflow. */
+.vacuum-service .robot-hero-grid>* , .vacuum-service .dw-calculator>* , .vacuum-service .dw-calc-fields>* , .vacuum-service .vacuum-search-controls>*{min-width:0}.vacuum-service .dw-calc-fields input,.vacuum-service .dw-calc-fields select{max-width:100%;min-width:0;width:100%}.vacuum-service .vacuum-profile-note strong,.vacuum-service .dw-seo-content a,.vacuum-service .vacuum-fault-body{overflow-wrap:anywhere}@media(min-width:761px) and (max-width:1000px){.coffee-page .top-inner{flex-wrap:wrap;gap:8px}.coffee-page .top-inner nav{flex-wrap:wrap;min-width:0;max-width:100%}.coffee-page .hero-grid>*{min-width:0}.coffee-page .hero-actions{flex-wrap:wrap}}

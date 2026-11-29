@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/audit-dishwasher.mjs
-      - run: npm ci
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install --no-fund; fi
       - run: npx tsc --noEmit
       - run: npm run build
       - run: |
