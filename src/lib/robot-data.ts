@@ -565,6 +565,15 @@ export const robotErrors=[
         "diagnosis": "Проверяем герметичность тракта и откачку.",
         "model": "Aqua 10 Roller",
         "source": "https://dreametech.zendesk.com/hc/en-us/articles/52091825769753-Aqua-10-Roller-Washboard-Water-Level-Abnormal"
+      },
+      {
+        "code": "Please Add Detergent",
+        "title": "Требуется пополнение моющего средства",
+        "cause": "Пустой отсек дозатора; при повторении сообщения после заполнения возможна проблема распознавания.",
+        "action": "Проверьте отсек и используйте только разрешённое производителем средство.",
+        "diagnosis": "Проверка дозатора и его контроля.",
+        "model": "Модели Dreame с автоматическим дозированием, сверить руководство",
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/58044750118297-Robot-Vacuum-APP-Prompts-Please-Add-Detergent"
       }
     ]
   },

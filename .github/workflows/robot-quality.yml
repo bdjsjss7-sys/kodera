@@ -1,0 +1,31 @@
+name: Robot service quality
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CODERA_ENABLE_INDEXING: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-robot.mjs
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: |
+          npm run start -- --port 3000 > /tmp/codera.log 2>&1 &
+          for i in $(seq 1 40); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 2; done
+          for route in /grodno/remont-robotov-pylesosov/ /grodno/remont-robotov-pylesosov/brand/dreame/ /grodno/remont-robotov-pylesosov/model/l10s-ultra/ /grodno/remont-robotov-pylesosov/diagnostika/1/ /spravochnik/roboty-pylesosy/ /spravochnik/roboty-pylesosy/roborock/1/; do
+            curl -fsSL "http://localhost:3000$route" -o /tmp/robot.html
+            grep -qi noindex /tmp/robot.html
+          done
+      - run: npm audit --omit=dev
