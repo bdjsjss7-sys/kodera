@@ -742,6 +742,236 @@ export const rangeManualModels=[
   {
     "brand": "Gorenje",
     "model": "E274W"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HII8057U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HIIP057U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HII8047U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HEI8056U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HEI8046U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HIS8055U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HIF5050MU",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HEF3050MU",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HIS8857UC",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "Bosch",
+    "model": "HIS8657U",
+    "catalog": "https://www.bosch-home.com/us/en/category/cooking-baking/ranges?em_c=freestandinggascooker"
+  },
+  {
+    "brand": "GE",
+    "model": "PB935",
+    "catalog": "https://www.geappliances.com/content/pro/downloads/2020-GE-Profile-Catalog-1-G0100.pdf"
+  },
+  {
+    "brand": "GE",
+    "model": "JB735",
+    "catalog": "https://www.geappliances.com/content/pro/downloads/2020-GE-Profile-Catalog-1-G0100.pdf"
+  },
+  {
+    "brand": "GE",
+    "model": "JB655",
+    "catalog": "https://www.geappliances.com/content/pro/downloads/2020-GE-Profile-Catalog-1-G0100.pdf"
+  },
+  {
+    "brand": "GE",
+    "model": "JB645",
+    "catalog": "https://www.geappliances.com/content/pro/downloads/2020-GE-Profile-Catalog-1-G0100.pdf"
+  },
+  {
+    "brand": "LG",
+    "model": "LSIL6336FE",
+    "catalog": "https://manuals.plus/lg/lsil6336fe-freestanding-electric-induction-true-convection-range-manual"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS700AYFS",
+    "catalog": "https://www.geappliances.com/ge/cooking/induction.htm"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3062A",
+    "catalog": "https://manuals.plus/tag/electric-range/page/27"
+  },
+  {
+    "brand": "Frigidaire",
+    "model": "FCRE3052BB",
+    "catalog": "https://manuals.plus/tag/electric-freestanding-range"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elise 100 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Professional + 110 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elan 110 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "PROP60ECSS/C"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 100 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Professional Deluxe 110 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elan 90 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 110 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elise 110 Induction"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 90 Induction"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66250BA"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66250WA"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66050BA"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI68300BA"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66280BA"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSM89302GXS"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C55FM"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C65K"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "EKI55550OW"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VMH2A.1(W)/NL"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VV2A(W)/UK"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS93EYPFS"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930FLDS"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930BPTS"
+  },
+  {
+    "brand": "GE",
+    "model": "PHB920SJSS"
+  },
+  {
+    "brand": "GE",
+    "model": "PHB925STSS"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55MMBS"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS07MCC"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS56WLWW"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS03MWH"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55DMBB"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS27SHSS"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55BKBB"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55WJWW"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55WKWW"
   }
 ];
 export const rangeManualExact=[
@@ -867,3 +1097,216 @@ export const rangeManualExact=[
   }
 ];
 export const rangeManualSources:Record<string,string>={"Indesit":"https://indesit.ru/service/instructions","DARINA":"https://darina.su/documents/"};
+
+export const rangeEnglishManuals=[
+  {
+    "brand": "Rangemaster",
+    "model": "Elise 100 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/elise-100-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Professional + 110 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/professional-110-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elan 110 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/elan-110-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "PROP60ECSS/C",
+    "url": "https://www.manuals.co.uk/rangemaster/prop60ecssc/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 100 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/classic-deluxe-100-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Professional Deluxe 110 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/professional-deluxe-110-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elan 90 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/elan-90-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 110 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/classic-deluxe-110-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Elise 110 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/elise-110-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Rangemaster",
+    "model": "Classic Deluxe 90 Induction",
+    "url": "https://www.manuals.co.uk/rangemaster/classic-deluxe-90-induction/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66250BA",
+    "url": "https://www.manuals.co.uk/zanussi/zci66250ba/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66250WA",
+    "url": "https://www.manuals.co.uk/zanussi/zci66250wa/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66050BA",
+    "url": "https://www.manuals.co.uk/zanussi/zci66050ba/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI68300BA",
+    "url": "https://www.manuals.co.uk/zanussi/zci68300ba/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Zanussi",
+    "model": "ZCI66280BA",
+    "url": "https://www.manuals.co.uk/zanussi/zci66280ba/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Beko",
+    "model": "FSM89302GXS",
+    "url": "https://www.manuals.co.uk/beko/fsm89302gxs/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C55FM",
+    "url": "https://www.manuals.co.uk/beko/bdi6c55fm/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Beko",
+    "model": "BDI6C65K",
+    "url": "https://www.manuals.co.uk/beko/bdi6c65k/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Electrolux",
+    "model": "EKI55550OW",
+    "url": "https://www.manuals.co.uk/electrolux/eki55550ow/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VMH2A.1(W)/NL",
+    "url": "https://www.manuals.co.uk/indesit/i6vmh2a1wnl/manual",
+    "language": "en"
+  },
+  {
+    "brand": "Indesit",
+    "model": "I6VV2A(W)/UK",
+    "url": "https://www.manuals.co.uk/indesit/i6vv2awuk/manual",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS93EYPFS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/PHS93EYPFS/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930FLDS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/PHS930FLDS/install",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "PHS930BPTS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/PHS930BPTS/install",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "PHB920SJSS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/PHB920SJSS/install",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "PHB925STSS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/PHB925STSS/install",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55MMBS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS55MMBS/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS07MCC",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS07MCC/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS56WLWW",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS56WLWW/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS03MWH",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS03MWH/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55DMBB",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS55DMBB/install",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS27SHSS",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS27SHSS/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55BKBB",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS55BKBB/support",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55WJWW",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS55WJWW/parts",
+    "language": "en"
+  },
+  {
+    "brand": "GE",
+    "model": "JBS55WKWW",
+    "url": "https://products.geappliances.com/appliance/gea-specs/JBS55WKWW/support",
+    "language": "en"
+  }
+];
