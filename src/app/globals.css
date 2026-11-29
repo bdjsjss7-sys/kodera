@@ -1150,3 +1150,16 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 
 /* Prevent intrinsic-width content in vacuum grids, without hiding overflow. */
 .vacuum-service .robot-hero-grid>* , .vacuum-service .dw-calculator>* , .vacuum-service .dw-calc-fields>* , .vacuum-service .vacuum-search-controls>*{min-width:0}.vacuum-service .dw-calc-fields input,.vacuum-service .dw-calc-fields select{max-width:100%;min-width:0;width:100%}.vacuum-service .vacuum-profile-note strong,.vacuum-service .dw-seo-content a,.vacuum-service .vacuum-fault-body{overflow-wrap:anywhere}@media(min-width:761px) and (max-width:1000px){.coffee-page .top-inner{flex-wrap:wrap;gap:8px}.coffee-page .top-inner nav{flex-wrap:wrap;min-width:0;max-width:100%}.coffee-page .hero-grid>*{min-width:0}.coffee-page .hero-actions{flex-wrap:wrap}}
+
+/* Tablet layouts: allow intrinsic grid/flex contents to shrink without clipping. */
+@media (min-width:761px) and (max-width:1000px){
+ .coffee-page .top-inner{height:auto;min-height:72px;padding-block:10px;flex-wrap:nowrap!important}
+ .coffee-page .top-inner .top-sub,.coffee-page .top-inner .location{display:none}
+ .coffee-page .top-inner .top-phone{margin-left:auto}
+ .coffee-page .codera-mobile-menu{margin-left:0;flex-shrink:0}
+ .coffee-page:not(.washer-service) .hero-grid,.coffee-page:not(.washer-service) .split-section,.coffee-page:not(.washer-service) .local-grid,.coffee-page:not(.washer-service) .faq-grid{grid-template-columns:minmax(0,1fr)}
+ .coffee-page:not(.washer-service) .hero-proofbar,.coffee-page:not(.washer-service) .problem-grid,.coffee-page:not(.washer-service) .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .coffee-page:not(.washer-service) .container,.coffee-page:not(.washer-service) .container > *, .coffee-page:not(.washer-service) .brand-list > *{min-width:0}
+ .coffee-page:not(.washer-service) .final-banner{flex-wrap:wrap}
+ .coffee-page:not(.washer-service) .footer-inner{flex-wrap:wrap}
+}
