@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./articles.css";
+import "./oven.css";
 import {siteUrl,indexingEnabled} from "@/lib/seo";
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
