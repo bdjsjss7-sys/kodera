@@ -1,0 +1,12 @@
+import {robotErrors,robotFaultGroups} from "./robot-data";
+export const robotPath="/grodno/remont-robotov-pylesosov/";
+export const robotGuide="/spravochnik/roboty-pylesosy/";
+export const robotBrands=["Roborock","Dreame","Xiaomi","Ecovacs","iRobot","Polaris","Samsung","Lydsto","Viomi","Midea","Roidmi","Eufy","Yeedi","360","ILIFE","Hobot","Kitfort","Tefal"];
+export const robotSlug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+export const robotBrandPath=(b:string)=>robotPath+"brand/"+robotSlug(b)+"/";
+export const robotFaultPath=(i:number)=>robotPath+"diagnostika/"+(i+1)+"/";
+export const robotErrorPath=(b:string,i:number)=>robotGuide+robotSlug(b)+"/"+(i+1)+"/";
+export const robotSearchGroups=robotErrors.map(b=>({...b,entries:b.entries.map((e,i)=>({...e,href:robotErrorPath(b.brand,i)}))}));
+export const robotModels=[{brand:"Roborock",model:"Q7",slug:"q7",note:"Лазерная навигация LDS; при обращении уточните модификацию и наличие станции."},{brand:"Xiaomi",model:"Mi Robot Vacuum-Mop Essential",slug:"vacuum-mop-essential",note:"Используйте таблицу именно Essential, а не Mi Robot Vacuum или Vacuum-Mop."},{brand:"Xiaomi",model:"Mi Robot Vacuum-Mop",slug:"vacuum-mop",note:"Уточните полное обозначение: версии с визуальной навигацией и LDS различаются."},{brand:"Ecovacs",model:"DEEBOT N20e Plus",slug:"n20e-plus",note:"При проблемах автоматической выгрузки проверяется также станция."},{brand:"Samsung",model:"POWERbot",slug:"powerbot",note:"Семейство моделей; нужен полный индекс с таблички перед расшифровкой C-кодов."}];
+export const robotModelPath=(slug:string)=>robotPath+"model/"+slug+"/";
+export const robotFaults=robotFaultGroups;
