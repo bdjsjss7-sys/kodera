@@ -1020,6 +1020,721 @@ export const inductionModels:{brand:string;model:string;catalog?:string}[]=[
     "brand": "Miele",
     "model": "KM 7474 FR",
     "catalog": "https://www.manuals.co.uk/stoves/miele"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T46FD53X2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T68FUV4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V58NBS1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58TL6EN2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T69FUV4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T36FBE1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58FD20X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T51D53X2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58FHW1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T48TD7BN2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T43N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T46CB4AX2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T36CA50X1U",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68AUX4C0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T45P90X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T56FHS1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T59TF6RN0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T83N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T46TS31N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T56PTF1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T56FT60X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68YYX4C0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T36FB41X0G",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V56NBS1L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T90N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68YYX4B0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T47TD7BN2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68PYX4B0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T51T95X2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68FUX4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68PHL4B0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V68PYX4C0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T59FT50X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T56TS51N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T48FD23X2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T97N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T53T55N2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T43P90N1",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T46BT60N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T43D20N1",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T66STX4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V56FHQ4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T68NUV4A0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T51D86X2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T68YYY4C0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T48PT00X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T40N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V58NHQ4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58FT20X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58PS21X0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "V57THQ4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T66FHX4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T66FTX4L0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T54T86N2",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58BT20N0",
+    "catalog": "https://www.manuals.co.uk/stoves/neff"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH845HFB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX975LVV1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED61RBSB6E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EU63KBJB5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED877HSC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LX34E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX877NX68E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX675LJC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LVB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH83KBEB5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH877FEC5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH801FM17E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED711FQ15E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EU631FEB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED851HQ26M",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH8P5263HK",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX63RHEC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED651HSB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH675MV17E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX651FEC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX679FEC1F",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED85KHSB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EU63KBEB5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651FV17E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX601LXC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX645HXC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651BN17E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH675ME21E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX607NYV6E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH975MV17E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651TE11E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH631HCC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH975LVC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LX67E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED877HWC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED851FWB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EY645CXB6E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX87BHL26E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH675MN11E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH875FVB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED651FPB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EW645CFB2E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EI631CFB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX851HVC1M",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX807LX67E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651BEB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH875LVC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX87BNX68E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EU631BEF1B",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651TK11E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX85KHYC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651TA16E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX675HYC1M",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH611BA18E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH651FFB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED677HQ26E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED65KHQB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EY645CXB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX651HXC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX877FEC5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH601LFC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX877NYV6E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX651HEC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX851HVC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX80BNVV6E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED807FQ25E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "ED87BHWC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX675LXV1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH975SK11E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX977KXX5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH831HVB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX877LX67E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX275HXC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX651HEC1M",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH645FFB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LYV1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX977LXV5E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LEC1E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH675MN27E",
+    "catalog": "https://www.manuals.co.uk/stoves/siemens"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX875D34E",
+    "catalog": "https://www.manuals.co.uk/stoves/bosch"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX675DV1E",
+    "catalog": "https://www.manuals.co.uk/stoves/bosch"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX375FB1E",
+    "catalog": "https://www.manuals.co.uk/stoves/bosch"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX895D66E",
+    "catalog": "https://www.manuals.co.uk/stoves/bosch"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI1M7633B",
+    "catalog": "https://www.manuals.co.uk/stoves/smeg"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI2M7643B",
+    "catalog": "https://www.manuals.co.uk/stoves/smeg"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI1F7845B",
+    "catalog": "https://www.manuals.co.uk/stoves/smeg"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SIB2741D",
+    "catalog": "https://www.manuals.co.uk/stoves/smeg"
+  },
+  {
+    "brand": "Miele",
+    "model": "KM 7575 FR",
+    "catalog": "https://www.manuals.co.uk/stoves/miele"
   }
 ];
 export const inductionEnglishManuals=[
@@ -1167,5 +1882,125 @@ export const inductionEnglishManuals=[
     "brand": "Miele",
     "model": "KM 7474 FR",
     "url": "https://www.manuals.co.uk/miele/km-7474-fr/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T36FB41X0G",
+    "url": "https://www.manuals.co.uk/neff/t36fb41x0g/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58FT20X0",
+    "url": "https://www.manuals.co.uk/neff/t58ft20x0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T68FUV4L0",
+    "url": "https://www.manuals.co.uk/neff/t68fuv4l0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T97N0",
+    "url": "https://www.manuals.co.uk/neff/t44t97n0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T54T86N2",
+    "url": "https://www.manuals.co.uk/neff/t54t86n2/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T36CA50X1U",
+    "url": "https://www.manuals.co.uk/neff/t36ca50x1u/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T66FTX4L0",
+    "url": "https://www.manuals.co.uk/neff/t66ftx4l0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T44T40N0",
+    "url": "https://www.manuals.co.uk/neff/t44t40n0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T66FHX4L0",
+    "url": "https://www.manuals.co.uk/neff/t66fhx4l0/manual"
+  },
+  {
+    "brand": "NEFF",
+    "model": "T58BT20N0",
+    "url": "https://www.manuals.co.uk/neff/t58bt20n0/manual"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875LEC1E",
+    "url": "https://www.manuals.co.uk/siemens/ex875lec1e/manual"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX651HEC1E",
+    "url": "https://www.manuals.co.uk/siemens/ex651hec1e/manual"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EH675MN27E",
+    "url": "https://www.manuals.co.uk/siemens/eh675mn27e/manual"
+  },
+  {
+    "brand": "Siemens",
+    "model": "EX875HVC1E",
+    "url": "https://www.manuals.co.uk/siemens/ex875hvc1e/manual"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX675DC1E",
+    "url": "https://www.manuals.co.uk/bosch/pxx675dc1e/manual"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX375FB1E",
+    "url": "https://www.manuals.co.uk/bosch/pxx375fb1e/manual"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX895D66E",
+    "url": "https://www.manuals.co.uk/bosch/pxx895d66e/manual"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI1M7633B",
+    "url": "https://www.manuals.co.uk/smeg/si1m7633b/manual"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI2M7643B",
+    "url": "https://www.manuals.co.uk/smeg/si2m7643b/manual"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SI1F7845B",
+    "url": "https://www.manuals.co.uk/smeg/si1f7845b/manual"
+  },
+  {
+    "brand": "Smeg",
+    "model": "SIB2741D",
+    "url": "https://www.manuals.co.uk/smeg/sib2741d/manual"
+  },
+  {
+    "brand": "Miele",
+    "model": "KM 7575 FR",
+    "url": "https://www.manuals.co.uk/miele/km-7575-fr/manual"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX875D34E",
+    "url": "https://www.manuals.co.uk/bosch/serie-8-pxx875d34e/manual"
+  },
+  {
+    "brand": "Bosch",
+    "model": "PXX675DV1E",
+    "url": "https://www.manuals.co.uk/bosch/serie-8-pxx675dv1e/manual"
   }
 ];
