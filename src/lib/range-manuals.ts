@@ -463,6 +463,285 @@ export const rangeManualModels=[
   {
     "brand": "Indesit",
     "model": "I6V52 /RU"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-01",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-02",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-02 0001",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-03",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-03 0001",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-01 0035",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6140-01 0036",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03 0057",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6760-03",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03 0054",
+    "catalog": "https://gefest-shop.by/elektricheskie_pliti/all"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03-0106",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5140 0103",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03 0053",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5140 0032",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5560-03-0299",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5560-03-0298",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "EF4011MK00",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "ЭП 411 МС",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Willmark",
+    "model": "VC-5642B",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "1D EC141 607 W",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "PL 2609 1W",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "B 3607 W",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "1D5 EC241 614 X",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Vestel",
+    "model": "VC V55X (S)",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCL59335",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCW58240",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Tessa",
+    "model": "EE604 At",
+    "catalog": "https://mega-tehnika.ru/catalog/elektricheskie-plity"
+  },
+  {
+    "brand": "Simfer",
+    "model": "F66VW04025",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "ЭП 411",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "EF3001MK00",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "ЭП 301 СТ BL",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Лысьва",
+    "model": "ЭП 411 СТ",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5560-03 0158",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03 C1BS",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5160-02 0533",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ПЭ 6570-04 S067",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 6560-03 S058",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5560-03 0053",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ПЭ 6570-04 S040",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5160 C1WH",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "PL EC241 616 1X",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "DARINA",
+    "model": "ULTRA EC241 616 At",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "DeLuxe",
+    "model": "5004.13 э кр-001",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Kaiser",
+    "model": "HC 93691 IR",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "FLAMA",
+    "model": "CE 3201 W",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCCX64000",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCEB53000",
+    "catalog": "https://novaya-technika.ru/catalog/elektriceskie-plity"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GEIT5C60WPG",
+    "catalog": "https://positronica.ru/catalog/plity-elektricheskie/"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "GECS5C70WA",
+    "catalog": "https://positronica.ru/catalog/plity-elektricheskie/"
+  },
+  {
+    "brand": "DARINA",
+    "model": "1B EM 341 406 W",
+    "catalog": "https://positronica.ru/catalog/plity-elektricheskie/"
+  },
+  {
+    "brand": "GEFEST",
+    "model": "ЭПНД 5560-03 0054",
+    "catalog": "https://positronica.ru/catalog/plity-elektricheskie/"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCIW58297"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC67CLI"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC 55320 RW"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC65343BX"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC444W"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "E274W"
   }
 ];
 export const rangeManualExact=[
@@ -555,6 +834,36 @@ export const rangeManualExact=[
     "brand": "Indesit",
     "model": "I6V52 /RU",
     "url": "https://items-attachments.s1.citilink.ru/901446/5890888acbecc.pdf"
+  },
+  {
+    "brand": "Hansa",
+    "model": "FCIW58297",
+    "url": "https://mcgrp.ru/files/viewer/280259/1"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC67CLI",
+    "url": "https://mcgrp.ru/files/viewer/97384/1"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC 55320 RW",
+    "url": "https://mcgrp.ru/files/viewer/33697/1"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC65343BX",
+    "url": "https://mcgrp.ru/files/viewer/22801/1"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "EC444W",
+    "url": "https://mcgrp.ru/files/viewer/71083/1"
+  },
+  {
+    "brand": "Gorenje",
+    "model": "E274W",
+    "url": "https://mcgrp.ru/files/viewer/960467/1"
   }
 ];
 export const rangeManualSources:Record<string,string>={"Indesit":"https://indesit.ru/service/instructions","DARINA":"https://darina.su/documents/"};
