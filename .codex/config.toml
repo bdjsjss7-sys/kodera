@@ -1,0 +1,26 @@
+[agents]
+max_concurrent_threads_per_session = 3
+
+[agents.codera_architect]
+description = "Архитектура, масштабирование, зависимости и границы общих компонентов."
+config_file = "agents/architect.toml"
+
+[agents.codera_developer]
+description = "Реализация, исправления и рефакторинг в назначенных файлах."
+config_file = "agents/developer.toml"
+
+[agents.codera_seo]
+description = "Метаданные, индексация, JSON-LD, sitemap и внутренняя перелинковка."
+config_file = "agents/seo.toml"
+
+[agents.codera_ui_ux]
+description = "Визуальное качество, адаптивность, активы и браузерные проверки."
+config_file = "agents/ui-ux.toml"
+
+[agents.codera_catalog]
+description = "Производители, модели, инструкции, источники, дубли и счётчики."
+config_file = "agents/catalog.toml"
+
+[agents.codera_qa]
+description = "Независимая проверка требований, регрессий, безопасности, сборки и Playwright."
+config_file = "agents/qa.toml"
