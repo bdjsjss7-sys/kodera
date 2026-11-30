@@ -34,14 +34,144 @@
 .refrigerator-page .fr-detail-content section {display: grid; gap: 7px}
 .refrigerator-page :focus-visible {outline: 2px solid var(--orange); outline-offset: 3px}
 .refrigerator-page .fr-system-cards {margin-top: 12px}
-.coffee-page.refrigerator-page .fr-contact-banner {background-image: linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%);flex-wrap:wrap}
 .refrigerator-page .fr-type-cards {grid-template-columns: repeat(4,minmax(0,1fr))}
 .refrigerator-page .fr-type-cards img {aspect-ratio: 1}
-.coffee-page.refrigerator-page .fr-tool .compact-fault {background: var(--light); color: var(--ink); border-color: #e1e3e7}
 @media (max-width: 1000px) {
   .refrigerator-page .fr-type-cards {grid-template-columns: repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 460px) {
   .refrigerator-page .fr-type-cards {grid-template-columns: 1fr}
 }
-.refrigerator-page .diagnostics-section .fr-heading p {color: #bab6b1}
+
+/* Graphite surfaces from the coffee diagnostics and oven service sections. */
+.coffee-page.refrigerator-page .fr-band {
+  margin: 0;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.coffee-page.refrigerator-page .fr-light {
+  background: var(--light);
+}
+
+.coffee-page.refrigerator-page .fr-paired-start {
+  padding-bottom: 24px;
+}
+
+.coffee-page.refrigerator-page .fr-paired-end {
+  padding-top: 24px;
+}
+
+.refrigerator-page .fr-paired-end > .container {
+  position: relative;
+}
+
+.refrigerator-page .fr-paired-end > .container::before {
+  content: "";
+  position: absolute;
+  inset: -24px 22px auto;
+  border-top: 1px solid #e1e3e7;
+}
+
+.coffee-page.refrigerator-page .fr-dark {
+  --fr-dark-panel: #232323;
+  --fr-dark-border: #393939;
+  --fr-dark-muted: #bab6b1;
+  background: #191918;
+  color: var(--panel);
+}
+
+.refrigerator-page .fr-dark .fr-heading p,
+.refrigerator-page .fr-dark :is(.fr-card p, .fr-results span, .fr-results small, details p, .fr-contact-banner p) {
+  color: var(--fr-dark-muted);
+}
+
+.coffee-page.refrigerator-page .fr-dark :is(.fr-tool, .fr-card, .fr-results li, details) {
+  background: var(--fr-dark-panel);
+  border: 1px solid var(--fr-dark-border);
+  color: var(--panel);
+}
+
+.refrigerator-page .fr-dark :is(.fr-results li, .compact-fault, .faq-grid details) {
+  border-color: #656970;
+}
+
+.refrigerator-page .fr-dark .fr-controls :is(input, select) {
+  color-scheme: dark;
+  color: var(--panel);
+  background: var(--ink);
+  border-color: #aeb2b8;
+}
+
+.refrigerator-page .fr-dark .fr-controls input::placeholder {
+  color: var(--fr-dark-muted);
+  opacity: 1;
+}
+
+.refrigerator-page .fr-dark :is(.fr-tool, .faq-grid) :is(a:not(.btn), .compact-fault summary span) {
+  color: var(--orange);
+}
+
+.refrigerator-page .fr-dark :is(.fr-tool, .faq-grid) :is(a:not(.btn), summary):hover {
+  color: var(--panel);
+}
+
+.refrigerator-page .fr-dark summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.refrigerator-page .fr-dark .steps-grid .fr-card > span {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.refrigerator-page .fr-dark .fr-media img {
+  background: var(--fr-dark-panel);
+  border: 1px solid var(--fr-dark-border);
+}
+
+.refrigerator-page .fr-calculator .fr-estimate {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.refrigerator-page .fr-calculator .fr-estimate > strong {
+  color: var(--orange);
+}
+
+.refrigerator-page #contact {
+  background: var(--ink);
+}
+
+.coffee-page.refrigerator-page .fr-contact-banner {
+  background: var(--fr-dark-panel);
+  border-color: var(--fr-dark-border);
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+
+.refrigerator-page .fr-dark .faq-grid details {
+  border-radius: 12px;
+}
+
+.refrigerator-page .fr-dark .faq-grid details + details {
+  margin-top: 9px;
+}
+
+.refrigerator-page .fr-dark .faq-grid summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.refrigerator-page .fr-dark :is(.faq-grid, .compact-fault) summary::marker {
+  color: var(--orange);
+}
+
+.refrigerator-page .fr-dark :is(.faq-grid, .compact-fault) summary:hover {
+  background: var(--ink);
+}
+
+.refrigerator-page .fr-dark .faq-grid details p {
+  margin: 0;
+  padding: 0 16px 14px;
+}

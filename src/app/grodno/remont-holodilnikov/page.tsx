@@ -47,7 +47,7 @@ export default function RefrigeratorPage() {
         <Heading title="Что случилось с холодильником?">Выберите наблюдаемый признак. Один симптом может иметь несколько причин.</Heading>
         <div className="problem-grid">{problems.map(({icon:Icon,id,name,text})=><Link href={refrigeratorFaultPath(id)} className="problem-card" key={id}><span className="issue-icon"><Icon size={24}/></span><strong>{name}</strong><small>{text}</small><ArrowRight size={17} aria-hidden="true"/></Link>)}</div>
       </section>
-      <section id="diagnostics" className="section diagnostics-section"><div className="container">
+      <section id="diagnostics" className="section diagnostics-section fr-band fr-dark"><div className="container">
         <Heading title="Диагностика по симптомам">Найдите признак и посмотрите, что можно проверить без разборки. При дыме, запахе гари, повреждении кабеля или воде возле розетки прекратите использование.</Heading>
         <RefrigeratorDiagnosticSearch items={refrigeratorSymptoms} base={refrigeratorFaultBase}/>
       </div></section>
@@ -62,32 +62,32 @@ export default function RefrigeratorPage() {
           <article className="fr-card"><Image unoptimized src="/refrigerators/kapelnaya.webp" width={512} height={512} alt="Задняя стенка камеры с каплями конденсата"/><h3>Капельная система</h3><p>Капли на задней стенке могут быть штатными. Вода на дне камеры и быстро возвращающийся лёд требуют отдельной проверки.</p></article>
         </div>
       </section>
-      <section id="works" className="section container">
+      <section id="works" className="section fr-band fr-dark"><div className="container">
         <Heading title="Какие узлы проверяют при ремонте">Мастер уточняет конкретный объём работ после диагностики. Для встроенной техники сначала согласуйте доступ к прибору.</Heading>
         <div className="fr-media">
           <div className="fr-cards">{refrigeratorWorks.map(work=><article className="fr-card" key={work.id}><h3>{work.name}</h3><p>{work.description}</p></article>)}</div>
           <Image unoptimized src="/refrigerators/gasket-inspection.webp" width={512} height={512} alt="Иллюстрация осмотра уплотнителя двери холодильника"/>
         </div>
-      </section>
-      <section id="prices" className="section container">
+      </div></section>
+      <section id="prices" className="section fr-band fr-light"><div className="container">
         <Heading title="Калькулятор стоимости ремонта">Заполните данные для обращения. Смету в BYN согласовывают после определения причины и стоимости деталей.</Heading>
         <RefrigeratorCalculator models={refrigeratorModels.map(({brand,model,kind})=>({brand,model,kind}))} symptoms={refrigeratorSymptoms.map(({id,title,category})=>({id,title,category}))}/>
-      </section>
-      <section id="error-codes" className="section container">
+      </div></section>
+      <section id="error-codes" className="section fr-band fr-dark"><div className="container">
         <Heading title="Коды ошибок холодильников">{refrigeratorErrorCodeReference.scope}</Heading>
         <RefrigeratorErrorSearch items={refrigeratorErrorCodes} base={refrigeratorGuide}/>
         <div className="fr-related"><Link className="btn primary" href={refrigeratorGuide}>Открыть справочник <ArrowRight size={17}/></Link></div>
-      </section>
-      <section id="models" className="section container">
+      </div></section>
+      <section id="models" className="section fr-band fr-light fr-paired-start"><div className="container">
         <Heading title="Каталог моделей">Сверьте полное обозначение с шильдиком. Рынок в записи относится к источнику модели. Наличие модели в каталоге не подтверждает возможность выезда или наличие деталей.</Heading>
         <RefrigeratorCatalog models={models}/>
-      </section>
-      <section id="manuals" className="section container">
+      </div></section>
+      <section id="manuals" className="section fr-band fr-light fr-paired-end"><div className="container">
         <Heading title="Инструкции по эксплуатации">В библиотеке собраны руководства с проверенной привязкой к модели. Перед использованием проверьте региональный суффикс и язык.</Heading>
         <RefrigeratorLibraryStats/>
         <Link className="btn primary" href={refrigeratorManuals}>Найти руководство <ArrowRight size={17}/></Link>
-      </section>
-      <section id="service" className="section process-section"><div className="container">
+      </div></section>
+      <section id="service" className="section process-section fr-band fr-dark"><div className="container">
         <Heading title="Как обратиться за ремонтом в Гродно"/>
         <div className="steps-grid">{[
           ["Опишите проблему","Назовите адрес, модель, основные признаки и когда они появились. Уточните, встроен ли прибор."],
@@ -95,7 +95,7 @@ export default function RefrigeratorPage() {
           ["Получите смету","После проверки обсудите с мастером причину, необходимые детали и стоимость до начала работ."],
         ].map(([title,text],i)=><article className="fr-card" key={title}><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div></section>
-      <section id="care" className="section container">
+      <section id="care" className="section fr-band fr-light fr-paired-start"><div className="container">
         <div className="fr-media"><div>
           <Heading title="Как следить за работой холодильника"/>
           <ul className="fr-plain">
@@ -105,12 +105,12 @@ export default function RefrigeratorPage() {
             <li>При потере охлаждения держите камеры закрытыми и отдельно оцените сохранность скоропортящихся продуктов.</li>
           </ul>
         </div><Image unoptimized src="/refrigerators/icing.webp" width={512} height={512} alt="Наледь около выдвижного ящика морозильной камеры"/></div>
-      </section>
-      <section id="articles" className="section container">
+      </div></section>
+      <section id="articles" className="section fr-band fr-light fr-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
         <div className="fr-cards">{refrigeratorArticles.map(article=><article className="fr-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
-      </section>
-      <section id="faq" className="section faq-section"><div className="container faq-grid">
+      </div></section>
+      <section id="faq" className="section faq-section fr-band fr-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>
         <div>{refrigeratorFaq.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </div></section>
@@ -122,11 +122,11 @@ export default function RefrigeratorPage() {
           <li><Link href="/grodno/remont-kofemashin/">Ремонт кофемашин</Link></li>
         </ul>
       </section>
-      <section id="contact" className="section container final-section"><div className="final-banner fr-contact-banner">
+      <section id="contact" className="section fr-band fr-dark final-section"><div className="container"><div className="final-banner fr-contact-banner">
         <div className="final-art"><Refrigerator size={60} aria-hidden="true"/></div>
         <div><h2>Нужен ремонт холодильника в Гродно?</h2><p>Назовите модель и опишите симптом, чтобы уточнить возможность выезда.</p></div>
         <a className="btn primary" href={`tel:${phone}`}><Phone size={18}/> {phoneDisplay}</a>
-      </div></section>
+      </div></div></section>
     </main>
     <RefrigeratorFooter/>
   </div>;
