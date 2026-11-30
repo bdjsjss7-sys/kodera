@@ -4,12 +4,23 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full browser audit
+        type: boolean
+        default: true
+      baseline_ref:
+        description: Optional trusted ref for before/after screenshots
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: codera-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       CODERA_ENABLE_INDEXING: "false"
       NEXT_TELEMETRY_DISABLED: "1"
@@ -18,16 +29,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-audit --no-fund
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: node scripts/check-site.mjs
-      - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/check-mobile.mjs
-      - run: node scripts/check-vacuum.mjs
+      - name: Check out visual baseline
+        if: github.event_name == 'workflow_dispatch' && inputs.baseline_ref != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.baseline_ref }}
+          path: .qa-baseline
+          persist-credentials: false
+      - name: Build visual baseline
+        if: github.event_name == 'workflow_dispatch' && inputs.baseline_ref != ''
+        working-directory: .qa-baseline
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run build
+      - name: Browser audit
+        env:
+          FULL: ${{ inputs.full }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          args=()
+          if [[ "$FULL" == true ]]; then args+=(--full); fi
+          if [[ -n "$BASELINE_REF" ]]; then
+            node .qa-baseline/node_modules/next/dist/bin/next start .qa-baseline -H 127.0.0.1 -p 3115 > "${RUNNER_TEMP}/codera-baseline.log" 2>&1 &
+            baseline_pid=$!
+            trap 'kill "$baseline_pid" 2>/dev/null || true' EXIT
+            args+=(--baseline-url http://127.0.0.1:3115)
+          fi
+          npm run test:browser -- "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: responsive-screenshots
-          path: qa-artifacts/
+          name: codera-browser-audit
+          path: qa-artifacts/browser/
+          retention-days: 7
           if-no-files-found: ignore
