@@ -85,7 +85,7 @@ function quotedAmount(value: string) {
   return amount <= 10000 ? Math.round(amount * 100) : undefined;
 }
 
-function GasRangeEstimate() {
+export function GasRangeEstimate() {
   const [type, setType] = useState("");
   const [symptom, setSymptom] = useState<GasFaultId | "">("");
   const [labor, setLabor] = useState("");
@@ -154,8 +154,4 @@ function GasRangeEstimate() {
       </div>
     </section>
   );
-}
-
-export function GasRangeTools() {
-  return <><GasFaultSearch /><GasRangeEstimate /></>;
 }

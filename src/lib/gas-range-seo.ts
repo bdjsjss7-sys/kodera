@@ -9,7 +9,7 @@ export function gasRangeMetadata(title: string, description: string, path: strin
     robots: { index: false, follow: true },
     openGraph: {
       type: "website", locale: "ru_BY", title, description, url: absoluteUrl(path),
-      images: [{ url: "/gas-range/hero.webp", width: 1200, height: 800, alt: "Иллюстрация газовой плиты" }],
+      images: [{ url: "/gas-range/hero-v2.webp", width: 1536, height: 1024, alt: "Отдельно стоящая плита с газовыми конфорками и духовкой" }],
     },
   };
 }

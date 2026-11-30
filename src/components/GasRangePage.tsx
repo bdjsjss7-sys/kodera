@@ -1,21 +1,23 @@
 import Link from "next/link";
 import {
-  AlertTriangle, ArrowDown, ArrowRight, BookOpen, ClipboardList, Flame,
-  Menu, Phone, Search, ShieldCheck, Zap,
+  AlertTriangle, ArrowDown, BookOpen, ClipboardList, Menu, Phone, Search, ShieldCheck,
 } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
 import {
-  gasBrands, gasBrandPath, gasEmergencyGuidance, gasFaultPath, gasGuidePath, gasManualPath, gasRangePath,
+  gasBrands, gasBrandPath, gasEmergencyGuidance, gasGuidePath, gasManualPath, gasRangePath,
 } from "@/lib/gas-range";
 import { gasPageSchema } from "@/lib/gas-range-seo";
 import { GasRangeCatalog } from "@/components/GasRangeCatalog";
-import { GasRangeTools } from "@/components/GasRangeTools";
+import { GasFaultSearch, GasRangeEstimate } from "@/components/GasRangeTools";
+import { GasCare, GasConditions, GasManuals, GasRelated, GasService, GasSymptoms, GasTypes } from "@/components/GasRangeEditorial";
+import { gasRangeModels } from "@/lib/gas-range-catalog";
 
 const navigation = [
   ["#brands", "Производители"],
   ["#diagnostics", "Диагностика"],
+  ["#models", "Модели"],
   ["#prices", "Стоимость"],
-  ["#models", "Модели и инструкции"],
+  ["#contact", "Контакты"],
 ] as const;
 
 const brandAssets: Readonly<Record<string, string>> = {
@@ -28,25 +30,14 @@ const brandAssets: Readonly<Record<string, string>> = {
   GEFEST: "/gas-range/gefest.webp",
 };
 
-const symptoms = [
-  ["ignition", "Не работает электроподжиг", "При включении нет искры или привычных щелчков."],
-  ["flame", "Конфорка гаснет", "Пламя исчезает после отпускания ручки или во время работы."],
-  ["oven", "Газовая духовка гаснет", "Духовка не зажигается или перестаёт работать."],
-  ["electric", "Электрическая духовка не греет", "Нагрев не включается на комбинированной плите."],
-] as const;
-
 const questions = [
   ["Куда звонить, если пахнет газом?", "Покиньте опасную зону. Не пользуйтесь огнём и электрическими выключателями. Позвоните 104 или 112 из безопасного места."],
   ["Кто обслуживает газовую часть плиты?", "Газовые соединения, горелки и устройства безопасности обслуживает уполномоченная организация. Если есть неисправность газовой части, прекратите пользоваться плитой до проверки."],
   ["Можно ли обслужить электрическую духовку комбинированной плиты?", "Возможность обслуживания электрической части зависит от модели, доступа к компонентам и условий безопасности. Не отсоединяйте газовые соединения самостоятельно."],
   ["Как узнать точную модель?", "Сверьте полное обозначение с паспортом, гарантийным талоном или доступной заводской табличкой. Не перемещайте подключённую плиту для поиска этикетки."],
+  ["Подойдёт ли руководство от похожей модели?", "Сверьте весь индекс, включая буквы и суффиксы. Одинаковая серия не гарантирует одинаковый тип духовки, режимы или комплектующие."],
+  ["Нужно ли заранее покупать запчасти?", "Сначала уточните причину неисправности и точный индекс прибора. Внешне похожие переключатели, уплотнения и стёкла могут отличаться по размерам и креплению."],
   ["Почему стоимость уточняется при обращении?", "Смета зависит от подтверждённой неисправности, перечня допустимых работ и запчастей. Калькулятор складывает только введённые вами суммы, согласованные заранее."],
-] as const;
-
-const steps = [
-  ["Найдите модель", "Возьмите полное обозначение из паспорта или с доступной таблички, не перемещая плиту."],
-  ["Опишите симптом", "Сообщите, когда возникает проблема, и уточните, газовая у вас духовка или электрическая."],
-  ["Уточните, куда обратиться", "Газовую часть обслуживает уполномоченная организация. Возможность работ по электрической части уточняется отдельно."],
 ] as const;
 
 function SectionLinks() {
@@ -54,7 +45,9 @@ function SectionLinks() {
 }
 
 export function GasRangePage({ brand }: { brand?: string }) {
-  const title = brand ? `Ремонт газовых плит ${brand}` : "Ремонт газовых и комбинированных плит";
+  const models = brand ? gasRangeModels.filter(model => model.brand === brand) : gasRangeModels;
+  const manuals = new Set(models.flatMap(model => model.manual ? [model.manual.url] : [])).size;
+  const title = brand ? `Газовые и комбинированные плиты ${brand}` : "Ремонт газовых и комбинированных плит";
   const pagePath = brand ? gasBrandPath(brand) : gasRangePath;
   const breadcrumbs = [
     { name: "Главная", path: "/" },
@@ -91,18 +84,19 @@ export function GasRangePage({ brand }: { brand?: string }) {
             <div className="gas-hero-grid">
               <div className="gas-hero-copy">
                 <h1>{title} <em>в Гродно</em></h1>
-                <p>Подберите описание неисправности, найдите руководство к своей модели и уточните условия обслуживания электрической части плиты.</p>
+                <p>Поможем разобраться, куда обратиться с неисправностью плиты в Гродно. Найдите симптом, проверьте модель и уточните, можно ли обслужить электрическую духовку.</p>
                 <div className="gas-actions">
                   <a className="btn primary" href="#diagnostics"><Search size={18} /> Найти неисправность <ArrowDown size={16} /></a>
-                  <a className="btn outline" href="#models"><BookOpen size={18} /> Найти инструкцию</a>
+                  <a className="btn outline" href="#models"><BookOpen size={18} /> Проверить модель</a>
                 </div>
                 <p className="gas-hero-safety"><ShieldCheck size={19} aria-hidden="true" /> Работы с газовой частью выполняет уполномоченная организация.</p>
                 <a className="gas-emergency-link" href="#gas-emergency"><AlertTriangle size={18} aria-hidden="true" /> Что делать при запахе газа</a>
               </div>
               <figure className="gas-hero-photo">
-                {/* Illustrative image generated for Codera, not a catalog product photograph. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/gas-range/hero.webp" alt="Отдельно стоящая плита с газовыми конфорками и духовкой" width={1200} height={800} fetchPriority="high" />
+                <picture>
+                  <source media="(max-width: 720px)" srcSet="/gas-range/hero-v2-small.webp" />
+                  <img src="/gas-range/hero-v2.webp" alt="Отдельно стоящая плита с газовыми конфорками и духовкой" width={1536} height={1024} fetchPriority="high" />
+                </picture>
                 <figcaption>Иллюстрация отдельно стоящей плиты</figcaption>
               </figure>
             </div>
@@ -112,31 +106,15 @@ export function GasRangePage({ brand }: { brand?: string }) {
         <div className="gas-wrap">
           <aside className="gas-emergency" id="gas-emergency" aria-label="Что делать при запахе газа">
             <AlertTriangle size={25} aria-hidden="true" />
-            <div><h2>Пахнет газом?</h2><p>{gasEmergencyGuidance}</p></div>
+            <div><h2>Пахнет газом?</h2><p>{gasEmergencyGuidance}</p><p><a href="tel:104">Аварийная газовая служба 104</a></p></div>
           </aside>
 
-          <section className="gas-section" id="types">
-            <h2>Уточните тип плиты</h2>
-            <div className="gas-type-grid">
-              <article className="gas-card">
-                <Flame size={25} aria-hidden="true" />
-                <h3>Газовая плита</h3>
-                <p>Газовые конфорки и газовая духовка. Газовую часть проверяет уполномоченная организация.</p>
-                <Link href={gasFaultPath("oven")}>Духовка гаснет <ArrowRight size={16} /></Link>
-              </article>
-              <article className="gas-card">
-                <Zap size={25} aria-hidden="true" />
-                <h3>Комбинированная плита</h3>
-                <p>Газовые конфорки и электрическая духовка. Возможность обслуживания электрической части уточняется по модели.</p>
-                <Link href={gasFaultPath("electric")}>Духовка не греет <ArrowRight size={16} /></Link>
-              </article>
-            </div>
-            <p className="gas-related">У вас другая техника? <Link href="/grodno/remont-varochnyh-paneley/gazovye/">Встраиваемые газовые панели</Link> · <Link href="/grodno/remont-elektroplit/">Электроплиты</Link></p>
-          </section>
+          <GasConditions />
+          <GasTypes />
 
           <section className="gas-section" id="brands">
             <h2>Производители плит</h2>
-            <p>Марок в разделе: {gasBrands.length}. Модели и инструкции показаны только там, где удалось проверить источник.</p>
+            <p>{brand ? `В карточке марки ${brand}: ${models.length} подтверждённых моделей.` : `Марок в разделе: ${gasBrands.length}.`} Модели и инструкции показаны там, где удалось проверить источник.</p>
             <ul className="gas-brand-grid">
               {gasBrands.map(name => {
                 const asset = brandAssets[name];
@@ -155,44 +133,28 @@ export function GasRangePage({ brand }: { brand?: string }) {
             </ul>
           </section>
 
-          <GasRangeTools />
         </div>
 
-        <section className="gas-editorial">
-          <div className="gas-wrap">
-            <h2>Распространённые неисправности</h2>
-            <div className="gas-editorial-grid">
-              {symptoms.map(([id, name, description]) => (
-                <Link key={id} href={gasFaultPath(id)} className="gas-editorial-card">
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <span>Описание и дальнейшие действия <ArrowRight size={16} /></span>
-                </Link>
-              ))}
-            </div>
-            <Link className="gas-guide-link" href={gasGuidePath}>Открыть справочник неисправностей <ArrowRight size={18} /></Link>
-          </div>
-        </section>
+        <GasSymptoms />
 
         <div className="gas-wrap">
+          <GasFaultSearch />
           <GasRangeCatalog brand={brand} />
+          <GasManuals modelCount={models.length} manualCount={manuals} brand={brand} />
+          <GasRangeEstimate />
+          <GasService />
+          <GasCare />
 
-          <section className="gas-section">
-            <h2>Что подготовить перед обращением</h2>
-            <ol className="gas-steps">
-              {steps.map(([name, description]) => <li key={name}><h3>{name}</h3><p>{description}</p></li>)}
-            </ol>
-          </section>
-
-          <section className="gas-section gas-faq">
+          <section className="gas-section gas-faq" id="faq">
             <h2>Частые вопросы</h2>
             {questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
           </section>
+          <GasRelated />
         </div>
 
         <section className="gas-contact" id="contact">
           <div className="gas-wrap gas-contact-inner">
-            <div><h2>Уточнить условия обслуживания</h2><p>Сообщите модель и характер неисправности. При запахе газа звоните 104 или 112 из безопасного места.</p></div>
+            <div><h2>Уточнить условия обслуживания</h2><p>Позвоните, чтобы уточнить допустимые работы по электрической части. Назовите полный индекс, тип духовки и симптом. При запахе газа звоните 104 или 112 из безопасного места.</p></div>
             <a className="btn primary" href={`tel:${phone}`}><Phone size={18} /> {phoneDisplay}</a>
           </div>
         </section>

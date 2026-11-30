@@ -33,9 +33,10 @@ export default async function Page({ params }: Props) {
   if (!fault) notFound();
   const [id, title, description, action] = fault;
   const emergency = id === "smell";
+  const area = gasFaultArea(id);
   const path = gasFaultPath(id);
   const related = gasFaults.filter(([other]) => other !== id && other !== "smell"
-    && gasFaultArea(other) === gasFaultArea(id)).slice(0, 3);
+    && gasFaultArea(other) === area).slice(0, 3);
 
   return (
     <main className="oven-page hob-page gas-range-page">
@@ -62,18 +63,28 @@ export default async function Page({ params }: Props) {
           {emergency ? (
             <p><a className="btn primary" href="tel:104">Аварийная газовая служба 104</a></p>
           ) : <>
-            <p>{gasWorkBoundary} Сообщите специалисту точный индекс модели, тип духовки и наблюдаемый симптом.</p>
+            <p>{gasWorkBoundary}</p>
             <aside className="gas-safety-note">
               <AlertTriangle aria-hidden="true" size={20} />
               <div><strong>Если почувствовали запах газа</strong><p>{gasEmergencyGuidance}</p>
                 <Link href={gasFaultPath("smell")}>Порядок действий при запахе газа →</Link></div>
             </aside>
-            <p><Link className="gas-text-link" href={gasManualPath}>Найти руководство для своей модели →</Link></p>
-            {gasFaultArea(id) === "electric" && id !== "breaker" && (
-              <p><Link className="gas-text-link" href={gasRangePath + "#prices"}>Оценка работ по электрической духовке →</Link></p>
-            )}
+
           </>}
         </section>
+        {!emergency && <section className="oven-section">
+          <h2>Что подготовить к диагностике</h2>
+          <p>Посмотрите полный индекс в паспорте плиты. Запишите, где появился симптом, какой режим был выбран и что произошло перед сбоем. Включать плиту ради проверки не нужно.</p>
+          <p>{area === "gas"
+            ? "Если симптом связан с горелкой, розжигом или управлением подачей газа, обращайтесь в уполномоченную организацию."
+            : area === "electric"
+              ? "Уточните, действительно ли духовка электрическая. Допустимость обслуживания её электрических узлов зависит от модели и доступа без вмешательства в газовую часть."
+              : "Для подбора дверцы, стекла или узла управления понадобится точный индекс. По одному внешнему признаку модель детали определить нельзя."}</p>
+          <p><Link className="gas-text-link" href={gasManualPath}>Найти руководство для своей модели →</Link></p>
+          {area === "electric" && id !== "breaker" && (
+            <p><Link className="gas-text-link" href={gasRangePath + "#prices"}>Оценка работ по электрической духовке →</Link></p>
+          )}
+        </section>}
         {!emergency && related.length > 0 && <section className="oven-section">
           <h2>Похожие симптомы</h2>
           <div className="oven-fault-grid">{related.map(([other, label, lead]) => (
