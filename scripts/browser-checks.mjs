@@ -222,6 +222,62 @@ async function checkFaultSearch(page) {
   await input.fill("");
 }
 
+async function checkMicrowaves(page) {
+  const panel = page.locator("#models");
+  const count = async element => (await element.getByRole("status").innerText()).match(/\d+/g).map(Number);
+  const [initial,total] = await count(panel);
+  assert.equal(initial,total);
+  assert.equal(await panel.locator(".mw-results li").count(),Math.min(total,24));
+  const more = panel.getByRole("button",{name:/Показать ещё/});
+  if (await more.count()) {
+    await more.click();
+    assert.equal(await panel.locator(".mw-results li").count(),Math.min(total,48));
+  }
+  await panel.getByLabel("Производитель").selectOption({index:1});
+  assert.ok((await count(panel))[0]<total);
+  await panel.getByLabel("Марка или модель").fill("coderaqa-unknown-microwave");
+  assert.deepEqual(await count(panel),[0,total]);
+  await panel.getByRole("button",{name:"Сбросить фильтры"}).click();
+  assert.deepEqual(await count(panel),[total,total]);
+
+  const diagnostics = page.locator("#diagnostics");
+  const search = diagnostics.getByLabel("Опишите симптом");
+  await search.fill("искрит");
+  const [hits,symptoms] = await count(diagnostics);
+  assert.ok(hits>0 && hits<symptoms);
+  assert.equal(await diagnostics.locator("details").count(),hits);
+  await search.fill("coderaqa-unknown-microwave");
+  assert.deepEqual(await count(diagnostics),[0,symptoms]);
+
+  const calculator = page.locator("#prices");
+  const type = calculator.getByLabel("Тип микроволновой печи");
+  const work = calculator.getByLabel("Направление диагностики");
+  await type.selectOption("grill");
+  assert.equal(await work.locator('option[value="grill"]').count(),1);
+  assert.equal(await work.locator('option[value="convection"]').count(),0);
+  await work.selectOption("grill");
+  await type.selectOption("convection");
+  assert.equal(await work.inputValue(),"");
+  assert.equal(await work.locator('option[value="convection"]').count(),1);
+  const estimate = calculator.getByRole("status");
+  assert.match(await estimate.innerText(),/Стоимость уточняется после диагностики/);
+  assert.doesNotMatch(await estimate.innerText(),/\d+\s*BYN/);
+  const hazard = await calculator.getByLabel("Основной симптом").locator("option").evaluateAll(options=>
+    options.find(option=>/искрит/i.test(option.textContent))?.value);
+  assert.ok(hazard);
+  await calculator.getByLabel("Основной симптом").selectOption(hazard);
+  assert.match(await estimate.innerText(),/Прекратите эксплуатацию/);
+  assert.equal(await work.locator("option").count(),2);
+
+  const errorGuide = page.locator("#error-codes");
+  if (await errorGuide.getByRole("status").count()) {
+    const [found,codes] = await count(errorGuide);
+    assert.equal(found,codes);
+    await errorGuide.getByLabel("Код или описание").fill("coderaqa-unknown-microwave");
+    assert.deepEqual(await count(errorGuide),[0,codes]);
+  }
+}
+
 export async function exercisePage(page, route, width, expectedManuals) {
   const mobile = page.locator(".codera-mobile-menu summary").first();
   if (await mobile.isVisible()) {
@@ -247,6 +303,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkManuals(page, expectedManuals);
   }
   await checkFaultSearch(page);
+  if (route === "/grodno/remont-mikrovolnovok/") await checkMicrowaves(page);
   if (route === "/grodno/remont-gazovyh-plit/") {
     const estimate = page.locator(".hob-calc");
     const result = estimate.locator(".hob-calc-result");

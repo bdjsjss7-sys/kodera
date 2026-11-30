@@ -1,0 +1,113 @@
+/* Keep the coffee service composition and replace only the appliance photograph. */
+.coffee-page.microwave-page .hero {
+  background-image:
+    linear-gradient(90deg, #0a0908 0%, rgba(10,9,8,.97) 15%, rgba(10,9,8,.82) 29%, rgba(10,9,8,.20) 51%, rgba(10,9,8,.03) 73%, rgba(10,9,8,.53) 100%),
+    linear-gradient(0deg, #0a0908 0%, transparent 17%, transparent 84%, rgba(10,9,8,.35) 100%),
+    url("/microwaves/hero.webp") !important;
+  background-size: cover, cover, auto 86% !important;
+  background-position: center, center, 52% center !important;
+}
+
+.microwave-hero-mobile-visual {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .coffee-page.microwave-page .hero {
+    background-image: none !important;
+  }
+
+  .coffee-page.microwave-page .microwave-hero-mobile-visual {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    border: 1px solid #493a2e;
+    background: #191918 url("/microwaves/hero-mobile.webp") center / cover no-repeat;
+  }
+}
+
+@media (600px < width <= 1200px) {
+  .coffee-page.microwave-page .hero-grid {
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr) !important;
+  }
+
+  .coffee-page.microwave-page .hero-copy {
+    grid-column: 1 / -1 !important;
+  }
+
+  .coffee-page.microwave-page .hero-contact {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    max-width: 100%;
+  }
+
+  .coffee-page.microwave-page .microwave-hero-mobile-visual {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 736px;
+  }
+}
+
+/* Longer service links need the shared compact menu through this range. */
+@media (1150px < width <= 1270px) {
+  .coffee-page.microwave-page .top-inner nav {
+    display: none;
+  }
+
+  .coffee-page.microwave-page .codera-mobile-menu {
+    display: block;
+    position: relative;
+    order: 8;
+    margin-left: auto;
+  }
+
+  .coffee-page.microwave-page .codera-mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 23px;
+  }
+
+  .coffee-page.microwave-page .codera-mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .coffee-page.microwave-page .codera-mobile-menu > div {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    width: 245px;
+    background: #191919;
+    border: 1px solid #454545;
+    border-radius: 10px;
+    padding: 6px;
+    z-index: 20;
+    box-shadow: 0 10px 30px #0005;
+  }
+
+  .coffee-page.microwave-page .codera-mobile-menu a {
+    display: block;
+    padding: 11px 12px;
+    font-size: 14px;
+    color: #fff;
+  }
+}
+
+.coffee-page.microwave-page .brand-strip .brand-logo-card img.brand-logo-image {
+  filter: none !important;
+}
+
+.microwave-brand-label {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
