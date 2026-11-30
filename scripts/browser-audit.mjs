@@ -1,0 +1,239 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { createServer } from "node:net";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { chromium } from "playwright";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
+import { exercisePage, inspectImages, inspectLayout } from "./browser-checks.mjs";
+
+const { values } = parseArgs({ options: {
+  full: { type: "boolean" },
+  route: { type: "string", multiple: true },
+  url: { type: "string" },
+  "baseline-url": { type: "string" },
+  jobs: { type: "string", default: "2" },
+  output: { type: "string", default: "qa-artifacts/browser" },
+} });
+const widths = [320, 390, 768, 1024, 1440, 1920];
+const output = resolve(values.output);
+const jobs = Number(values.jobs);
+if (!Number.isInteger(jobs) || jobs < 1 || jobs > 4) throw new Error("--jobs: 1–4");
+const manifest = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
+const paths = Object.keys(manifest.routes).map(path => path === "/" ? path : path.replace(/\/$/, "") + "/");
+const inventory = (await Promise.all(["grodno", "spravochnik"].map(async prefix =>
+  (await readdir(join("src/app", prefix), { withFileTypes: true }))
+    .filter(entry => entry.isDirectory())
+    .map(entry => `/${prefix}/${entry.name}/`)))).flat();
+const smoke = ["/", "/grodno/remont-kofemashin/", "/grodno/remont-pylesosov/",
+  "/grodno/remont-robotov-pylesosov/", "/grodno/remont-elektroplit/", "/instrukcii/",
+  "/spravochnik/posudomoechnye-mashiny/"];
+const brandPages = paths.filter(path => /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/.test(path));
+const routes = [...new Set(values.route ?? (values.full
+  ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages]
+  : smoke))];
+if (routes.some(route => !route.startsWith("/") || route.startsWith("//") || !paths.includes(route))) {
+  throw new Error("Маршруты должны присутствовать в production-манифесте.");
+}
+const brandRoutes = new Map([
+  ["/grodno/remont-kofemashin/", /^\/grodno\/remont-kofemashin\/[^/]+\/$/],
+  ["/grodno/remont-pylesosov/", /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/],
+  ["/grodno/remont-robotov-pylesosov/", /^\/grodno\/remont-robotov-pylesosov\/brand\/[^/]+\/$/],
+]);
+async function checkBrandLinks(page, route) {
+  const pattern = brandRoutes.get(route);
+  if (!pattern) return;
+  const expected = paths.filter(path => pattern.test(path)).sort();
+  const actual = await page.locator(".brand-logo-card a, .robot-logo-card a").evaluateAll(links =>
+    links.map(link => link.getAttribute("href")).sort());
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    const missing = expected.filter(path => !actual.includes(path));
+    const extra = actual.filter(path => !expected.includes(path));
+    throw new Error(`Карточки брендов: ${actual.length}/${expected.length}; отсутствуют: ${missing}; лишние: ${extra}`);
+  }
+}
+const known = JSON.parse(await readFile(new URL("./browser-known-issues.json", import.meta.url), "utf8"));
+const report = { mode: values.full ? "full" : "smoke", routes, widths, cases: [], visualChanges: 0 };
+await mkdir(output, { recursive: true });
+
+function collectNetwork(page, origin, result) {
+  const { issues } = result;
+  function record(code, address, detail) {
+    const url = new URL(address);
+    const internal = url.origin === origin;
+    if (internal && detail === "net::ERR_ABORTED" && url.searchParams.has("_rsc")) return;
+    issues.push({ code: internal ? code : "external-" + code,
+      target: internal ? url.pathname : url.href, detail });
+  }
+  page.on("pageerror", error => issues.push({ code: "pageerror", detail: error.message }));
+  page.on("console", message => {
+    if (message.type() !== "error") return;
+    // Chromium also logs resource failures. Response/requestfailed events retain the real URL.
+    result.consoleErrors.push({ text: message.text(), location: message.location() });
+    if (/^Failed to load resource:/.test(message.text())) return;
+    issues.push({ code: "console", detail: message.text(), target: message.location().url });
+  });
+  page.on("requestfailed", request => record("request", request.url(), request.failure()?.errorText));
+  page.on("response", response => {
+    if (response.status() >= 400) record("http", response.url(), String(response.status()));
+  });
+}
+
+async function startSite() {
+  const socket = createServer();
+  socket.listen(0, "127.0.0.1");
+  await once(socket, "listening");
+  const { port } = socket.address();
+  await new Promise(resolve => socket.close(resolve));
+  const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
+    { stdio: "inherit", env: { ...process.env, CODERA_ENABLE_INDEXING: "false", NEXT_TELEMETRY_DISABLED: "1" } });
+  return { origin: `http://127.0.0.1:${port}`, child };
+}
+
+async function ready(origin) {
+  for (let attempt = 0; attempt < 30; attempt++) {
+    try {
+      if ((await fetch(origin, { signal: AbortSignal.timeout(2000) })).ok) return;
+    } catch { /* Retry startup. */ }
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  throw new Error(`Production-сервер недоступен: ${origin}`);
+}
+
+function contextOptions(width) {
+  return { viewport: { width, height: 900 }, deviceScaleFactor: 1, locale: "ru-BY",
+    timezoneId: "Europe/Minsk", colorScheme: "light", reducedMotion: "reduce",
+    serviceWorkers: "block" };
+}
+
+async function screenshot(page, path) {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.screenshot({ path, fullPage: true, animations: "disabled", caret: "hide", timeout: 15000 });
+}
+
+const transparentImage = PNG.sync.write(new PNG({ width: 1, height: 1 }));
+
+async function visualShot(browser, origin, route, width, path) {
+  const context = await browser.newContext(contextOptions(width));
+  try {
+    await context.route("**/*", request => {
+      if (new URL(request.request().url()).origin === origin) return request.continue();
+      // Keep React image fallbacks from racing hydration when outside hosts are unavailable.
+      if (request.request().resourceType() === "image") {
+        return request.fulfill({ contentType: "image/png", body: transparentImage });
+      }
+      return request.abort();
+    });
+    const page = await context.newPage();
+    const response = await page.goto(origin + route, { waitUntil: "domcontentloaded" });
+    if (!response?.ok()) throw new Error(`Снимок ${route}: HTTP ${response?.status()}`);
+    await inspectImages(page);
+    await screenshot(page, path);
+  } finally {
+    await context.close();
+  }
+}
+
+async function compare(first, second, difference) {
+  const before = PNG.sync.read(await readFile(first));
+  const after = PNG.sync.read(await readFile(second));
+  const width = Math.max(before.width, after.width);
+  const height = Math.max(before.height, after.height);
+  const padded = image => {
+    if (image.width === width && image.height === height) return image.data;
+    const target = new PNG({ width, height });
+    target.data.fill(255);
+    PNG.bitblt(image, target, 0, 0, image.width, image.height, 0, 0);
+    return target.data;
+  };
+  const diff = new PNG({ width, height });
+  const changedPixels = pixelmatch(padded(before), padded(after), diff.data, width, height, { threshold: 0.1 });
+  const dimensionsChanged = before.width !== after.width || before.height !== after.height;
+  if (changedPixels || dimensionsChanged) await writeFile(difference, PNG.sync.write(diff));
+  return { changedPixels, dimensionsChanged, comparedPixels: width * height };
+}
+
+function classify(issue, route, width) {
+  if (issue.code.startsWith("external-")) return "external";
+  return known.some(entry => entry.route === route && entry.widths.includes(width) && entry.code === issue.code
+    && entry.target === (issue.target ?? null) && entry.detail === (issue.detail ?? null)) ? "known" : "failure";
+}
+
+let child;
+let browser;
+try {
+  const site = values.url ? { origin: new URL(values.url).origin } : await startSite();
+  child = site.child;
+  const baseline = values["baseline-url"] && new URL(values["baseline-url"]).origin;
+  if (baseline === site.origin) throw new Error("Для сравнения нужны два разных сервера.");
+  await ready(site.origin);
+  if (baseline) await ready(baseline);
+  browser = await chromium.launch({ executablePath: process.env.CODERA_CHROMIUM_PATH });
+  report.browser = browser.version();
+  const matrix = routes.flatMap(route => widths.map(width => ({ route, width })));
+  async function runCase({ route, width }, index) {
+    const dir = join(output, (route === "/" ? "home" : route.slice(1, -1).replaceAll("/", "__")), String(width));
+    await mkdir(dir, { recursive: true });
+    const result = { route, width, issues: [], images: [], consoleErrors: [] };
+    report.cases[index] = result;
+    const context = await browser.newContext(contextOptions(width));
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    collectNetwork(page, site.origin, result);
+    try {
+      const response = await page.goto(site.origin + route, { waitUntil: "domcontentloaded" });
+      if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
+      if (await page.locator("main h1").count() !== 1) throw new Error("Ожидался один H1 в main.");
+      result.images = await inspectImages(page);
+      result.issues.push(...result.images.flatMap(image => image.issues));
+      result.issues.push(...await inspectLayout(page));
+      await screenshot(page, join(dir, "page.png"));
+      const manuals = route === "/instrukcii/" ? paths.filter(path => /^\/instrukcii\/[^/]+\/[^/]+\/$/.test(path)).length
+        : /^\/instrukcii\/[^/]+\/$/.test(route) ? paths.filter(path => path.startsWith(route) && path !== route).length
+        : undefined;
+      await checkBrandLinks(page, route);
+      await exercisePage(page, route, width, manuals);
+    } catch (error) {
+      result.issues.push({ code: "scenario", detail: error.message });
+    } finally {
+      await context.close();
+    }
+    if (baseline) {
+      try {
+        const before = join(dir, "before.png");
+        const after = join(dir, "after.png");
+        await visualShot(browser, baseline, route, width, before);
+        await visualShot(browser, site.origin, route, width, after);
+        result.visual = await compare(before, after, join(dir, "diff.png"));
+        if (result.visual.changedPixels || result.visual.dimensionsChanged) report.visualChanges++;
+      } catch (error) {
+        result.issues.push({ code: "visual", detail: error.message });
+      }
+    }
+    for (const issue of result.issues) issue.status = classify(issue, route, width);
+    await writeFile(join(dir, "result.json"), JSON.stringify(result, null, 2) + "\n");
+    const counts = ["failure", "known", "external"].map(status => result.issues.filter(issue => issue.status === status).length);
+    console.log(`${width} ${route} — failures ${counts[0]}, known ${counts[1]}, external ${counts[2]}`);
+  }
+  let next = 0;
+  await Promise.all(Array.from({ length: jobs }, async () => {
+    while (next < matrix.length) {
+      const index = next++;
+      await runCase(matrix[index], index);
+    }
+  }));
+} catch (error) {
+  report.error = error.message;
+  console.error(error);
+} finally {
+  await browser?.close();
+  child?.kill();
+  const issues = report.cases.flatMap(item => item.issues);
+  report.summary = Object.fromEntries(["failure", "known", "external"].map(status =>
+    [status, issues.filter(issue => issue.status === status).length]));
+  await writeFile(join(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify({ cases: report.cases.length, ...report.summary, visualChanges: report.visualChanges }));
+  if (report.error || report.summary.failure || report.visualChanges) process.exitCode = 1;
+}
