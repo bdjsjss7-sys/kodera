@@ -23,7 +23,7 @@ Next.js 16.4.6 App Router, React 19.2, TypeScript, Tailwind CSS 4 и Lucide. П�
 | `/grodno/remont-duhovyh-shkafov/` | Посадочная, `brand/[brand]`, `diagnostika/[id]`, данные `oven.ts` и `oven-models.ts`. |
 | `/grodno/remont-varochnyh-paneley/` | Посадочная, `[kind]`, `brand/[brand]`, `diagnostika/[fault]`. Данные `hob.ts`, `hob-content.ts` и `induction-manuals.ts`, компонент `HobPage`. |
 | `/grodno/remont-elektroplit/`, `/grodno/remont-gazovyh-plit/` | Посадочные, `brand/[brand]` и `diagnostika/[fault]`. Данные `range.ts`, `range-manuals.ts`, `gas-range.ts`, компоненты `RangePage` и `GasRangePage`. |
-| `/spravochnik/` | Ветви `kofemashiny/[brand]/[error]`, `posudomoechnye-mashiny/[brand]/[code]`, `roboty-pylesosy/[brand]/[id]` с собственными страницами-оглавлениями. У кофемашин и посудомоечных машин есть страницы брендов. |
+| Ветви с префиксом `/spravochnik/` | Отдельного оглавления по самому префиксу нет. Ветви `kofemashiny/[brand]/[error]`, `posudomoechnye-mashiny/[brand]/[code]`, `roboty-pylesosy/[brand]/[id]` с собственными страницами-оглавлениями. У кофемашин и посудомоечных машин есть страницы брендов. |
 | `/instrukcii/` | Библиотека, `[category]`, `[category]/[model]`. `manual-library.ts` агрегирует данные, `ManualDirectory` поддерживает поиск и фильтрацию. |
 | `/poleznoe/` | Журнал и `[slug]`, данные в `articles.ts`, компоненты `ArticleCards` и `ArticleDirectory`. |
 | `/sitemap.xml`, `/robots.txt` | Метамаршруты `sitemap.ts` и `robots.ts`. |
@@ -32,5 +32,5 @@ Next.js 16.4.6 App Router, React 19.2, TypeScript, Tailwind CSS 4 и Lucide. П�
 
 - Изменение ключа модели или slug может изменить статический маршрут, ссылки и canonical. У роботов диагностические URL справочника формируются на основе позиции записи в группе. Перестановка данных способна изменить смысл прежнего адреса.
 - Изменение общего поиска `ApplianceErrorSearch` или его нормализации может затронуть несколько услуг. Проверьте общий поиск, выбор производителя и модели, совпадения кодов и пустое состояние.
-- Изменение источника формы данных проверяется от справочника до статической генерации, фильтров, счётчиков и внутренних ссылок. Сетевые скрипты импорта запускаются явно после изучения их входов и результатов.
+- Изменение источника или структуры данных проверяется от справочника до статической генерации, фильтров, счётчиков и внутренних ссылок. Сетевые скрипты импорта запускаются явно после изучения их входов и результатов.
 - Текущий код привязан к пути `/grodno/`. Проектирование общей схемы городов — отдельная задача с сохранением существующих ссылок. См. [ROADMAP.md](ROADMAP.md).
