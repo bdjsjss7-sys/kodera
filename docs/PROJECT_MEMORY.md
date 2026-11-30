@@ -16,6 +16,7 @@ Codera — самостоятельная русскоязычная платф�
 | [SEO_RULES.md](SEO_RULES.md) | Метаданные, правила индексации, внутренняя навигация |
 | [CATALOG_RULES.md](CATALOG_RULES.md) | Происхождение данных, подтверждение и подсчёт записей |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Проверенный снимок, ограничения и расхождения |
+| [RANGE_HOOD_SECTION.md](RANGE_HOOD_SECTION.md) | Маршруты вытяжек, проверки и источники |
 | [ROADMAP.md](ROADMAP.md) | Очередность развития и критерии переходов |
 | [CHANGELOG.md](CHANGELOG.md) | Существенные изменения с опорой на историю Git |
 | [DECISIONS.md](DECISIONS.md) | Долгосрочные решения и причины их принятия |

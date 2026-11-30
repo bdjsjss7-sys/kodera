@@ -1,0 +1,202 @@
+.range-hood-page .rh-heading {max-width: 760px}
+.range-hood-page .rh-heading p, .range-hood-page .rh-note {color: var(--muted); line-height: 1.65}
+.range-hood-page .rh-tool {display: grid; gap: 14px; padding: clamp(14px, 3vw, 26px); background: var(--panel); border: 1px solid #e1e3e7; border-radius: 17px; color: var(--ink)}
+.range-hood-page .rh-tool > .btn {justify-self: start; white-space: normal}
+.range-hood-page .rh-controls, .range-hood-page .rh-cards, .range-hood-page .rh-results {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap: 12px}
+.range-hood-page .rh-controls label {display: grid; align-content: start; gap: 7px; min-width: 0; font-size: 14px; font-weight: 700}
+.range-hood-page .rh-controls :is(input, select) {display: block; min-width: 0; width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid #aeb2b8; border-radius: 9px; color: var(--ink); background: #fff; font: inherit; font-weight: 400}
+.range-hood-page .rh-controls select:disabled {background: var(--light)}
+.range-hood-page .rh-tool p {margin: 0; line-height: 1.55}
+.range-hood-page .rh-results {padding: 0; margin: 0; list-style: none}
+.range-hood-page .rh-results li, .range-hood-page .rh-card {min-width: 0; overflow-wrap: anywhere; display: grid; gap: 7px; align-content: start; border: 1px solid #e1e3e7; border-radius: 13px; padding: 15px; background: var(--panel); color: var(--ink)}
+.range-hood-page .rh-card h3, .range-hood-page .rh-card p {margin: 0; line-height: 1.55}
+.range-hood-page .rh-card img, .range-hood-page .rh-media img {display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 9px; background: var(--light)}
+.range-hood-page .rh-results span, .range-hood-page .rh-results small {color: var(--muted)}
+.range-hood-page :is(.rh-card,.rh-tool,.rh-detail-content,.rh-plain) a:not(.btn) {text-decoration: underline; text-underline-offset: .2em}
+.range-hood-page .rh-estimate {background: var(--light); border-left: 3px solid var(--orange); border-radius: 8px; padding: 14px; overflow-wrap: anywhere}
+.range-hood-page .rh-estimate p {margin-top: 6px}
+.range-hood-page .rh-symptom-preview {padding: 10px 16px 16px; display: grid; gap: 7px}
+.range-hood-page .rh-tool .compact-fault summary {grid-template-columns: 1fr auto}
+.range-hood-page .rh-tool .compact-fault-grid {grid-template-columns: repeat(auto-fit,minmax(min(100%, 290px),1fr))}
+.range-hood-page .rh-media {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 310px),1fr)); gap: clamp(16px,3vw,36px); align-items: start}
+.range-hood-page .rh-media img {max-width: 530px}
+.range-hood-page .rh-plain {padding-left: 22px; line-height: 1.75}
+.range-hood-page .rh-related {display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px}
+.range-hood-page .rh-footer {display: flex; flex-wrap: wrap; gap: 16px}
+.range-hood-page .rh-footer a {display: inline-flex; gap: 7px; align-items: center}
+.range-hood-page .rh-detail-hero {background: #111214; color: #fff; padding: 34px 0}
+.range-hood-page .rh-detail-hero h1 {font-size: clamp(30px,5vw,53px); max-width: 900px; margin: 18px 0 12px; line-height: 1.08; overflow-wrap: anywhere}
+.range-hood-page .rh-detail-hero p {max-width: 780px; line-height: 1.65}
+.range-hood-page .rh-crumbs {display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px}
+.range-hood-page .rh-crumbs a::after {content: " /"; color: var(--orange)}
+.range-hood-page .rh-detail-content {display: grid; gap: 16px; line-height: 1.65}
+.range-hood-page .rh-detail-content :is(h2,p,ul) {margin-block: 0}
+.range-hood-page .rh-detail-content section {display: grid; gap: 7px}
+.range-hood-page :focus-visible {outline: 2px solid var(--orange); outline-offset: 3px}
+.range-hood-page .rh-system-cards {margin-top: 12px}
+.range-hood-page .rh-type-cards {grid-template-columns: repeat(4,minmax(0,1fr))}
+.range-hood-page .rh-type-cards img {aspect-ratio: 1}
+@media (max-width: 1000px) {
+  .range-hood-page .rh-type-cards {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 460px) {
+  .range-hood-page :is(.rh-type-cards, .rh-system-cards) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .range-hood-page :is(.rh-type-cards, .rh-system-cards) .rh-card {padding: 9px}
+  .range-hood-page :is(.rh-type-cards, .rh-system-cards) .rh-card p {font-size: 13px}
+}
+
+/* Graphite surfaces from the coffee diagnostics and oven service sections. */
+.coffee-page.range-hood-page .rh-band {
+  margin: 0;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.coffee-page.range-hood-page .rh-light {
+  background: var(--light);
+}
+
+.coffee-page.range-hood-page .rh-paired-start {
+  padding-bottom: 24px;
+}
+
+.coffee-page.range-hood-page .rh-paired-end {
+  padding-top: 24px;
+}
+
+.range-hood-page .rh-paired-end > .container {
+  position: relative;
+}
+
+.range-hood-page .rh-paired-end > .container::before {
+  content: "";
+  position: absolute;
+  inset: -24px 22px auto;
+  border-top: 1px solid #e1e3e7;
+}
+
+.coffee-page.range-hood-page .rh-dark {
+  --rh-dark-panel: #232323;
+  --rh-dark-border: #393939;
+  --rh-dark-muted: #bab6b1;
+  background: #191918;
+  color: var(--panel);
+}
+
+.range-hood-page .rh-dark .rh-heading p,
+.range-hood-page .rh-dark :is(.rh-card p, .rh-results span, .rh-results small, details p, .rh-contact-banner p) {
+  color: var(--rh-dark-muted);
+}
+
+.coffee-page.range-hood-page .rh-dark :is(.rh-tool, .rh-card, .rh-results li, details) {
+  background: var(--rh-dark-panel);
+  border: 1px solid var(--rh-dark-border);
+  color: var(--panel);
+}
+
+.range-hood-page .rh-dark :is(.rh-results li, .compact-fault, .faq-grid details) {
+  border-color: #656970;
+}
+
+.range-hood-page .rh-dark .rh-controls :is(input, select) {
+  color-scheme: dark;
+  color: var(--panel);
+  background: var(--ink);
+  border-color: #aeb2b8;
+}
+
+.range-hood-page .rh-dark .rh-controls input::placeholder {
+  color: var(--rh-dark-muted);
+  opacity: 1;
+}
+
+.range-hood-page .rh-dark :is(.rh-tool, .faq-grid) :is(a:not(.btn), .compact-fault summary span) {
+  color: var(--orange);
+}
+
+.range-hood-page .rh-dark :is(.rh-tool, .faq-grid) :is(a:not(.btn), summary):hover {
+  color: var(--panel);
+}
+
+.range-hood-page .rh-dark summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.range-hood-page .rh-dark .steps-grid .rh-card > span {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.range-hood-page .rh-dark .rh-media img {
+  background: var(--rh-dark-panel);
+  border: 1px solid var(--rh-dark-border);
+}
+
+.range-hood-page .rh-calculator .rh-estimate {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.range-hood-page .rh-calculator .rh-estimate > strong {
+  color: var(--orange);
+}
+
+.range-hood-page #contact {
+  background: var(--ink);
+}
+
+.coffee-page.range-hood-page .rh-contact-banner {
+  background: var(--rh-dark-panel);
+  border-color: var(--rh-dark-border);
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+
+.range-hood-page .rh-dark .faq-grid details {
+  border-radius: 12px;
+}
+
+.range-hood-page .rh-dark .faq-grid details + details {
+  margin-top: 9px;
+}
+
+.range-hood-page .rh-dark .faq-grid summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.range-hood-page .rh-dark :is(.faq-grid, .compact-fault) summary::marker {
+  color: var(--orange);
+}
+
+.range-hood-page .rh-dark :is(.faq-grid, .compact-fault) summary:hover {
+  background: var(--ink);
+}
+
+.range-hood-page .rh-dark .faq-grid details p {
+  margin: 0;
+  padding: 0 16px 14px;
+}
+
+@media (max-width: 760px) {
+  .coffee-page.range-hood-page .problem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coffee-page.range-hood-page .problem-card {
+    min-width: 0;
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.range-hood-page .rh-professional {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.range-hood-page .rh-care-illustrations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
