@@ -1,0 +1,47 @@
+.refrigerator-page .fr-heading {max-width: 760px}
+.refrigerator-page .fr-heading p, .refrigerator-page .fr-note {color: var(--muted); line-height: 1.65}
+.refrigerator-page .fr-tool {display: grid; gap: 14px; padding: clamp(14px, 3vw, 26px); background: var(--panel); border: 1px solid #e1e3e7; border-radius: 17px; color: var(--ink)}
+.refrigerator-page .fr-tool > .btn {justify-self: start; white-space: normal}
+.refrigerator-page .fr-controls, .refrigerator-page .fr-cards, .refrigerator-page .fr-results {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap: 12px}
+.refrigerator-page .fr-controls label {display: grid; align-content: start; gap: 7px; min-width: 0; font-size: 14px; font-weight: 700}
+.refrigerator-page .fr-controls :is(input, select) {display: block; min-width: 0; width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid #aeb2b8; border-radius: 9px; color: var(--ink); background: #fff; font: inherit; font-weight: 400}
+.refrigerator-page .fr-controls select:disabled {background: var(--light)}
+.refrigerator-page .fr-tool p {margin: 0; line-height: 1.55}
+.refrigerator-page .fr-results {padding: 0; margin: 0; list-style: none}
+.refrigerator-page .fr-results li, .refrigerator-page .fr-card {min-width: 0; overflow-wrap: anywhere; display: grid; gap: 7px; align-content: start; border: 1px solid #e1e3e7; border-radius: 13px; padding: 15px; background: var(--panel); color: var(--ink)}
+.refrigerator-page .fr-card h3, .refrigerator-page .fr-card p {margin: 0; line-height: 1.55}
+.refrigerator-page .fr-card img, .refrigerator-page .fr-media img {display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 9px; background: var(--light)}
+.refrigerator-page .fr-results span, .refrigerator-page .fr-results small {color: var(--muted)}
+.refrigerator-page :is(.fr-card,.fr-tool,.fr-detail-content,.fr-plain) a:not(.btn) {text-decoration: underline; text-underline-offset: .2em}
+.refrigerator-page .fr-estimate {background: var(--light); border-left: 3px solid var(--orange); border-radius: 8px; padding: 14px; overflow-wrap: anywhere}
+.refrigerator-page .fr-estimate p {margin-top: 6px}
+.refrigerator-page .fr-symptom-preview {padding: 10px 16px 16px; display: grid; gap: 7px}
+.refrigerator-page .fr-tool .compact-fault summary {grid-template-columns: 1fr auto}
+.refrigerator-page .fr-tool .compact-fault-grid {grid-template-columns: repeat(auto-fit,minmax(min(100%, 290px),1fr))}
+.refrigerator-page .fr-media {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 310px),1fr)); gap: clamp(16px,3vw,36px); align-items: start}
+.refrigerator-page .fr-media img {max-width: 530px}
+.refrigerator-page .fr-plain {padding-left: 22px; line-height: 1.75}
+.refrigerator-page .fr-related {display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px}
+.refrigerator-page .fr-footer {display: flex; flex-wrap: wrap; gap: 16px}
+.refrigerator-page .fr-footer a {display: inline-flex; gap: 7px; align-items: center}
+.refrigerator-page .fr-detail-hero {background: #111214; color: #fff; padding: 34px 0}
+.refrigerator-page .fr-detail-hero h1 {font-size: clamp(30px,5vw,53px); max-width: 900px; margin: 18px 0 12px; line-height: 1.08; overflow-wrap: anywhere}
+.refrigerator-page .fr-detail-hero p {max-width: 780px; line-height: 1.65}
+.refrigerator-page .fr-crumbs {display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px}
+.refrigerator-page .fr-crumbs a::after {content: " /"; color: var(--orange)}
+.refrigerator-page .fr-detail-content {display: grid; gap: 16px; line-height: 1.65}
+.refrigerator-page .fr-detail-content :is(h2,p,ul) {margin-block: 0}
+.refrigerator-page .fr-detail-content section {display: grid; gap: 7px}
+.refrigerator-page :focus-visible {outline: 2px solid var(--orange); outline-offset: 3px}
+.refrigerator-page .fr-system-cards {margin-top: 12px}
+.coffee-page.refrigerator-page .fr-contact-banner {background-image: linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%);flex-wrap:wrap}
+.refrigerator-page .fr-type-cards {grid-template-columns: repeat(4,minmax(0,1fr))}
+.refrigerator-page .fr-type-cards img {aspect-ratio: 1}
+.coffee-page.refrigerator-page .fr-tool .compact-fault {background: var(--light); color: var(--ink); border-color: #e1e3e7}
+@media (max-width: 1000px) {
+  .refrigerator-page .fr-type-cards {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 460px) {
+  .refrigerator-page .fr-type-cards {grid-template-columns: 1fr}
+}
+.refrigerator-page .diagnostics-section .fr-heading p {color: #bab6b1}

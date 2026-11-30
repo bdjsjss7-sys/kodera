@@ -29,7 +29,7 @@ const inventory = (await Promise.all(["grodno", "spravochnik"].map(async prefix 
     .map(entry => `/${prefix}/${entry.name}/`)))).flat();
 const smoke = ["/", "/grodno/remont-kofemashin/", "/grodno/remont-pylesosov/",
   "/grodno/remont-robotov-pylesosov/", "/grodno/remont-elektroplit/", "/instrukcii/",
-  "/spravochnik/posudomoechnye-mashiny/"];
+  "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-holodilnikov/"];
 const brandPages = paths.filter(path => /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/.test(path));
 const routes = [...new Set(values.route ?? (values.full
   ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages]
@@ -38,6 +38,7 @@ if (routes.some(route => !route.startsWith("/") || route.startsWith("//") || !pa
   throw new Error("Маршруты должны присутствовать в production-манифесте.");
 }
 const brandRoutes = new Map([
+  ["/grodno/remont-holodilnikov/", /^\/grodno\/remont-holodilnikov\/brand\/[^/]+\/$/],
   ["/grodno/remont-kofemashin/", /^\/grodno\/remont-kofemashin\/[^/]+\/$/],
   ["/grodno/remont-pylesosov/", /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/],
   ["/grodno/remont-robotov-pylesosov/", /^\/grodno\/remont-robotov-pylesosov\/brand\/[^/]+\/$/],

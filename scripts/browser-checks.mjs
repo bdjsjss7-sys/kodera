@@ -222,6 +222,82 @@ async function checkFaultSearch(page) {
   await input.fill("");
 }
 
+async function checkRefrigerators(page) {
+  const count = async panel => (await panel.getByRole("status").innerText()).match(/\d+/g).map(Number);
+  const catalog = page.locator("#models");
+  const [initial, total] = await count(catalog);
+  assert.equal(initial, total);
+  assert.equal(await catalog.locator(".fr-results li").count(), Math.min(24,total));
+  const more = catalog.getByRole("button", {name:/Показать ещё/});
+  if (await more.count()) {
+    await more.click();
+    assert.equal(await catalog.locator(".fr-results li").count(), Math.min(48,total));
+  }
+  const brand = catalog.getByLabel("Производитель");
+  await brand.selectOption({index:1});
+  await catalog.getByLabel("Тип техники").selectOption({index:1});
+  const [filtered, unchanged] = await count(catalog);
+  assert.ok(filtered < total);
+  assert.equal(unchanged,total);
+  assert.equal(await catalog.locator(".fr-results li").count(), Math.min(24,filtered));
+  const query = catalog.getByLabel("Марка или модель");
+  await query.fill("coderaqa-fridge-not-found");
+  assert.deepEqual(await count(catalog),[0,total]);
+  assert.match(await catalog.innerText(),/Совпадений нет/);
+  await query.clear();
+
+  const diagnostics = page.locator("#diagnostics");
+  const symptom = diagnostics.getByLabel("Опишите симптом");
+  await symptom.fill("вода");
+  const [matches, symptomTotal] = await count(diagnostics);
+  assert.ok(matches > 0 && matches < symptomTotal);
+  assert.equal(await diagnostics.locator("details").count(),matches);
+  await symptom.fill("coderaqa-fridge-not-found");
+  assert.deepEqual(await count(diagnostics),[0,symptomTotal]);
+  await symptom.clear();
+
+  const calculator = page.locator("#prices");
+  const knownBrand = calculator.getByLabel("Производитель");
+  const model = calculator.getByRole("combobox",{name:/^Модель/});
+  await knownBrand.selectOption({index:1});
+  await model.selectOption({index:1});
+  const type = calculator.getByLabel("Тип холодильника");
+  await type.selectOption("chest-freezer");
+  assert.equal(await knownBrand.inputValue(),"");
+  assert.equal(await model.isDisabled(),true);
+  const symptoms = calculator.getByLabel("Основной симптом");
+  assert.equal(await symptoms.locator('option[value="ne-rabotaet-ldogenerator"]').count(),0);
+  await symptoms.selectOption("ne-vklyuchaetsya");
+  const work = calculator.getByLabel("Направление диагностики");
+  assert.equal(await work.locator('option[value="door"]').count(),0);
+  await work.selectOption("control");
+  const estimate = await calculator.getByRole("status").innerText();
+  assert.match(estimate,/Стоимость уточняется после диагностики/);
+  assert.match(estimate,/Холодильник не включается/);
+  assert.doesNotMatch(estimate,/\d+[,.]?\d*\s*BYN/);
+  await knownBrand.selectOption({index:1});
+  await model.selectOption({index:1});
+  const chestBrand = await knownBrand.inputValue();
+  const chestModel = await model.inputValue();
+  await type.selectOption("");
+  await knownBrand.selectOption(chestBrand);
+  await model.selectOption(chestModel);
+  assert.equal(await symptoms.locator('option[value="ne-rabotaet-ldogenerator"]').count(),0);
+  assert.equal(await calculator.getByLabel("Дополнительно к обращению").locator("option").count(),2);
+
+  const errors = page.locator("#error-codes");
+  if (await errors.getByRole("status").count()) {
+    const [initialErrors, totalErrors] = await count(errors);
+    assert.equal(initialErrors,totalErrors);
+    await errors.getByLabel("Производитель").selectOption({index:1});
+    const [brandErrors, unchangedErrors] = await count(errors);
+    assert.ok(brandErrors > 0 && brandErrors <= totalErrors);
+    assert.equal(unchangedErrors,totalErrors);
+    await errors.getByLabel("Код или описание").fill("coderaqa-fridge-not-found");
+    assert.deepEqual(await count(errors),[0,totalErrors]);
+  }
+}
+
 export async function exercisePage(page, route, width, expectedManuals) {
   const mobile = page.locator(".codera-mobile-menu summary").first();
   if (await mobile.isVisible()) {
@@ -247,6 +323,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkManuals(page, expectedManuals);
   }
   await checkFaultSearch(page);
+  if (route === "/grodno/remont-holodilnikov/") await checkRefrigerators(page);
   if (route === "/grodno/remont-gazovyh-plit/") {
     const estimate = page.locator(".hob-calc");
     const result = estimate.locator(".hob-calc-result");

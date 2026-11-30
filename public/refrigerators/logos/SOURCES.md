@@ -1,0 +1,7 @@
+# Источники знаков на странице холодильников
+
+- Bosch, Candy, Haier, LG, Miele, Samsung, Siemens и Whirlpool — [файлы SVG в ha-smart-appliance-card](https://github.com/juju35/ha-smart-appliance-card/tree/50936c6a94202b28c5d9a7a376ffc070dbcfaf96/logos), рядом находится лицензия исходного репозитория.
+- AEG, Electrolux, Frigidaire, Hisense, Liebherr — [каталог интеграций Home Assistant Brands](https://github.com/home-assistant/brands/tree/2c4ef0122aa01609b6eb77953ca580cda1dd087b/core_integrations), исходники `aeg/logo@2x.png`, `electrolux/logo@2x.png`, `frigidaire/logo@2x.png`, `hisense_aehw4a1/logo@2x.png` и `liebherr/logo@2x.png`. Midea — [файл каталога производителей](https://github.com/home-assistant/brands/blob/2c4ef0122aa01609b6eb77953ca580cda1dd087b/core_brands/midea/logo%402x.png). Поля обрезаны, пропорции сохранены, WebP без потерь. [Уведомление о товарных знаках](https://github.com/home-assistant/brands/blob/2c4ef0122aa01609b6eb77953ca580cda1dd087b/README.md#L238-L246).
+- Для Beko переиспользован векторный знак Codera из [каталога Beko Gulf «2025 Home Appliances»](https://github.com/regonlykc-debug/ShowRoom/blob/6ac09f3c8a2d4cb08fc40765dd2fff0d0f953da7/pdfs/beko/beko-freestanding-2025.pdf#page=1).
+
+Знаки используются для идентификации производителей техники. Товарные знаки принадлежат правообладателям. При отсутствии проверенного знака карточка показывает обычное название бренда.
