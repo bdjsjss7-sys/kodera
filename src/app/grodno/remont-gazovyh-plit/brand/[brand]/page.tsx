@@ -1,1 +1,30 @@
-import type {Metadata} from "next";import {notFound} from "next/navigation";import {GasRangePage} from "@/components/GasRangePage";import {gasBrands,gasBrandPath} from "@/lib/gas-range";type Props={params:Promise<{brand:string}>};export const dynamicParams=false;export function generateStaticParams(){return gasBrands.map(b=>({brand:b.toLowerCase()}))}export async function generateMetadata({params}:Props):Promise<Metadata>{const {brand}=await params;const b=gasBrands.find(x=>x.toLowerCase()===brand);return b?{title:"Газовые плиты "+b+" в Гродно — диагностика",description:"Неисправности газовых и комбинированных плит "+b+", безопасные действия и условия обслуживания.",alternates:{canonical:gasBrandPath(b)},robots:{index:false,follow:true}}:{}}export default async function Page({params}:Props){const {brand}=await params;const b=gasBrands.find(x=>x.toLowerCase()===brand);if(!b)notFound();return <GasRangePage brand={b}/>}
+import { notFound } from "next/navigation";
+import { GasRangePage } from "@/components/GasRangePage";
+import { gasBrands, gasBrandPath } from "@/lib/gas-range";
+import { gasRangeMetadata } from "@/lib/gas-range-seo";
+
+type Props = { params: Promise<{ brand: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return gasBrands.map(brand => ({ brand: brand.toLowerCase() }));
+}
+
+async function resolveBrand(params: Props["params"]) {
+  const { brand } = await params;
+  return gasBrands.find(name => name.toLowerCase() === brand);
+}
+
+export async function generateMetadata({ params }: Props) {
+  const brand = await resolveBrand(params);
+  return brand ? gasRangeMetadata(
+    `Газовые и комбинированные плиты ${brand} в Гродно`,
+    `Как определить модель плиты ${brand}, найти документацию и описать неисправность. Безопасные действия и условия обслуживания в Гродно.`,
+    gasBrandPath(brand),
+  ) : {};
+}
+
+export default async function Page({ params }: Props) {
+  const brand = await resolveBrand(params);
+  if (!brand) notFound();
+  return <GasRangePage brand={brand} />;
+}

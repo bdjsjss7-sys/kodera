@@ -1,1 +1,89 @@
-import type {Metadata} from "next";import Link from "next/link";import {notFound} from "next/navigation";import {gasFaults,gasFaultPath,gasRangePath} from "@/lib/gas-range";type Props={params:Promise<{fault:string}>};export const dynamicParams=false;export function generateStaticParams(){return gasFaults.map(x=>({fault:x[0]}))}export async function generateMetadata({params}:Props):Promise<Metadata>{const {fault}=await params;const f=gasFaults.find(x=>x[0]===fault);return f?{title:f[1]+" — газовая плита | Codera",description:f[2],alternates:{canonical:gasFaultPath(fault)},robots:{index:false,follow:true}}:{}}export default async function Page({params}:Props){const {fault}=await params;const f=gasFaults.find(x=>x[0]===fault);if(!f)notFound();return <main className="oven-page hob-page"><section className="hob-hero"><div className="oven-wrap"><Link href={gasRangePath}>Газовые плиты / Диагностика</Link><h1>{f[1]}</h1><p>{f[2]}</p></div></section><div className="oven-wrap"><section className="oven-section"><h2>Безопасные действия</h2><p>{f[3]}</p><p>Работы с газовой арматурой выполняет уполномоченная организация. При запахе газа покиньте опасную зону и вызовите аварийную службу 104 или 112 из безопасного места.</p><Link href={gasRangePath+"#contact"}>Вернуться к информации об обслуживании →</Link></section></div></main>}
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AlertTriangle, ArrowUpRight } from "lucide-react";
+import {
+  gasEmergencyGuidance, gasFaultArea, gasFaultPath, gasFaults, gasGuidePath,
+  gasManualPath, gasRangePath, gasWorkBoundary,
+} from "@/lib/gas-range";
+import { gasPageSchema, gasRangeMetadata } from "@/lib/gas-range-seo";
+
+type Props = { params: Promise<{ fault: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return gasFaults.map(([fault]) => ({ fault }));
+}
+
+async function resolveFault(params: Props["params"]) {
+  const { fault } = await params;
+  return gasFaults.find(([id]) => id === fault);
+}
+
+export async function generateMetadata({ params }: Props) {
+  const fault = await resolveFault(params);
+  return fault ? gasRangeMetadata(
+    `${fault[1]} — газовые и комбинированные плиты`,
+    fault[2] + " Что безопасно сделать и куда обратиться.",
+    gasFaultPath(fault[0]),
+  ) : {};
+}
+
+export default async function Page({ params }: Props) {
+  const fault = await resolveFault(params);
+  if (!fault) notFound();
+  const [id, title, description, action] = fault;
+  const emergency = id === "smell";
+  const path = gasFaultPath(id);
+  const related = gasFaults.filter(([other]) => other !== id && other !== "smell"
+    && gasFaultArea(other) === gasFaultArea(id)).slice(0, 3);
+
+  return (
+    <main className="oven-page hob-page gas-range-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gasPageSchema(title, path, [
+        ["Главная", "/"], ["Газовые и комбинированные плиты", gasRangePath],
+        ["Справочник симптомов", gasGuidePath], [title, path],
+      ])).replace(/</g, "\\u003c") }} />
+      <section className="hob-hero">
+        <div className="oven-wrap">
+          <nav className="crumbs" aria-label="Хлебные крошки">
+            <Link href="/">Главная</Link><span aria-hidden="true">/</span>
+            <Link href={gasRangePath}>Газовые плиты</Link><span aria-hidden="true">/</span>
+            <Link href={gasGuidePath}>Справочник</Link>
+          </nav>
+          <span className="oven-kicker">{emergency ? "Аварийная ситуация" : "Диагностика по симптому"}</span>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </div>
+      </section>
+      <div className="oven-wrap">
+        <section className="oven-section">
+          <h2>{emergency ? "Что делать сейчас" : "Безопасные действия"}</h2>
+          <p>{action}</p>
+          {emergency ? (
+            <p><a className="btn primary" href="tel:104">Аварийная газовая служба 104</a></p>
+          ) : <>
+            <p>{gasWorkBoundary} Сообщите специалисту точный индекс модели, тип духовки и наблюдаемый симптом.</p>
+            <aside className="gas-safety-note">
+              <AlertTriangle aria-hidden="true" size={20} />
+              <div><strong>Если почувствовали запах газа</strong><p>{gasEmergencyGuidance}</p>
+                <Link href={gasFaultPath("smell")}>Порядок действий при запахе газа →</Link></div>
+            </aside>
+            <p><Link className="gas-text-link" href={gasManualPath}>Найти руководство для своей модели →</Link></p>
+            {gasFaultArea(id) === "electric" && id !== "breaker" && (
+              <p><Link className="gas-text-link" href={gasRangePath + "#prices"}>Оценка работ по электрической духовке →</Link></p>
+            )}
+          </>}
+        </section>
+        {!emergency && related.length > 0 && <section className="oven-section">
+          <h2>Похожие симптомы</h2>
+          <div className="oven-fault-grid">{related.map(([other, label, lead]) => (
+            <Link key={other} href={gasFaultPath(other)}>
+              <strong>{label}</strong><p>{lead}</p><span>Подробнее <ArrowUpRight size={15} aria-hidden="true" /></span>
+            </Link>
+          ))}</div>
+        </section>}
+        <p><Link className="gas-text-link" href={gasGuidePath}>Все симптомы →</Link></p>
+      </div>
+    </main>
+  );
+}

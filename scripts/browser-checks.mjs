@@ -222,6 +222,76 @@ async function checkFaultSearch(page) {
   await input.fill("");
 }
 
+async function checkGasCatalog(page) {
+  const panel = page.locator("#models");
+  const count = async () => {
+    const status = await panel.getByRole("status").innerText();
+    const matches = status.match(/Найдено: (\d+) из (\d+) · руководств: (\d+)/);
+    assert.ok(matches, status);
+    return matches.slice(1).map(Number);
+  };
+  if (!await panel.getByRole("status").count()) return;
+  const [results, total, manuals] = await count();
+  assert.ok(total > 0 && results === total && manuals <= total);
+  const cards = panel.locator(".manual-card");
+  assert.equal(await cards.count(), Math.min(12, total));
+  const more = panel.getByRole("button", { name: /Показать ещё/ });
+  if (total > 12) {
+    await more.click();
+    assert.equal(await cards.count(), Math.min(24, total));
+  }
+  const input = panel.getByRole("searchbox");
+  const model = await cards.first().locator("strong").innerText();
+  const modelPath = await cards.first().getAttribute("href");
+  assert.match(modelPath, /^\/instrukcii\/gazovye-i-kombinirovannye-plity\/[a-z0-9-]+\/$/);
+  const modelResponse = await page.request.get(new URL(modelPath, page.url()).href);
+  assert.equal(modelResponse.status(), 200, modelPath);
+  assert.match(await modelResponse.text(), /<h1(?:\s[^>]*)?>/);
+  await input.fill(model);
+  assert.ok((await count())[0] > 0);
+  assert.ok((await cards.locator("strong").allTextContents()).includes(model));
+  await input.fill("coderaqaunknown8ac7");
+  assert.deepEqual(await count(), [0, total, 0]);
+  assert.equal(await cards.count(), 0);
+  await panel.getByRole("button", { name: "Сбросить фильтры" }).click();
+  assert.deepEqual(await count(), [total, total, manuals]);
+  await panel.getByLabel("Тип духовки").selectOption("mixed");
+  assert.ok((await cards.locator("small").allTextContents()).every(text => text.includes("электрическая духовка")));
+  await panel.getByLabel("Язык инструкции").selectOption("ru");
+  assert.ok((await cards.locator("span").allTextContents()).every(text => text.includes("на русском")));
+  const [found, , documents] = await count();
+  assert.ok(documents <= found);
+  if (found) assert.ok(documents > 0);
+  await panel.getByRole("button", { name: "Сбросить фильтры" }).click();
+  assert.deepEqual(await count(), [total, total, manuals]);
+}
+
+async function checkGasEstimate(page) {
+  const estimate = page.locator("#prices .hob-calc");
+  if (!await estimate.count()) return;
+  const result = estimate.locator(".hob-calc-result");
+  const type = estimate.getByLabel("Тип плиты");
+  const symptom = estimate.getByLabel("Неисправность");
+  await type.selectOption("mixed");
+  await symptom.selectOption("ignition");
+  assert.match(await result.innerText(), /Стоимость по согласованию/);
+  assert.equal(await result.locator("output").count(), 0);
+  await symptom.selectOption("electric");
+  const labor = estimate.getByLabel("Работы по согласованной смете, BYN");
+  await labor.fill("89,50");
+  await estimate.getByLabel("Детали, BYN").fill("34,15");
+  await estimate.getByLabel("Выезд, BYN").fill("10");
+  assert.match(await result.locator("output").innerText(), /^133[,.]65 BYN$/);
+  await labor.fill("-1");
+  assert.match(await result.locator("output").innerText(), /Проверьте суммы/);
+  await type.selectOption("gas");
+  assert.equal(await result.locator("output").count(), 0);
+  await symptom.selectOption("smell");
+  assert.match(await result.innerText(), /Аварийная ситуация/);
+  assert.match(await result.innerText(), /104 или 112 из безопасного места/);
+  assert.equal(await result.getByRole("link").count(), 0);
+}
+
 export async function exercisePage(page, route, width, expectedManuals) {
   const mobile = page.locator(".codera-mobile-menu summary").first();
   if (await mobile.isVisible()) {
@@ -230,9 +300,10 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await mobile.click();
     assert.equal(await mobile.evaluate(element => element.parentElement.open), false);
   }
+  const isGasRoute = route.startsWith("/grodno/remont-gazovyh-plit/") || route === "/spravochnik/gazovye-plity/";
   const contact = page.locator("main a[href^='tel:']:visible").first();
   if (await contact.count()) {
-    assert.match(await contact.getAttribute("href"), /^tel:\+375\d{9}$/);
+    assert.match(await contact.getAttribute("href"), isGasRoute ? /^tel:(?:\+375\d{9}|104|112)$/ : /^tel:\+375\d{9}$/);
     await contact.click({ trial: true });
   }
   const details = page.locator("main summary:visible").first();
@@ -247,18 +318,16 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkManuals(page, expectedManuals);
   }
   await checkFaultSearch(page);
-  if (route === "/grodno/remont-gazovyh-plit/") {
-    const estimate = page.locator(".hob-calc");
-    const result = estimate.locator(".hob-calc-result");
-    await estimate.getByLabel("Тип плиты").selectOption("mixed");
-    const symptom = estimate.getByLabel("Неисправность");
-    const ordinary = await symptom.locator("option").evaluateAll(options =>
-      options.find(option => option.value && option.value !== "smell")?.value);
-    await symptom.selectOption(ordinary);
-    assert.match(await result.innerText(), /Стоимость по согласованию/);
-    await symptom.selectOption("smell");
-    assert.match(await result.innerText(), /Аварийная ситуация/);
-    assert.equal(await result.getByRole("link").count(), 0);
+  if (isGasRoute) {
+    await checkGasCatalog(page);
+    await checkGasEstimate(page);
+    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    assert.equal(new URL(canonical).pathname, route);
+    if (route.endsWith("/diagnostika/smell/")) {
+      assert.equal(await page.locator('a[href^="tel:+375"]').count(), 0);
+      assert.match(await page.locator("main").innerText(), /104 или 112 из безопасного места/);
+    }
   } else {
     await checkCalculators(page);
   }
