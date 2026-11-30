@@ -55,7 +55,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .feature-photo .photo-message{background:#120e0a77;padding:10px 15px;border-radius:12px;backdrop-filter:blur(5px)}
 .coffee-page .steps-grid{gap:15px}
 .coffee-page .step-card{box-shadow:0 5px 25px #0f0f0f06}
-.coffee-page .final-banner{background:linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%),url("https://images.pexels.com/photos/2668498/pexels-photo-2668498.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover no-repeat;border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
+.coffee-page .final-banner{background:linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%),var(--codera-contact-photo, url("https://images.pexels.com/photos/2668498/pexels-photo-2668498.jpeg?auto=compress&cs=tinysrgb&w=1400")) center/cover no-repeat;border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
 .coffee-page .final-banner h2{font-size:32px}
 .coffee-page .final-art{min-width:75px}
 @media(max-width:1200px){.coffee-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.coffee-page .hero-contact{grid-column:1/-1;max-width:500px;margin:6px 0 0}.coffee-page .hero-visual{margin:0}.coffee-page .top-inner nav{display:none}}
@@ -476,9 +476,9 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
  background-image:
  linear-gradient(90deg,#0a0908 0%,rgba(10,9,8,.97) 15%,rgba(10,9,8,.82) 29%,rgba(10,9,8,.20) 51%,rgba(10,9,8,.03) 73%,rgba(10,9,8,.53) 100%),
  linear-gradient(0deg,#0a0908 0%,transparent 17%,transparent 84%,rgba(10,9,8,.35) 100%),
- url("/coffee-hero-hq.webp")!important;
- background-size:cover,cover,auto 100%!important;
- background-position:center,center,63% center!important;
+ var(--codera-hero-photo, url("/coffee-hero-hq.webp"))!important;
+ background-size:cover,cover,var(--codera-hero-photo-size, auto 100%)!important;
+ background-position:center,center,var(--codera-hero-photo-position, 63% center)!important;
  background-repeat:no-repeat!important;
 }
 .coffee-page .hero .hero-visual{display:none!important}
@@ -487,14 +487,14 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
   background-image:
   linear-gradient(90deg,rgba(10,9,8,.95),rgba(10,9,8,.58) 80%),
   linear-gradient(0deg,#0a0908,transparent 50%),
-  url("/coffee-hero-hq.webp")!important;
+  var(--codera-hero-photo, url("/coffee-hero-hq.webp"))!important;
   background-position:center,center,70% center!important;
   background-size:cover,cover,auto 100%!important;
  }
 }
 @media(max-width:600px){
  .coffee-page .hero{
-  background-image:linear-gradient(90deg,rgba(10,9,8,.92),rgba(10,9,8,.72)),url("/coffee-hero-hq.webp")!important;
+  background-image:linear-gradient(90deg,rgba(10,9,8,.92),rgba(10,9,8,.72)),var(--codera-hero-photo-mobile, var(--codera-hero-photo, url("/coffee-hero-hq.webp")))!important;
   background-size:cover,auto 100%!important;
   background-position:center,67% center!important;
  }

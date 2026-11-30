@@ -319,16 +319,23 @@ export async function exercisePage(page, route, width, expectedManuals) {
   }
   await checkFaultSearch(page);
   if (route === "/grodno/remont-gazovyh-plit/") {
-    const expected = ["conditions", "types", "brands", "symptoms", "diagnostics", "models", "manuals", "prices", "service", "care", "faq", "related", "contact"];
+    const expected = ["brands", "symptoms", "diagnostics", "types", "conditions", "prices", "models", "manuals", "service", "care", "faq", "related", "contact"];
     const sections = await page.locator("main section[id]").evaluateAll(elements => elements.map(element => element.id));
     assert.deepEqual(sections.filter(id => expected.includes(id)), expected);
     const emergency = page.locator(".gas-hero a[href='#gas-emergency']");
     await emergency.click();
     assert.equal(new URL(page.url()).hash, "#gas-emergency");
     assert.equal(await page.locator("#gas-emergency a[href='tel:104']").count(), 1);
-    const editorial = await page.locator(".gas-hero-photo img, .gas-type-media img, .gas-media-card img, .gas-media-split figure img").evaluateAll(items =>
+    const editorial = await page.locator(".gas-type-media img, .gas-media-card img, .gas-media-split figure img").evaluateAll(items =>
       items.map(item => ({ src: item.getAttribute("src"), width: item.naturalWidth, alt: item.alt })));
-    assert.equal(editorial.length, 7);
+    assert.equal(editorial.length, 6);
+    const hero = page.locator(".gas-hero");
+    assert.match(await hero.locator("h1").innerText(), /^Ремонт газовых плит\s+в Гродно$/);
+    assert.equal(await hero.locator(".hero-proofbar > div").count(), 4);
+    assert.equal(await hero.locator(".hero-contact a.contact-number[href^='tel:']").count(), 1);
+    const photo = await hero.evaluate(element => getComputedStyle(element).backgroundImage);
+    assert.ok(photo.includes(width <= 600 ? "/gas-range/hero-v2-small.webp" : "/gas-range/hero-v2.webp"));
+    assert.equal(await hero.evaluate(element => element.nextElementSibling?.id), "brands");
     assert.equal(new Set(editorial.map(image => image.src)).size, editorial.length);
     assert.ok(editorial.every(image => image.width >= 500 && image.alt.trim()));
     assert.equal(await page.locator("#manuals a[href='/instrukcii/gazovye-i-kombinirovannye-plity/']").count(), 1);

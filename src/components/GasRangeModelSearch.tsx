@@ -27,7 +27,7 @@ export function GasRangeModelSearch({ models, brand }: { models: readonly Catalo
     <section id="models" className="oven-section gas-models">
       <span className="oven-kicker"><BookOpen size={16} aria-hidden="true" /> Модели и документация</span>
       <h2>{brand ? `Модели ${brand} и инструкции` : "Каталог моделей и инструкций"}</h2>
-      <p>В каталоге только модели с источником подтверждения. Подбирайте документацию по полному индексу плиты.</p>
+      <p>Введите марку или полный индекс плиты с паспорта. По индексу можно проверить тип духовки и наличие руководства.</p>
       <p className="gas-count-summary">
         <strong>{models.length}</strong> моделей · <strong>{countManuals(models)}</strong> руководств
       </p>
@@ -85,7 +85,7 @@ export function GasRangeModelSearch({ models, brand }: { models: readonly Catalo
         {rows.length > limit && <button type="button" className="oven-show-all" onClick={() => setLimit(limit + pageSize)}>
           Показать ещё {Math.min(pageSize, rows.length - limit)}
         </button>}
-      </> : <p>Подтверждённых записей пока нет. Сверьте индекс с паспортом плиты и сайтом производителя.</p>}
+      </> : <p>В каталоге пока нет моделей этой марки. Сверьте индекс с паспортом плиты и воспользуйтесь поиском производителя.</p>}
       <p><Link className="gas-text-link" href={gasManualPath}>Перейти в библиотеку инструкций →</Link></p>
     </section>
   );

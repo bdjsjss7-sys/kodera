@@ -1,204 +1,90 @@
+/* Reuse the coffee layout for the site header, hero, proof bar and brand strip. */
 .gas-range-page {
-  --gas-paper: #f7f5f2;
-  --gas-border: #ded8d0;
-  --gas-muted: #59534e;
-  --gas-link: #8e370b;
+  --gas-paper: #f7f7f8;
+  --gas-border: #e4e5e8;
+  --gas-muted: var(--muted);
+  --gas-link: #a34706;
+  --gas-dark: #121212;
+  --gas-dark-panel: #232323;
+  --gas-dark-border: #393939;
+  --gas-dark-muted: #ccc;
   background: var(--gas-paper);
-  color: #24211f;
+  color: var(--ink);
   min-height: 100vh;
-  line-height: 1.6;
 }
 
-.gas-range-page .gas-wrap {
-  max-width: 1280px;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 42px);
+.gas-range-page.coffee-page .hero h1 {
+  overflow-wrap: normal !important;
+  word-break: normal;
 }
 
-.gas-range-page :is(a, button, input, select, summary):focus-visible {
-  outline: 3px solid #c45318;
-  outline-offset: 4px;
+.gas-range-page.coffee-page .brand-strip .brand-logo-card img.brand-logo-image {
+  filter: none !important;
+}
+
+.gas-range-page .brand-strip .gas-brand-label {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .gas-range-page :is(section[id], div[id], aside[id]) { scroll-margin-block-start: 20px; }
 
-.gas-range-page .gas-header {
-  position: relative;
-  z-index: 5;
-  background: #101010;
-  color: #fdfaf7;
-  border-bottom: 1px solid #3d3833;
-}
-
-.gas-range-page .gas-header-inner {
-  min-height: 68px;
+.gas-range-page .gas-footer-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 32px;
 }
 
-.gas-range-page .gas-desktop-nav,
-.gas-range-page .gas-header-phone,
-.gas-range-page .gas-footer-inner,
-.gas-range-page .gas-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.gas-range-page .gas-desktop-nav a,
-.gas-range-page .gas-header-phone {
-  font-size: .9rem;
-  font-weight: 700;
-}
-
-.gas-range-page .gas-header-phone,
 .gas-range-page .gas-footer a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-height: 44px;
 }
-
-.gas-range-page .gas-header-phone { white-space: nowrap; }
-.gas-range-page .gas-desktop-nav a:hover,
-.gas-range-page .gas-footer a:hover { color: #ffad73; }
-.gas-range-page .gas-mobile-nav { display: none; }
-
-.gas-range-page .gas-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: #171615;
-  color: #fffaf5;
-  padding-block: 22px clamp(36px, 4vw, 66px);
-}
-
-.gas-range-page .gas-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, #171615 3%, #171615 28%, #171615ee 39%, #17161569 59%, transparent 76%),
-    linear-gradient(0deg, #141312a0, transparent 32%);
-  pointer-events: none;
-}
-
-.gas-range-page .gas-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  position: relative;
-  z-index: 2;
-  color: #e0d6ce;
-  font-size: .85rem;
-  margin-block-end: 20px;
-}
-
-.gas-range-page .gas-crumbs > * + *::before { content: "/"; margin-inline-end: 7px; color: #8c7c70; }
-.gas-range-page .gas-crumbs a:hover { text-decoration: underline; }
-
-.gas-range-page .gas-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: clamp(470px, 38vw, 615px);
-  align-items: center;
-}
-
-.gas-range-page .gas-hero-copy {
-  position: relative;
-  z-index: 2;
-  max-width: min(52%, 635px);
-  padding-block: 24px;
-}
-
-.gas-range-page .gas-hero-safety {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffd1a8;
-  font-weight: 700;
-}
-
-.gas-range-page .gas-hero h1 {
-  margin: 8px 0 16px;
-  font-size: clamp(2.2rem, 4.1vw, 4.1rem);
-  line-height: 1.025;
-  letter-spacing: -.037em;
-  font-weight: 900;
-  overflow-wrap: anywhere;
-}
-
-.gas-range-page .gas-hero h1 em { color: #ff9750; font-style: normal; white-space: nowrap; }
-.gas-range-page .gas-hero-copy > p { max-width: 49ch; }
-.gas-range-page .gas-hero-copy > p:not([class]),
-.gas-range-page .gas-hero-copy > .gas-lead { color: #efe5dc; font-size: clamp(1.02rem, 1.3vw, 1.13rem); }
-.gas-range-page .gas-actions { flex-wrap: wrap; margin-block: 22px 18px; }
-.gas-range-page .gas-actions .btn { min-height: 48px; }
-.gas-range-page .btn.primary { color: #201108; }
-.gas-range-page .btn.outline:not(:focus-visible) { outline: none; }
-.gas-range-page .gas-hero-safety { font-size: .88rem; align-items: flex-start; }
-.gas-range-page .gas-hero-safety svg { flex: none; }
-.gas-range-page .gas-emergency-link {
+.gas-range-page .gas-footer a:hover { color: #ffad60; }
+.gas-range-page .hero .gas-emergency-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-block-start: 10px;
+  gap: 9px;
   min-height: 44px;
-  color: #ffd1a8;
+  color: #ffad60;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-weight: 750;
-  font-size: .9rem;
+  font-size: 13px;
+  font-weight: 800;
 }
 
-.gas-range-page .gas-hero-photo {
-  background: #22201e;
-  margin: 0;
-  position: absolute;
-  inset-block: 0;
-  right: max(0px, calc((100% - 2160px) / 2));
-  width: min(74%, 1360px);
-}
-
-.gas-range-page .gas-hero-photo picture { display: block; height: 100%; }
-.gas-range-page .gas-hero-photo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: 71% 56%;
-}
-.gas-range-page .gas-hero-photo figcaption {
-  position: absolute;
-  z-index: 2;
-  bottom: 16px;
-  right: clamp(15px, 3vw, 48px);
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: #171413e8;
-  color: #faf4ed;
-  font-size: .72rem;
+.gas-range-page :is(.gas-section, .oven-section, .gas-editorial, .gas-emergency) :focus-visible {
+  outline: 2px solid #ff9027;
+  outline-offset: 3px;
 }
 
 .gas-range-page .gas-section,
-.gas-range-page .gas-wrap > .oven-section { padding-block: clamp(24px, 4vw, 48px); }
+.gas-range-page .gas-wrap > .oven-section { padding-block: 76px 22px; }
 
-.gas-range-page h2 {
-  margin: 0 0 12px;
-  font-size: clamp(1.6rem, 2.9vw, 2.5rem);
-  line-height: 1.12;
-  letter-spacing: -.032em;
+@media (max-width: 760px) {
+  .gas-range-page .gas-section,
+  .gas-range-page .gas-wrap > .oven-section { padding-block-start: 49px; }
+}
+
+.gas-range-page :is(.gas-section, .gas-editorial, .oven-section) h2 {
+  margin: 12px 0 0;
+  font-size: clamp(25px, 3vw, 37px);
+  line-height: 1.15;
+  letter-spacing: -1.25px;
   font-weight: 850;
   overflow-wrap: anywhere;
 }
 
-.gas-range-page h3 {
+.gas-range-page :is(.gas-section, .gas-editorial, .oven-section) h3 {
   margin: 0 0 7px;
-  font-size: 1.16rem;
-  line-height: 1.3;
+  font-size: 18px;
+  line-height: 1.35;
   font-weight: 800;
 }
 
@@ -210,21 +96,20 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  border: 1px solid #daaa7c;
-  border-inline-start: 5px solid #b4541b;
-  background: #fff2df;
-  border-radius: 12px;
+  border: 1px solid var(--gas-border);
+  border-inline-start: 5px solid var(--orange-dark);
+  background: var(--panel);
+  border-radius: 16px;
   margin-block-start: clamp(22px, 4vw, 42px);
   padding: clamp(14px, 2.3vw, 24px);
-  color: #402414;
+  color: var(--ink);
 }
 
-.gas-range-page .gas-emergency svg { flex: none; margin-block-start: 2px; color: #942f07; }
+.gas-range-page .gas-emergency svg { flex: none; margin-block-start: 2px; color: var(--gas-link); }
 .gas-range-page .gas-emergency h2 { font-size: 1.25rem; margin-block-end: 4px; }
 
 .gas-range-page .gas-type-grid,
-.gas-range-page .gas-steps,
-.gas-range-page .gas-brand-grid {
+.gas-range-page .gas-steps {
   display: grid;
   gap: 14px;
   padding: 0;
@@ -233,7 +118,6 @@
 
 .gas-range-page .gas-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gas-range-page .gas-steps { list-style: none; }
-.gas-range-page .gas-brand-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; gap: 10px; }
 
 .gas-range-page .gas-card,
 .gas-range-page .gas-steps li,
@@ -258,127 +142,28 @@
 .gas-range-page .gas-card a,
 .gas-range-page .gas-text-link { color: var(--gas-link); text-decoration: underline; text-underline-offset: 3px; }
 
-.gas-range-page .gas-brand-grid a {
-  background: #fff;
-  border: 1px solid var(--gas-border);
-  border-radius: 11px;
-  min-height: 88px;
-  padding: 9px;
-  text-align: center;
-  display: grid;
-  gap: 6px;
-  place-content: center;
-  justify-items: center;
-}
-
-.gas-range-page .gas-brand-grid a:hover,
-.gas-range-page .gas-brand-grid a[aria-current="page"] { border-color: #b65018; background: #fff7ed; }
-.gas-range-page .gas-brand-name { color: #3b342e; font-size: .78rem; line-height: 1.25; overflow-wrap: anywhere; }
-.gas-range-page .gas-brand-mark {
-  width: min(96px, 100%);
-  height: 28px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gas-range-page .gas-brand-mark img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.gas-range-page .gas-brand-fallback { color: #3c342f; font-size: .9rem; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
-
 .gas-range-page .gas-editorial {
-  background: #211e1c;
-  color: #fbf2e9;
+  background: var(--gas-dark);
+  color: white;
   padding-block: clamp(30px, 5vw, 60px);
 }
 
-.gas-range-page .gas-guide-link { margin-block-start: 18px; color: #ffba86; }
+.gas-range-page .gas-guide-link { margin-block-start: 18px; color: #ffad60; }
 
 .gas-range-page .gas-faq details { padding-block: 0; margin-block-start: 9px; }
 .gas-range-page .gas-faq summary { cursor: pointer; font-weight: 750; padding-block: 13px; }
 .gas-range-page .gas-faq details p { margin-block-end: 15px; color: var(--gas-muted); }
 
-.gas-range-page .gas-contact { background: #28211d; color: #fff7ee; padding-block: clamp(28px, 4vw, 54px); }
-.gas-range-page .gas-contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 20px; align-items: center; }
-.gas-range-page .gas-contact-inner p { color: #f1e0d1; max-width: 52ch; }
-.gas-range-page .gas-footer { background: #151413; color: #efded1; padding-block: 15px; }
+.gas-range-page .gas-footer { background: #111214; color: white; padding-block: 35px; }
 .gas-range-page .gas-footer-inner { flex-wrap: wrap; justify-content: space-between; }
 
-@media (max-width: 980px) {
-  .gas-range-page .gas-desktop-nav { display: none; }
-  .gas-range-page .gas-header-phone { margin-inline-start: auto; }
-  .gas-range-page .gas-mobile-nav { display: block; position: relative; }
-  .gas-range-page .gas-mobile-nav summary {
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    list-style: none;
-    border-radius: 8px;
-    border: 1px solid #62564d;
-  }
-  .gas-range-page .gas-mobile-nav summary::-webkit-details-marker { display: none; }
-  .gas-range-page .gas-mobile-nav nav {
-    position: absolute;
-    top: 52px;
-    right: 0;
-    width: min(230px, calc(100vw - 32px));
-    display: grid;
-    background: #1d1b19;
-    border: 1px solid #62564d;
-    border-radius: 10px;
-    padding: 6px;
-    box-shadow: 0 12px 24px #100f0ebb;
-  }
-  .gas-range-page .gas-mobile-nav a { padding: 10px; }
-  .gas-range-page .gas-brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-@media (max-width: 900px) {
-  .gas-range-page .gas-hero { padding-block: 15px 25px; }
-  .gas-range-page .gas-hero::before { display: none; }
-  .gas-range-page .gas-hero-grid { min-height: 0; gap: 20px; }
-  .gas-range-page .gas-hero-copy { max-width: 650px; padding-block: 6px 0; }
-  .gas-range-page .gas-hero-photo {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    border: 1px solid #504337;
-    border-radius: 15px;
-    overflow: hidden;
-  }
-  .gas-range-page .gas-hero-photo img {
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-position: 70% center;
-  }
-  .gas-range-page .gas-hero-photo figcaption { bottom: 8px; right: 9px; }
-}
-
-@media (max-width: 720px) {
-  .gas-range-page .gas-hero-grid,
-  .gas-range-page .gas-contact-inner { grid-template-columns: minmax(0, 1fr); }
-  .gas-range-page .gas-header-inner { gap: 9px; min-height: 60px; }
-  .gas-range-page .gas-header-inner .logo { font-size: 1.37rem; }
-  .gas-range-page .gas-header-inner .logo-mark { font-size: 1.8rem; }
-  .gas-range-page .gas-header-phone { font-size: .73rem; }
-  .gas-range-page .gas-header-phone svg { width: 13px; }
-  .gas-range-page .gas-hero h1 { font-size: clamp(1.82rem, 7.4vw, 3rem); }
-  .gas-range-page .gas-contact-inner .btn { justify-self: start; }
+/* The longer gas safety copy needs the shared banner wrap one breakpoint earlier. */
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .gas-range-page .final-banner { flex-wrap: wrap; }
 }
 
 @media (max-width: 460px) {
   .gas-range-page .gas-type-grid { grid-template-columns: minmax(0, 1fr); }
-  .gas-range-page .gas-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gas-range-page .gas-actions { display: grid; gap: 8px; }
-  .gas-range-page .gas-actions .btn { width: 100%; }
   .gas-range-page .gas-footer-inner { gap: 5px 15px; justify-content: flex-start; }
   .gas-range-page .gas-emergency { gap: 9px; }
 }
@@ -403,7 +188,7 @@
 }
 
 .gas-range-page .gas-diagnostics .oven-fault-grid small {
-  color: #775237;
+  color: var(--gas-muted);
   font-size: .79rem;
   font-weight: 750;
 }
@@ -418,8 +203,8 @@
 }
 
 .gas-range-page .gas-diagnostics .oven-fault-grid .gas-danger-card {
-  background: #fff3e5;
-  border-color: #cb814f;
+  background: var(--panel);
+  border-color: var(--orange-dark);
 }
 
 .gas-range-page .gas-count-summary {
@@ -427,15 +212,17 @@
   max-width: 100%;
   margin: 14px 0;
   padding: 8px 13px;
-  border: 1px solid #dcb89a;
+  border: 1px solid var(--gas-border);
   border-radius: 9px;
-  background: #fdf0e3;
-  color: #58371e;
+  background: var(--panel);
+  color: var(--ink);
 }
 
-.gas-range-page .gas-count-summary strong { color: #72360c; }
+.gas-range-page .gas-count-summary strong { color: var(--gas-link); }
 .gas-range-page .gas-models .manual-result-row { margin-top: 12px; }
 .gas-range-page .gas-models .manual-result-row .oven-show-all { margin: 0; }
+.gas-range-page .gas-prices .hob-calc { border-color: var(--gas-border); }
+.gas-range-page .gas-prices .hob-calc-result { background: var(--gas-dark-panel); }
 .gas-range-page .gas-prices .hob-calc-result :is(p, output) { overflow-wrap: anywhere; }
 
 @media (max-width: 860px) {
@@ -450,7 +237,7 @@
 main.gas-range-page .hob-hero {
   min-height: 0;
   padding-block: 20px clamp(36px, 5vw, 64px);
-  background: radial-gradient(ellipse at 86% 32%, #3a2a1e, transparent 65%), #171616;
+  background: var(--gas-dark);
 }
 
 main.gas-range-page .hob-hero .crumbs { margin-block-end: 1.25rem; }
@@ -465,10 +252,10 @@ main.gas-range-page .hob-hero h1 {
   gap: 12px;
   padding: clamp(14px, 2vw, 24px);
   margin-block: 20px;
-  border: 1px solid #daaa7c;
+  border: 1px solid var(--gas-border);
   border-radius: 12px;
-  background: #fff2df;
-  color: #402414;
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .gas-range-page .gas-safety-note svg { flex: none; }
@@ -480,7 +267,8 @@ main.gas-range-page .hob-hero h1 {
 }
 
 .gas-range-page .gas-section-header { margin-block-end: 20px; }
-.gas-range-page .gas-section-header > p { max-width: 67ch; color: var(--gas-muted); }
+.gas-range-page .gas-section-header > h2 + p { margin-block-start: 10px; }
+.gas-range-page .gas-section-header > p { max-width: 640px; color: var(--gas-muted); font-size: 14px; line-height: 1.6; }
 
 .gas-range-page .gas-conditions-grid {
   display: grid;
@@ -503,7 +291,7 @@ main.gas-range-page .hob-hero h1 {
   box-shadow: -1px 0 var(--gas-border), 0 -1px var(--gas-border);
 }
 
-.gas-range-page .gas-conditions-grid article > svg { flex: none; color: #af4e19; }
+.gas-range-page .gas-conditions-grid article > svg { flex: none; color: var(--gas-link); }
 .gas-range-page .gas-conditions-grid article p { color: var(--gas-muted); font-size: .94rem; }
 .gas-range-page .gas-type-grid .gas-card {
   padding: 0;
@@ -511,8 +299,8 @@ main.gas-range-page .hob-hero h1 {
 }
 .gas-range-page .gas-type-copy { padding: clamp(15px, 2.2vw, 25px); }
 .gas-range-page .gas-type-copy h3 { display: flex; align-items: center; gap: 8px; }
-.gas-range-page .gas-type-copy h3 svg { color: #ad4711; flex: none; }
-.gas-range-page .gas-type-media { margin: 0; background: #322c28; }
+.gas-range-page .gas-type-copy h3 svg { color: var(--gas-link); flex: none; }
+.gas-range-page .gas-type-media { margin: 0; background: var(--gas-dark-panel); }
 .gas-range-page .gas-type-media img,
 .gas-range-page .gas-media-card img,
 .gas-range-page .gas-media-split img {
@@ -526,8 +314,8 @@ main.gas-range-page .hob-hero h1 {
 .gas-range-page figcaption.gas-media-caption {
   font-size: .77rem;
   line-height: 1.4;
-  color: #f0dfd0;
-  background: #2f2925;
+  color: var(--gas-dark-muted);
+  background: var(--gas-dark-panel);
   padding: 6px 11px;
 }
 
@@ -541,7 +329,7 @@ main.gas-range-page .hob-hero h1 {
 .gas-range-page .gas-media-card {
   min-width: 0;
   background: #fff;
-  color: #25211e;
+  color: var(--ink);
   border: 1px solid var(--gas-border);
   border-radius: 14px;
   overflow: hidden;
@@ -563,10 +351,10 @@ main.gas-range-page .hob-hero h1 {
   text-underline-offset: 3px;
 }
 
-.gas-range-page .gas-emergency a { color: #8e370b; }
-.gas-range-page .gas-editorial .gas-media-card { background: #302925; border-color: #5f4e42; color: #fff4ea; }
-.gas-range-page .gas-editorial .gas-media-card p { color: #f0dfd0; }
-.gas-range-page .gas-editorial .gas-media-card a { color: #ffba86; }
+.gas-range-page .gas-emergency a { color: var(--gas-link); }
+.gas-range-page .gas-editorial .gas-media-card { background: var(--gas-dark-panel); border-color: var(--gas-dark-border); color: white; }
+.gas-range-page .gas-editorial .gas-media-card p { color: var(--gas-dark-muted); }
+.gas-range-page .gas-editorial .gas-media-card a { color: #ffad60; }
 
 .gas-range-page .gas-media-split {
   display: grid;
@@ -578,15 +366,15 @@ main.gas-range-page .hob-hero h1 {
 .gas-range-page .gas-media-split > figure {
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #5b4c42;
-  background: #302925;
+  border: 1px solid var(--gas-dark-border);
+  background: var(--gas-dark-panel);
 }
 
 .gas-range-page .gas-workflow {
   padding: clamp(18px, 3.5vw, 52px);
   border-radius: 16px;
-  background: #28221e;
-  color: #fff1e6;
+  background: var(--gas-dark);
+  color: white;
 }
 
 .gas-range-page .gas-workflow .gas-steps {
@@ -596,8 +384,8 @@ main.gas-range-page .hob-hero h1 {
 }
 
 .gas-range-page .gas-workflow .gas-steps li {
-  background: #372d27;
-  border-color: #655046;
+  background: var(--gas-dark-panel);
+  border-color: var(--gas-dark-border);
   counter-increment: gas-step;
   display: grid;
   grid-template-columns: 31px minmax(0, 1fr);
@@ -612,9 +400,9 @@ main.gas-range-page .hob-hero h1 {
   height: 31px;
   display: grid;
   place-items: center;
-  color: #ffcfaa;
-  background: #583728;
-  border: 1px solid #795844;
+  color: #ffad60;
+  background: var(--gas-dark-panel);
+  border: 1px solid var(--gas-dark-border);
   border-radius: 50%;
   font-size: .89rem;
   font-weight: 800;
@@ -622,24 +410,24 @@ main.gas-range-page .hob-hero h1 {
 
 .gas-range-page .gas-workflow .gas-steps li > :is(h3, p) { grid-column: 2; }
 .gas-range-page .gas-workflow :is(p, .gas-steps p, .gas-section-header > p),
-.gas-range-page .gas-editorial .gas-section-header > p { color: #f0dfd0; }
+.gas-range-page .gas-editorial .gas-section-header > p { color: var(--gas-dark-muted); }
 .gas-range-page .gas-workflow > .gas-lead { margin-block-start: 21px; }
-.gas-range-page .gas-workflow > .gas-lead svg { display: inline; vertical-align: text-bottom; color: #ffba86; }
+.gas-range-page .gas-workflow > .gas-lead svg { display: inline; vertical-align: text-bottom; color: #ffad60; }
 
 .gas-range-page .gas-manual-promo {
-  border: 1px solid #dbc1aa;
-  border-inline-start: 5px solid #b6531d;
+  border: 1px solid var(--gas-border);
+  border-inline-start: 5px solid var(--orange-dark);
   border-radius: 13px;
   padding: clamp(15px, 3vw, 28px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) max-content;
   gap: 16px;
   align-items: start;
-  background: #fff8f1;
+  background: var(--panel);
 }
 
 .gas-range-page .gas-manual-promo > * { min-width: 0; }
-.gas-range-page .gas-manual-promo > svg { color: #97400e; }
+.gas-range-page .gas-manual-promo > svg { color: var(--gas-link); }
 .gas-range-page .gas-manual-promo p { color: var(--gas-muted); max-width: 58ch; }
 .gas-range-page .gas-manual-promo p + p { margin-block-start: 6px; }
 .gas-range-page .gas-manual-promo .btn { align-self: center; white-space: normal; }
@@ -674,9 +462,9 @@ main.gas-range-page .hob-hero h1 {
   background: #fff;
 }
 
-.gas-range-page .gas-related-grid > a:hover { border-color: #b65018; }
+.gas-range-page .gas-related-grid > a:hover { border-color: var(--orange-dark); }
 .gas-range-page .gas-related-grid > a small { display: block; color: var(--gas-muted); }
-.gas-range-page .gas-related-grid > a svg { color: #97400e; flex: none; }
+.gas-range-page .gas-related-grid > a svg { color: var(--gas-link); flex: none; }
 
 @media (max-width: 900px) {
   .gas-range-page .gas-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
