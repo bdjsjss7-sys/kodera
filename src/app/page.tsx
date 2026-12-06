@@ -3,11 +3,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileText,
-  MapPin, Menu, Phone, SearchCheck,
+  MapPin, Menu, Phone, SearchCheck, Package,
 } from "lucide-react";
 import { phone, phoneDisplay, applianceTypes, cities } from "@/lib/catalog";
 import { ManualDirectory } from "@/components/ManualDirectory";
-import { homepageBrands, homepageFaults, homepagePrices } from "./home-content";
+import { homepageBrands, homepageBrandCategories, homepageFaults, homepagePrices } from "./home-content";
+import { CallPreparation, HomeBrands } from "./HomeControls";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -18,8 +19,29 @@ export const metadata: Metadata = {
 const navigation = [
   ["#services", "Услуги"],
   ["#prices", "Цены"],
-  ["#resources", "Справочники"],
+  ["#brands", "Марки"],
+  ["#resources", "Диагностика"],
+  ["/instrukcii/", "Инструкции"],
 ] as const;
+
+const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
+  "remont-kofemashin": "Подача воды, заварочный блок и нагрев",
+  "remont-stiralnyh-mashin": "Слив, отжим, протечки и нагрев",
+  "remont-posudomoechnyh-mashin": "Набор воды, слив и качество мойки",
+  "remont-sushilnyh-mashin": "Сушка, нагрев и отвод конденсата",
+  "remont-holodilnikov": "Холодильники и морозильные камеры",
+  "remont-duhovyh-shkafov": "Нагрев, конвекция и управление",
+  "remont-varochnyh-paneley": "Зоны нагрева и сенсорное управление",
+  "remont-elektroplit": "Конфорки, переключатели и духовка",
+  "remont-gazovyh-plit": "Диагностика и условия обслуживания",
+  "remont-mikrovolnovok": "Микроволновые печи",
+  "remont-vytyazhek": "Тяга, шум, подсветка и управление",
+  "remont-robotov-pylesosov": "Зарядка, движение и уборка",
+  "remont-pylesosov": "Тяга, питание и электрощётки",
+  "remont-parogeneratorov": "Парогенераторы и гладильные системы",
+  "remont-kondicionerov": "Бытовые кондиционеры",
+  "remont-vodonagrevateley": "Бытовые водонагреватели",
+};
 
 const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>> = {
   "remont-kofemashin": "/coffee-hero-hq.webp",
@@ -34,6 +56,14 @@ const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>>
   "remont-robotov-pylesosov": "/codera-robot-hero.webp",
   "remont-pylesosov": "/codera-vacuum-hero.webp",
 };
+
+const serviceGroups = applianceTypes.reduce<{
+  active: (typeof applianceTypes)[number][];
+  planned: (typeof applianceTypes)[number][];
+}>((groups, item) => {
+  groups[homepageBrandCategories.some(category => category.id === item[0]) ? "active" : "planned"].push(item);
+  return groups;
+}, { active: [], planned: [] });
 
 const principles = [
   [MapPin, "Выезд на дом", "Укажите адрес и тип прибора, чтобы уточнить возможность выезда."],
@@ -67,6 +97,16 @@ const faq = [
   ["Что сообщить при обращении?", "Назовите город, тип техники, марку и модель. Опишите, когда возникла неисправность, и сообщите код ошибки, если он отображается."],
   ["Где посмотреть гарантию?", "Условия зависят от категории и выполненных работ. Они указаны на страницах соответствующих услуг. Подтвердите их при согласовании ремонта."],
   ["Можно ли обратиться по газовой плите?", "По газовым и комбинированным плитам уточняются условия диагностики. Работы с газовой частью выполняет уполномоченная организация."],
+  ["Можно ли узнать точную цену по телефону?", "Мастер может обсудить направление диагностики по модели и симптомам. Точная смета зависит от того, что покажет проверка прибора."],
+  ["Нужно ли заранее покупать запчасти?", "Сначала уточните совместимость с мастером. Для подбора может потребоваться полная маркировка и версия прибора."],
+  ["Что входит в диагностику?", "Мастер проверяет причину сбоя по модели и симптомам, определяет возможные работы. Условия диагностики уточните при обращении."],
+  ["Как договориться о выезде?", "Позвоните, назовите район и вид прибора. Мастер уточнит возможность выезда, место и время."],
+  ["Нужно ли демонтировать встраиваемую технику?", "Обсудите доступ к прибору с мастером. Условия зависят от установки и вида работ."],
+  ["Что делать, если на дисплее появился код?", "Запишите код вместе с моделью. В справочнике выберите тип прибора и найдите описание для своей серии."],
+  ["Как найти модель прибора?", "Посмотрите заводскую табличку на корпусе или маркировку в паспорте прибора. Для поиска важны все буквы и цифры индекса."],
+  ["Что делать, если робот-пылесос не заряжается?", "Запишите модель, сигнал на дисплее и укажите, когда появляется проблема. В справочнике есть диагностические материалы по зарядке и базе."],
+  ["Можно ли найти руководство до обращения?", "Введите индекс модели в разделе поиска. В карточке видно, есть ли подтверждённое руководство и на каком оно языке."],
+  ["Где сейчас можно вызвать мастера?", "Активная география на главной — Гродно. Возможность выезда по вашему адресу уточняется по телефону."],
 ] as const;
 
 const telephone = `tel:${phone}`;
@@ -91,7 +131,6 @@ export default function Home() {
               <summary aria-label="Меню"><Menu size={23} aria-hidden="true" /></summary>
               <nav aria-label="Мобильная навигация">
                 {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-                <Link href="/instrukcii/">Инструкции</Link>
                 <a href="#cities">Города</a>
               </nav>
             </details>
@@ -107,14 +146,12 @@ export default function Home() {
               <h1 id="home-title">Ремонт бытовой техники <em>на дому</em></h1>
               <p>Опишите поломку мастеру или найдите свою технику в каталоге. Объём работ и стоимость согласуем до ремонта.</p>
               <div className={styles.heroActions}>
-                <a className={styles.primary} href={telephone}>Позвонить мастеру <Phone size={17} aria-hidden="true" /></a>
+                <a className={styles.primary} href="#contact">Связаться с мастером <Phone size={17} aria-hidden="true" /></a>
                 <a className={styles.secondary} href="#services">Выбрать технику <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <figure className={styles.heroMedia} aria-label="Стиральная машина, кофемашина и робот-пылесос">
-              <div><Image src="/codera-washer-hero.webp" alt="" fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 60vw, 31vw" /></div>
-              <div><Image src="/coffee-hero-hq.webp" alt="" fill loading="eager" sizes="(max-width: 720px) 35vw, 18vw" /></div>
-              <div><Image src="/codera-robot-hero.webp" alt="" fill loading="eager" sizes="(max-width: 720px) 35vw, 18vw" /></div>
+            <figure className={styles.heroMedia}>
+              <Image src="/home/appliances.webp" alt="Стиральная машина, кофемашина и робот-пылесос в домашнем интерьере" fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 94vw, (max-width: 1500px) 50vw, 760px" />
             </figure>
           </div>
         </section>
@@ -128,34 +165,37 @@ export default function Home() {
         <section id="services" className={`${styles.shell} ${styles.section}`}>
           <header className={styles.sectionHeading}><h2>Что нужно<br className={styles.desktopBreak} /> отремонтировать?</h2><p>Выберите вид техники, чтобы посмотреть условия ремонта, распространённые неисправности и способы связи.</p></header>
           <div className={styles.serviceGrid}>
-            {applianceTypes.flatMap(([slug, name]) => {
-              const source = serviceImages[slug];
-              return source ? [
-                <Link className={styles.service} key={slug} href={`/grodno/${slug}/`}>
-                  <div className={styles.servicePhoto}>
-                    <Image src={source} alt="" fill sizes="(max-width: 620px) 45vw, (max-width: 920px) 29vw, (max-width: 1500px) 23vw, 330px" />
-                  </div>
-                  <span className={styles.serviceLabel}><strong>{name}</strong><ArrowUpRight size={18} aria-hidden="true" /></span>
-                </Link>,
-              ] : [];
-            })}
+            {serviceGroups.active.map(([slug, name]) => (
+              <Link className={styles.service} key={slug} href={`/grodno/${slug}/`}>
+                <div className={styles.servicePhoto}>
+                  {serviceImages[slug] ? <Image src={serviceImages[slug]} alt="" fill sizes="(max-width: 620px) 45vw, (max-width: 920px) 29vw, (max-width: 1500px) 23vw, 330px" />
+                    : <Package size={32} aria-hidden="true" />}
+                </div>
+                <span className={styles.serviceLabel}><span><strong>{name}</strong><small>{descriptions[slug]}</small></span><ArrowUpRight size={18} aria-hidden="true" /></span>
+              </Link>
+            ))}
           </div>
+          <div className={styles.planned}><h3>Готовятся к запуску</h3><ul>{serviceGroups.planned.map(([slug, name]) => <li key={slug}>{name}</li>)}</ul></div>
         </section>
 
         <section id="prices" className={styles.decision}>
           <div className={`${styles.shell} ${styles.section} ${styles.decisionGrid}`}>
             <div>
               <h2>Распространённые неисправности</h2>
-              <ul className={styles.dataList}>{homepageFaults.map(([fault, category, href]) => (
-                <li key={href}><Link href={href}><span><small>{category}</small>{fault}</span><ArrowUpRight size={17} aria-hidden="true" /></Link></li>
-              ))}</ul>
+              <div className={styles.groupList}>{homepageFaults.map(([category, href, faults], index) => (
+                <details key={category} open={index === 0}><summary>{category}</summary><ul className={styles.dataList}>
+                  {faults.map((fault, i) => <li key={i}><Link href={href}>{fault}<ArrowUpRight size={16} aria-hidden="true" /></Link></li>)}
+                </ul><Link className={styles.groupLink} href={href}>Диагностика категории <ArrowUpRight size={15} aria-hidden="true" /></Link></details>
+              ))}</div>
             </div>
             <div>
               <h2>Примеры стоимости работ</h2>
-              <p>Ориентиры из прайсов Codera. Комплектующие и окончательную смету согласуем отдельно.</p>
-              <ul className={styles.dataList}>{homepagePrices.map(({ category, name, price, href }) => (
-                <li key={href}><Link href={href}><span><small>{category}</small>{name}</span><strong>от {price} BYN</strong></Link></li>
-              ))}</ul>
+              <p>Ориентиры из действующих прайсов в BYN. Итог и стоимость деталей согласуются отдельно.</p>
+              <div className={styles.groupList}>{homepagePrices.map(([category, href, prices], index) => (
+                <details key={category} open={index === 0}><summary>{category}</summary><ul className={styles.dataList}>
+                  {prices.map(({ name, price }) => <li className={styles.priceRow} key={name}><span>{name}</span><strong>от {price} BYN</strong></li>)}
+                </ul><Link className={styles.groupLink} href={href}>Полный прайс <ArrowUpRight size={15} aria-hidden="true" /></Link></details>
+              ))}</div>
             </div>
           </div>
         </section>
@@ -165,17 +205,10 @@ export default function Home() {
           <ol>{steps.map(([title, copy], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
         </section>
 
-        <section className={styles.brandSection} aria-labelledby="brands-title">
+        <section id="brands" className={styles.brandSection} aria-labelledby="brands-title">
           <div className={`${styles.shell} ${styles.section}`}>
             <header className={styles.sectionHeading}><h2 id="brands-title">Популярные марки</h2><p>Поддержку конкретной модели уточняйте в нужной категории техники.</p></header>
-            <ul className={styles.brandGrid}>{homepageBrands.slice(0, 12).map(({ name, asset, surface }) => (
-              <li key={asset} className={surface === "dark" ? styles.brandDark : surface === "mid" ? styles.brandMid : undefined}><Image src={asset} alt={name} width={120} height={44} unoptimized /></li>
-            ))}</ul>
-            <details className={styles.allBrands}><summary>Все марки с логотипами ({homepageBrands.length})</summary>
-              <ul className={styles.brandGrid}>{homepageBrands.slice(12).map(({ name, asset, surface }) => (
-                <li key={asset} className={surface === "dark" ? styles.brandDark : surface === "mid" ? styles.brandMid : undefined}><Image src={asset} alt={name} width={120} height={44} unoptimized /></li>
-              ))}</ul>
-            </details>
+            <HomeBrands brands={homepageBrands} categories={homepageBrandCategories} />
           </div>
         </section>
 
@@ -184,7 +217,7 @@ export default function Home() {
           <ul>{cities.map(city => <li key={city.slug}>
             {city.slug === "grodno"
               ? <a href="#services"><MapPin size={19} aria-hidden="true" />{city.name}<ArrowRight size={17} aria-hidden="true" /></a>
-              : <span>{city.name}</span>}
+              : <span>{city.name} <small>Планируется</small></span>}
           </li>)}</ul>
         </section>
 
@@ -210,8 +243,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.contact}>
-          <div className={styles.shell}><div><h2>Нужен мастер?</h2><p>Подготовьте модель прибора и кратко опишите неисправность.</p></div><a href={telephone}><Phone size={21} aria-hidden="true" />{phoneDisplay}</a></div>
+        <section id="contact" className={styles.contact} aria-labelledby="contact-title">
+          <div className={styles.shell}>
+            <div><h2 id="contact-title">Свяжитесь с мастером</h2><p>Гродно. Уточните возможность выезда, условия диагностики и время обращения по телефону.</p><a href={telephone}><Phone size={20} aria-hidden="true" />{phoneDisplay}</a></div>
+            <CallPreparation categories={homepageBrandCategories} telephone={telephone} />
+          </div>
         </section>
       </main>
 
