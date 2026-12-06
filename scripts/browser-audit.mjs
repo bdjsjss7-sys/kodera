@@ -187,7 +187,7 @@ try {
       const response = await page.goto(site.origin + route, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
       if (await page.locator("main h1").count() !== 1) throw new Error("Ожидался один H1 в main.");
-      result.images = await inspectImages(page);
+      result.images = await inspectImages(page, { scrollToLazyImages: route === "/" });
       result.issues.push(...result.images.flatMap(image => image.issues));
       result.issues.push(...await inspectLayout(page));
       await screenshot(page, join(dir, "page.png"));

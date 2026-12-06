@@ -56,10 +56,18 @@ export async function inspectLayout(page) {
   }, interactive);
 }
 
-export async function inspectImages(page) {
-  const sample = () => page.locator("main img").evaluateAll(async images => {
+export async function inspectImages(page, { scrollToLazyImages = false } = {}) {
+  const sample = () => page.locator("main img").evaluateAll(async (images, scrollToLazyImages) => {
+    if (scrollToLazyImages) {
+      const position = window.scrollY;
+      for (const image of images.filter(image => image.loading === "lazy" && image.getClientRects().length)) {
+        image.scrollIntoView({ block: "nearest", behavior: "instant" });
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+      window.scrollTo({ top: position, behavior: "instant" });
+    }
     return Promise.all(images.filter(image => image.getClientRects().length).map(async image => {
-      image.loading = "eager";
+      if (!scrollToLazyImages) image.loading = "eager";
       let decoded = true;
       let timeout;
       try {
@@ -92,7 +100,7 @@ export async function inspectImages(page) {
       return { source: url, alt: image.alt, natural: [image.naturalWidth, image.naturalHeight],
         rendered: [Math.round(rect.width), Math.round(rect.height)], issues };
     }));
-  });
+  }, scrollToLazyImages);
   const first = await sample();
   return first.includes(null) ? (await sample()).filter(Boolean) : first;
 }
