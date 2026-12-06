@@ -327,10 +327,22 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkCalculators(page);
   }
   if (route === "/") {
-    const primary = page.locator(".home-hero a[href]").first();
-    const destination = await primary.getAttribute("href");
+    const menu = page.locator('summary[aria-label="Меню"]');
+    if (await menu.isVisible()) {
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      const mobileNav = page.getByRole("navigation", { name: "Мобильная навигация" });
+      assert.equal(await mobileNav.isVisible(), true);
+      assert.equal(await mobileNav.getByRole("link", { name: "Инструкции" }).getAttribute("href"), "/instrukcii/");
+      await page.keyboard.press("Enter");
+      assert.equal(await mobileNav.isVisible(), false);
+    }
+    await page.getByRole("link", { name: "Выбрать технику" }).click();
+    assert.equal(new URL(page.url()).hash, "#services");
+    const service = page.locator("#services").getByRole("link", { name: "Кофемашины", exact: true });
+    const destination = await service.getAttribute("href");
     assert.match(destination, /^\/grodno\/[^/]+\/$/);
-    await primary.click();
+    await service.click();
     await page.waitForURL(url => url.pathname === destination);
     assert.equal(await page.locator("h1").count(), 1);
   }

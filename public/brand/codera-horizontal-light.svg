@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 76">
+<g transform="translate(-43 -1) scale(.116)"><defs>
+<linearGradient id="top" x1="0" x2="1" y1="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#f34700"/><stop offset="1" stop-color="#ff9a08"/></linearGradient>
+<linearGradient id="inner" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8f2800"/><stop offset=".76" stop-color="#ff7600"/><stop offset="1" stop-color="#ff8f00"/></linearGradient>
+<linearGradient id="ring" x1="0" x2="1" y1="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#ff9b06"/><stop offset="1" stop-color="#f44a00"/></linearGradient>
+</defs>
+<path fill="url(#inner)" d="M537 463C500 366 595 252 792 188c102-33 233-30 279 7 11 11-13 30-42 51l-71 55c-12 9-27 4-36-8-44-58-113-77-169-49-91 46-116 150-54 219 40 46 99 58 138 37-77 61-162 88-213 81-43-6-67-40-87-118Z"/>
+<path fill="url(#top)" d="M537 463C510 359 553 245 624 176 704 98 813 65 911 68c29 1 49 6 67 25l91 99c4 4 5 7 4 13-9-24-128-36-207-16-135 35-351 143-329 274Z"/>
+<path fill="url(#ring)" d="M537 329C466 387 376 455 395 501c19 46 126 11 206-11 138-42 286-111 434-151-173 25-320 81-454 115-34 9-114 29-119 9-8-21 27-76 75-134Z"/>
+<path fill="url(#top)" d="M548 518c26 45 45 64 87 63 94-2 205-64 291-151 15-15 29-17 45-4l88 67c9 7 8 18 2 24-89 95-189 127-295 128-105 1-177-41-218-127Z"/>
+<path fill="#ff7900" d="M1041 274c7 36 25 57 63 66-39 8-55 27-64 64-9-38-25-57-64-65 38-9 56-30 65-65Z"/>
+</g><text x="94" y="57" fill="#17191c" font-family="Arial, Helvetica, sans-serif" font-size="51" font-style="italic" font-weight="900" letter-spacing="-2">Codera</text></svg>
