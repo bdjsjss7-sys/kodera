@@ -222,6 +222,69 @@ async function checkFaultSearch(page) {
   await input.fill("");
 }
 
+async function checkRangeHoods(page) {
+  const count = async panel => (await panel.getByRole("status").innerText()).match(/\d+/g).map(Number);
+  const catalog = page.locator("#models");
+  const [initial, total] = await count(catalog);
+  assert.equal(initial,total);
+  assert.equal(await catalog.locator(".rh-results li").count(),Math.min(total,24));
+  const more = catalog.getByRole("button",{name:/Показать ещё/});
+  if (await more.count()) {
+    await more.click();
+    assert.equal(await catalog.locator(".rh-results li").count(),Math.min(total,48));
+  }
+  await catalog.getByLabel("Конструкция").selectOption("telescopic");
+  await catalog.getByLabel("Монтаж").selectOption("built-in");
+  const [filtered, retainedTotal] = await count(catalog);
+  assert.ok(filtered>0 && filtered<total);
+  assert.equal(retainedTotal,total);
+  assert.ok((await catalog.locator(".rh-results li").allTextContents()).every(text=>
+    text.includes("Телескопическая")&&text.includes("Встраиваемая")));
+  await catalog.getByLabel("Марка или модель").fill("coderaqa-unknown-range-hood");
+  assert.deepEqual(await count(catalog),[0,total]);
+  await catalog.getByRole("button",{name:"Сбросить фильтры"}).click();
+  assert.deepEqual(await count(catalog),[total,total]);
+  await catalog.getByLabel("Режим вентиляции").selectOption("recirculation");
+  const [recirculation] = await count(catalog);
+  assert.ok(recirculation>0 && recirculation<total);
+  assert.ok((await catalog.locator(".rh-results li").allTextContents()).some(text=>text.includes("Отвод и рециркуляция")));
+  await catalog.getByRole("button",{name:"Сбросить фильтры"}).click();
+
+  const diagnostics = page.locator("#diagnostics");
+  const search = diagnostics.getByLabel("Опишите симптом");
+  await search.fill("гари");
+  const [matches, symptomTotal] = await count(diagnostics);
+  assert.ok(matches>0 && matches<symptomTotal);
+  await search.fill("coderaqa-unknown-range-hood");
+  assert.deepEqual(await count(diagnostics),[0,symptomTotal]);
+
+  const calculator = page.locator("#prices");
+  await calculator.getByLabel("Конструкция").selectOption("telescopic");
+  await calculator.getByLabel("Монтаж").selectOption("built-in");
+  await calculator.getByLabel("Режим вентиляции").selectOption("recirculation");
+  const work = calculator.getByLabel("Направление диагностики");
+  assert.equal(await work.locator('option[value="slide"]').count(),1);
+  assert.equal(await work.locator('option[value="touch"]').count(),0);
+  await work.selectOption("slide");
+  await calculator.getByLabel("Основной симптом").selectOption("zapah-gari");
+  assert.equal(await work.inputValue(),"");
+  assert.equal(await work.locator("option").count(),2);
+  const estimate = await calculator.getByRole("status").innerText();
+  assert.match(estimate,/Прекратите эксплуатацию/);
+  assert.match(estimate,/Стоимость уточняется после диагностики/);
+  assert.doesNotMatch(estimate,/\d+[,.]?\d*\s*BYN/);
+
+  const indicators = page.locator("#error-codes");
+  if (await indicators.getByRole("status").count()) {
+    const [found, all] = await count(indicators);
+    assert.equal(found,all);
+    await indicators.getByLabel("Тип индикации").selectOption({index:1});
+    assert.ok((await count(indicators))[0]>0);
+    await indicators.getByLabel("Код или описание").fill("coderaqa-unknown-range-hood");
+    assert.deepEqual(await count(indicators),[0,all]);
+  }
+}
+
 export async function exercisePage(page, route, width, expectedManuals) {
   const mobile = page.locator(".codera-mobile-menu summary").first();
   if (await mobile.isVisible()) {
@@ -247,6 +310,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkManuals(page, expectedManuals);
   }
   await checkFaultSearch(page);
+  if (route === "/grodno/remont-vytyazhek/") await checkRangeHoods(page);
   if (route === "/grodno/remont-gazovyh-plit/") {
     const estimate = page.locator(".hob-calc");
     const result = estimate.locator(".hob-calc-result");
@@ -263,10 +327,22 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await checkCalculators(page);
   }
   if (route === "/") {
-    const primary = page.locator(".home-hero a[href]").first();
-    const destination = await primary.getAttribute("href");
+    const menu = page.locator('summary[aria-label="Меню"]');
+    if (await menu.isVisible()) {
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      const mobileNav = page.getByRole("navigation", { name: "Мобильная навигация" });
+      assert.equal(await mobileNav.isVisible(), true);
+      assert.equal(await mobileNav.getByRole("link", { name: "Инструкции" }).getAttribute("href"), "/instrukcii/");
+      await page.keyboard.press("Enter");
+      assert.equal(await mobileNav.isVisible(), false);
+    }
+    await page.getByRole("link", { name: "Выбрать технику" }).click();
+    assert.equal(new URL(page.url()).hash, "#services");
+    const service = page.locator("#services").getByRole("link", { name: "Кофемашины", exact: true });
+    const destination = await service.getAttribute("href");
     assert.match(destination, /^\/grodno\/[^/]+\/$/);
-    await primary.click();
+    await service.click();
     await page.waitForURL(url => url.pathname === destination);
     assert.equal(await page.locator("h1").count(), 1);
   }
