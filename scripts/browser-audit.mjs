@@ -14,10 +14,15 @@ const { values } = parseArgs({ options: {
   route: { type: "string", multiple: true },
   url: { type: "string" },
   "baseline-url": { type: "string" },
+  width: { type: "string", multiple: true },
   jobs: { type: "string", default: "2" },
   output: { type: "string", default: "qa-artifacts/browser" },
 } });
-const widths = [320, 360, 390, 430, 768, 1024, 1440, 1920];
+const defaultWidths = [320, 360, 390, 430, 768, 1024, 1440, 1920];
+const widths = values.width ? [...new Set(values.width.map(Number))] : defaultWidths;
+if (widths.some(width => !Number.isInteger(width) || width < 320 || width > 1920)) {
+  throw new Error("--width: целое значение от 320 до 1920");
+}
 const output = resolve(values.output);
 const jobs = Number(values.jobs);
 if (!Number.isInteger(jobs) || jobs < 1 || jobs > 4) throw new Error("--jobs: 1–4");

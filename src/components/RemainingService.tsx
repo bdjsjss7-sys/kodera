@@ -60,7 +60,6 @@ function Contact({ label }: { label: string }) {
 
 export function RemainingService({section}: {section: RemainingSection}) {
   const brands = [...new Set(section.models.map(model => model.brand))].sort();
-  const manuals = section.models.filter(model => model.manual);
   return <div className={styles.page}><Header /><main>
     <section className={styles.hero}><div className={styles.wrap}>
       <div><Crumbs section={section} /><p className={styles.location}><MapPin size={16} aria-hidden="true" /> Гродно · справочный раздел</p>
@@ -94,8 +93,7 @@ export function RemainingService({section}: {section: RemainingSection}) {
       <RemainingEstimate faults={section.faults} guide={section.guide} types={section.types} />
     </div></section>
     <section className={`${styles.wrap} ${styles.section}`} id="manuals"><h2>Инструкции</h2>
-      {manuals.length ? <ul className={styles.faults}>{manuals.map(model => <li key={model.brand + model.model}><a href={model.manual}>{model.brand} {model.model}{model.language ? ` · ${model.language}` : ""}</a></li>)}</ul>
-        : <p>Ссылки на каталоги производителей находятся в карточках моделей. Индивидуальные руководства добавляются после сверки маркировки и документа.</p>}
+      <p>В библиотеке собраны подтверждённые руководства и источники для поиска документации по маркировке.</p>
       <Link href={remainingLibraryPaths[section.slug]}>Открыть библиотеку для этой техники</Link>
       <h2>Полезные материалы</h2><div className={styles.cards}>{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
@@ -133,11 +131,23 @@ export function remainingLibraryMetadata(section: RemainingSection) {
 
 export function RemainingLibrary({ section }: { section: RemainingSection }) {
   const manuals = section.models.filter(model => model.manual);
+  const documents = new Map<string, { label: string; models: string[] }>();
+  for (const model of manuals) {
+    if (!model.manual) continue;
+    const label = model.manualKind === "quick-start" ? "Краткое руководство" : "Руководство";
+    const document = documents.get(model.manual) ?? { label: `${label} · ${model.language ?? "язык уточняется"}`, models: [] };
+    document.models.push(`${model.brand} ${model.model}`);
+    documents.set(model.manual, document);
+  }
   return <div className={styles.page}><Header /><main className={`${styles.wrap} ${styles.section}`}>
     <nav className={styles.crumbs} aria-label="Хлебные крошки"><Link href="/">Главная</Link><Link href="/instrukcii/">Инструкции</Link><span aria-current="page">{section.label}</span></nav>
     <h1>Инструкции: {section.label.toLowerCase()}</h1>
     <p>Подбирайте руководство по полному обозначению. В карточках ссылки на руководство и на источник модели различаются.</p>
-    <p role="status">{section.models.length} моделей · {manuals.length} моделей с прямой ссылкой на руководство</p>
+    <p>{section.models.length} записей каталога · {manuals.length} моделей с подтверждённым руководством · {documents.size} уникальных документов</p>
+    <h2>Подтверждённые документы</h2>
+    {documents.size ? <ul className={styles.faults}>{Array.from(documents, ([url, document]) => (
+      <li key={url}><a href={url}>{document.label}</a><p>{document.models.join(", ")}</p></li>
+    ))}</ul> : <p>Прямые ссылки появятся после сверки документа с точной маркировкой модели.</p>}
     <h2>Поиск по моделям</h2>
     <RemainingModels models={section.models} types={section.types} />
     <Link href={servicePath(section.slug)}>Условия обслуживания и диагностика</Link>

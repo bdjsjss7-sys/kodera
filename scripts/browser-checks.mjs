@@ -299,8 +299,84 @@ async function checkRangeHoods(page) {
   }
 }
 
+async function checkRemainingCatalog(page, route) {
+  const panel = route.startsWith("/instrukcii/") ? page.locator("main") : page.locator("#models");
+  const search = panel.getByRole("searchbox", { name: "Модель" });
+  const result = panel.getByRole("status");
+  const counts = async () => (await result.innerText()).match(/\d+/g).map(Number);
+  const [total, pool] = await counts();
+  assert.ok(pool > 0);
+  assert.equal(total, pool);
+  const sources = panel.getByRole("link", { name: /^Источник обозначения модели/ });
+  assert.equal(await sources.count(), Math.min(8, pool));
+  const firstModel = await sources.first().locator("..").getByRole("heading").innerText();
+  await search.fill(firstModel);
+  assert.ok((await counts())[0] > 0);
+  await search.fill("coderaqa-inexistent-appliance");
+  assert.deepEqual(await counts(), [0, pool]);
+  const reset = panel.getByRole("button", { name: "Сбросить фильтры" });
+  await reset.click();
+  const brands = panel.getByLabel("Производитель");
+  await brands.selectOption({ index: 1 });
+  const [filtered] = await counts();
+  assert.ok(filtered > 0 && filtered < pool);
+  assert.equal(await sources.count(), Math.min(8, filtered));
+  await reset.click();
+  const documented = panel.getByRole("checkbox", { name: "Только модели с подтверждённой инструкцией" });
+  if (await documented.count()) {
+    await documented.check();
+    const [matches] = await counts();
+    assert.ok(matches > 0 && matches < pool);
+    assert.equal(await panel.getByRole("link", { name: /^(Краткое руководство|Руководство)/ }).filter({
+      hasNotText: /^Подтверждённые/
+    }).count() >= Math.min(8, matches), true);
+    await reset.click();
+  }
+  assert.deepEqual(await counts(), [pool, pool]);
+  if (route.startsWith("/instrukcii/")) return;
+  const estimate = page.locator("#prices");
+  await estimate.getByLabel("Тип прибора").selectOption({ index: 1 });
+  await estimate.getByLabel("Что случилось").selectOption({ index: 1 });
+  assert.match(await estimate.getByRole("status").innerText(), /Стоимость по согласованию/);
+  const symptom = estimate.getByRole("link", { name: "Читать о симптоме" });
+  const url = new URL(await symptom.getAttribute("href"), page.url());
+  const response = await page.request.get(url.href);
+  assert.ok(response.ok());
+  assert.ok((await response.text()).includes(`id="${url.hash.slice(1)}"`));
+}
+
+async function checkKitchenTools(page, microwave) {
+  const panel = page.locator("#models");
+  const search = panel.getByLabel("Марка или модель");
+  const counts = async () => (await panel.getByRole("status").innerText()).match(/\d+/g).map(Number);
+  const [total, pool] = await counts();
+  assert.ok(pool > 0);
+  assert.equal(total, pool);
+  await panel.getByLabel("Производитель").selectOption({ index: 1 });
+  const [filtered] = await counts();
+  assert.ok(filtered > 0 && filtered < pool);
+  await search.fill("coderaqa-inexistent-appliance");
+  assert.deepEqual(await counts(), [0, pool]);
+
+  const estimate = page.locator(microwave ? ".mw-calculator" : ".fr-calculator");
+  const model = estimate.locator("label").filter({ hasText: /^Модель/ }).locator("select");
+  assert.equal(await model.isDisabled(), true);
+  await estimate.getByLabel("Производитель").selectOption({ index: 1 });
+  await model.selectOption({ index: 1 });
+  const symptoms = estimate.getByLabel("Основной симптом");
+  await symptoms.selectOption(microwave ? "iskrit" : { index: 1 });
+  const works = estimate.getByLabel("Направление диагностики");
+  if (microwave) {
+    assert.deepEqual(await works.locator("option").evaluateAll(items => items.map(item => item.value)), ["", "diagnostics"]);
+  }
+  await works.selectOption({ index: 1 });
+  const status = await estimate.getByRole("status").innerText();
+  assert.match(status, /Стоимость уточняется|Работа от [\d\s]+ BYN/);
+  if (microwave) assert.match(status, /Прекратите эксплуатацию/);
+}
+
 export async function exercisePage(page, route, width, expectedManuals) {
-  const mobile = page.locator(".codera-mobile-menu summary").first();
+  const mobile = page.locator('.codera-mobile-menu summary, summary[aria-label="Меню"]').first();
   if (await mobile.isVisible()) {
     await mobile.click();
     assert.ok(await mobile.evaluate(element => element.parentElement.open));
@@ -320,11 +396,17 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await details.click();
   }
   if (![390, 1440].includes(width)) return;
+  if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
+    await checkRemainingCatalog(page, route);
+  }
   if (await page.locator(".manual-directory").count()) {
     await checkManuals(page, expectedManuals);
   }
   await checkFaultSearch(page);
   if (route === "/grodno/remont-vytyazhek/") await checkRangeHoods(page);
+  if (route === "/grodno/remont-holodilnikov/" || route === "/grodno/remont-mikrovolnovok/") {
+    await checkKitchenTools(page, route.endsWith("/remont-mikrovolnovok/"));
+  }
   if (route === "/grodno/remont-gazovyh-plit/") {
     const estimate = page.locator(".hob-calc");
     const result = estimate.locator(".hob-calc-result");
@@ -375,7 +457,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.ok(await page.locator(".dw-calculator").isVisible());
     assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
   }
-  if (route.includes("/remont-pylesosov/") && !route.includes("/brand/")) {
+  if (route === "/grodno/remont-pylesosov/") {
     const panel = page.locator(".vacuum-search").first();
     const input = panel.locator("input");
     for (const [query, expected] of [["не тянет","Слабое всасывание"], ["не берет заряд","Не заряжается"],

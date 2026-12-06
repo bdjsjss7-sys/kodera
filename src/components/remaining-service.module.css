@@ -76,3 +76,6 @@
   .mobileMenu { display: block; }
   .mobileMenu nav { display: grid; gap: 0; position: absolute; z-index: 3; right: 0; top: calc(100% + 8px); min-width: 170px; padding: 5px 10px; background: #222326; border: 1px solid #67686c; border-radius: 6px; }
 }
+
+.documentFilter { display: flex; align-items: flex-start; gap: .55rem; margin-block: 1rem; }
+.documentFilter input { flex: none; inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--orange, #ff8516); }

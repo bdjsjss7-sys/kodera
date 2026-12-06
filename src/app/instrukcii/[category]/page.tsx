@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { manualCategories, manualCategoryPath } from "@/lib/manual-library";
+import { manualCategories, manualCategoryPath, manualPath, manuals } from "@/lib/manual-library";
 import { ManualDirectory } from "@/components/ManualDirectory";
 import { RangeHoodLibraryStats } from "@/components/RangeHoodLibraryStats";
 import { RangeHoodSchema } from "@/components/RangeHoodShell";
@@ -13,6 +13,8 @@ import { RefrigeratorSchema } from "@/components/RefrigeratorShell";
 import { MicrowaveSchema } from "@/components/MicrowaveShell";
 import { refrigeratorMetadata } from "@/lib/refrigerator-routes";
 import { microwaveMetadata } from "@/lib/microwave-routes";
+
+import { ReferenceLinks } from "@/components/ReferenceLinks";
 
 type Props = { params: Promise<{category: string}> };
 export const dynamicParams = false;
@@ -41,6 +43,14 @@ export default async function Page({params}: Props) {
   const isRefrigerator = entry[0]==="refrigerator";
   const isMicrowave = entry[0]==="microwave";
   const crumbs = [homeCrumb,{name:"Инструкции",path:"/instrukcii/"},{name:entry[2],path:manualCategoryPath(entry[0])}];
+  const byBrand = new Map<string, { href: string; label: string }[]>();
+  const records = manuals.filter(record => record.category === entry[0])
+    .sort((a, b) => a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru", { numeric: true }));
+  for (const record of records) {
+    const links = byBrand.get(record.brand) ?? [];
+    links.push({ href: manualPath(record), label: record.model });
+    byBrand.set(record.brand, links);
+  }
   return <main className="manual-page">
     {isRangeHood && <RangeHoodSchema crumbs={crumbs}/>}
     {isRefrigerator && <RefrigeratorSchema crumbs={crumbs}/>}
@@ -56,6 +66,9 @@ export default async function Page({params}: Props) {
       {isRefrigerator && <RefrigeratorLibraryStats/>}
       {isMicrowave && <MicrowaveLibraryStats/>}
       <ManualDirectory category={entry[0]}/>
+      <ReferenceLinks title="Все модели по производителям" groups={byBrand}>
+        <p>Откройте карточку модели, чтобы увидеть доступные руководства и страницы поддержки.</p>
+      </ReferenceLinks>
     </div>
   </main>;
 }

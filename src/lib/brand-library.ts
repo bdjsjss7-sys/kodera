@@ -26,10 +26,21 @@ const sectionLogos = [
   ["Frigidaire", "/refrigerators/logos/frigidaire.webp"], ["Liebherr", "/refrigerators/logos/liebherr.webp"],
 ];
 
+const verifiedLogos = [
+  ["Ariston", "ariston.webp"], ["AUX", "aux.webp"], ["Daikin", "daikin.webp"],
+  ["Dreame", "dreame.webp"], ["Dyson", "dyson.webp"], ["Ecovacs", "ecovacs.webp"],
+  ["Eufy", "eufy.webp"], ["Fujitsu", "fujitsu.webp"], ["GE", "ge.webp"],
+  ["Gree", "gree.webp"], ["iRobot", "irobot.webp"], ["Mitsubishi Electric", "mitsubishi-electric.webp"],
+  ["NEFF", "neff.webp"], ["Roborock", "roborock.webp"], ["Stiebel Eltron", "stiebel-eltron.webp"],
+  ["Tineco", "tineco.webp"], ["Toshiba", "toshiba.webp"], ["Vestel", "vestel.svg"],
+  ["Xiaomi", "xiaomi.webp"],
+];
+
 export const brandLogos = [
   ...sectionLogos.map(([name, asset]) => ({ name, asset, surface: "light" })),
   ...legacyLogos.map(([name, file]) => ({ name, asset: `/brands/${file}.svg`, surface: file === "kenwood" ? "mid" : "dark" })),
   ...hoodLogos.map(([name, file]) => ({ name, asset: `/range-hoods/logos/${file}`, surface: "light" })),
+  ...verifiedLogos.map(([name, file]) => ({ name, asset: `/brands/verified/${file}`, surface: "light" })),
 ];
 
 const logoByBrand = new Map(brandLogos.map(logo => [brandKey(logo.name), logo]));

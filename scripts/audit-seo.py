@@ -1,7 +1,7 @@
 """Audit Codera's prerendered pages without opening thousands of browser tabs."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -98,7 +98,34 @@ def fetch_status(origin, path):
         return None
 
 
-def audit(directory, origin, canonical_origin):
+def family(path):
+    parts = path.strip("/").split("/")
+    if parts[0] == "instrukcii":
+        return "manual-model" if len(parts) == 3 else "manual-library"
+    if parts[0] == "grodno":
+        if len(parts) == 2:
+            return "service"
+        return "service-" + (parts[2] if len(parts) > 3 else "subsection")
+    if parts[0] == "spravochnik":
+        return "diagnostic-detail" if len(parts) > 2 else "diagnostic-guide"
+    if parts[0] == "poleznoe":
+        return "article" if len(parts) > 1 else "article-index"
+    return "home" if path == "/" else "other"
+
+
+def reachability(edges):
+    depth = {"/": 0}
+    queue = deque(depth)
+    while queue:
+        path = queue.popleft()
+        for target in edges[path]:
+            if target not in depth:
+                depth[target] = depth[path] + 1
+                queue.append(target)
+    return depth
+
+
+def audit(directory, origin, canonical_origin, baseline=()):
     server = directory / "server" / "app"
     manifest = json.loads((directory / "prerender-manifest.json").read_text())
     root_sitemap = ET.fromstring((server / "sitemap.xml.body").read_text())
@@ -134,6 +161,8 @@ def audit(directory, origin, canonical_origin):
     unique_values = defaultdict(list)
     content_fingerprints = defaultdict(list)
     inbound = Counter()
+    edges = defaultdict(set)
+    not_found = {}
     results = []
     errors = [{"issue": "missing-prerender-artifact", "path": path} for path in missing_artifacts]
     robot_references = re.findall(r"^\s*Sitemap:\s*(\S+)", (server / "robots.txt.body").read_text(), re.I | re.M)
@@ -151,6 +180,18 @@ def audit(directory, origin, canonical_origin):
     for path in endpoints:
         if origin and statuses[path] != 200:
             errors.append({"issue": "endpoint-status", "target": path, "status": statuses[path]})
+
+    if origin:
+        probes = [
+            "/grodno/remont-neizvestnoy-tehniki/",
+            "/instrukcii/kofemashiny/nesuschestvuyuschaya-model-codera/",
+            "/spravochnik/kofemashiny/nesuschestvuyuschiy-brend-codera/",
+            "/poleznoe/nesuschestvuyuschaya-statya-codera/",
+        ]
+        for path in probes:
+            not_found[path] = fetch_status(origin, path)
+            if not_found[path] != 404:
+                errors.append({"issue": "missing-page-status", "path": path, "status": not_found[path]})
 
     for path, page in pages.items():
         expected = canonical_url(canonical_origin, path)
@@ -205,7 +246,7 @@ def audit(directory, origin, canonical_origin):
                     route_errors.append({"issue": "missing-link", "target": href})
             else:
                 if destination != path:
-                    inbound[destination] += 1
+                    edges[path].add(destination)
                 if unquote(target.path) != destination:
                     warnings.append({"issue": "noncanonical-link", "target": href})
                 if target.fragment and unquote(target.fragment) not in pages[destination].ids:
@@ -222,11 +263,22 @@ def audit(directory, origin, canonical_origin):
                 route_errors.append({"issue": "legacy-domain-in-" + field, "target": value})
         body = " ".join(" ".join(page.body_text).split())
         content_fingerprints[sha256(body.encode()).hexdigest()].append(path)
+        route_family = family(path)
+        if route_family == "manual-model":
+            role = "model-search-only" if "Поиск инструкции: точный документ пока не подтверждён." in body else "model-with-document"
+        elif route_family == "article" or route_family.startswith("diagnostic") or route_family in {"service-diagnostika", "service-neispravnosti"}:
+            role = "editorial-reference"
+        else:
+            role = "navigation-or-service"
+        if route_family == "service" and not re.search(r"гродно", " ".join(heads) + " " + page.attributes.get("title", ""), re.I):
+            warnings.append({"issue": "missing-city-in-service-heading-and-title"})
+        if re.search(r"^(404|страница не найдена)$", " ".join(heads), re.I):
+            route_errors.append({"issue": "soft-404-heading"})
         if len(body.split()) < 20:
             warnings.append({"issue": "low-visible-text-count"})
         errors.extend({"path": path, **issue} for issue in route_errors)
         results.append({
-            "path": path, "status": statuses.get(path), "canonical": canonical,
+            "path": path, "family": route_family, "content_role": role, "status": statuses.get(path), "canonical": canonical,
             "prerender_status": build_statuses[path],
             "robots": robots, "indexable": indexable, "in_sitemap": expected in sitemap,
             "title": page.attributes.get("title"), "description": page.attributes.get("description"),
@@ -241,7 +293,28 @@ def audit(directory, origin, canonical_origin):
         {"field": key, "paths": items}
         for (key, _), items in unique_values.items() if len(items) > 1
     ]
+    for targets in edges.values():
+        inbound.update(targets)
+    depth = reachability(edges)
     orphans = [path for path in pages if path != "/" and not inbound[path]]
+    duplicate_paths = {path for group in content_fingerprints.values() if len(group) > 1 for path in group}
+    summaries = defaultdict(Counter)
+    baseline_results = []
+    baseline_paths = set(baseline)
+    for result in results:
+        path = result["path"]
+        result["inbound_pages"] = inbound[path]
+        result["depth_from_home"] = depth.get(path)
+        result["same_static_text"] = path in duplicate_paths
+        summaries[result["family"]]["pages"] += 1
+        if result["indexable"]:
+            summaries[result["family"]]["indexable"] += 1
+        if path not in depth:
+            summaries[result["family"]]["unreachable"] += 1
+        if path in baseline_paths:
+            baseline_results.append({key: result[key] for key in (
+                "path", "family", "content_role", "inbound_pages", "depth_from_home", "same_static_text"
+            )})
     return {
         "canonical_origin": canonical_origin, "http_checked": len(statuses),
         "endpoint_statuses": {path: statuses.get(path) for path in sorted(endpoints)},
@@ -249,6 +322,12 @@ def audit(directory, origin, canonical_origin):
         "error_count": len(errors), "errors": errors,
         "warning_count": sum(len(item["warnings"]) for item in results),
         "duplicate_metadata": duplicates, "possible_orphans": orphans,
+        "family_summary": summaries,
+        "max_depth_from_home": max(depth.values()),
+        "unreachable_from_home": sorted(set(pages) - set(depth)),
+        "missing_page_probes": not_found,
+        "previous_orphans": baseline_results,
+        "missing_previous_orphans": sorted(baseline_paths - set(pages)),
         "same_static_text": [paths for paths in content_fingerprints.values() if len(paths) > 1],
     }
 
@@ -258,11 +337,13 @@ def main():
     parser.add_argument("--build", type=Path, default=Path(".next"))
     parser.add_argument("--origin", help="Local Next.js production URL for HTTP verification")
     parser.add_argument("--output", type=Path, default=Path("qa-artifacts/seo"))
+    parser.add_argument("--baseline", type=Path, help="Сохранённый report.json предыдущей проверки")
     parser.add_argument("--fail-on-errors", action="store_true")
     args = parser.parse_args()
     source = Path("src/lib/seo.ts").read_text()
     canonical_origin = re.search(r'export const siteUrl\s*=\s*"([^"]+)"', source)[1].rstrip("/")
-    report = audit(args.build, args.origin.rstrip("/") if args.origin else None, canonical_origin)
+    baseline = json.loads(args.baseline.read_text())["possible_orphans"] if args.baseline else ()
+    report = audit(args.build, args.origin.rstrip("/") if args.origin else None, canonical_origin, baseline)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     lines = [
@@ -273,7 +354,12 @@ def main():
         f"- Ошибки — {report['error_count']}",
         f"- Предупреждения — {report['warning_count']}",
         f"- Группы дублирующихся метаданных — {len(report['duplicate_metadata'])}",
-        f"- Возможные страницы-сироты — {len(report['possible_orphans'])}", "",
+        f"- Возможные страницы-сироты — {len(report['possible_orphans'])}",
+        f"- Недостижимы с главной по HTML-ссылкам — {len(report['unreachable_from_home'])}",
+        f"- Максимальная глубина переходов — {report['max_depth_from_home']}", "",
+        f"- Прежних кандидатов теперь достижимо — {sum(row['depth_from_home'] is not None for row in report['previous_orphans'])}",
+        f"- Классы прежних кандидатов — {dict(Counter(row['content_role'] for row in report['previous_orphans']))}",
+        f"- Проверка отсутствующих URL — {report['missing_page_probes']}", "",
         f"- Группы с одинаковым статическим текстом — {len(report['same_static_text'])}", "",
         "Отсутствие входящей ссылки в статическом HTML и совпадение метаданных требуют редакционной проверки.",
         "Размер текста и наличие разметки сами по себе не подтверждают полезность страницы.", "",

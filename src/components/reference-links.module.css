@@ -1,0 +1,5 @@
+.reference { margin-block: 2rem; }
+.reference details { margin-block: .5rem; border: 1px solid #dfe0e3; border-radius: .75rem; background: #fff; color: #242529; }
+.reference summary { padding: .8rem 1rem; font-weight: 700; cursor: pointer; }
+.reference ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .25rem .75rem; margin: 0; padding: 0 1rem 1rem; list-style: none; }
+.reference a { display: block; padding-block: .4rem; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .15em; }

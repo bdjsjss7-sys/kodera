@@ -1,0 +1,9 @@
+@media (max-width: 760px) {
+  .coffee {
+    --coffee-service-photo: url("/coffee-hero-mobile.webp");
+  }
+
+  .coffee :global(.cd-article-image) {
+    background-image: var(--coffee-service-photo) !important;
+  }
+}
