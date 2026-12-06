@@ -1,3 +1,4 @@
+import { CoderaWordmark } from "@/components/CoderaWordmark";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
@@ -7,7 +8,7 @@ import "./microwave.css";
 
 export function MicrowaveFooter() {
   return <footer className="footer"><div className="container footer-inner mw-footer">
-    <Link href="/" className="logo"><span className="logo-mark">C</span>Codera</Link>
+    <Link href="/" className="logo"><CoderaWordmark /></Link>
     <p>Выездной сервис бытовой техники · Гродно</p>
     <a href={`tel:${phone}`}><Phone size={17}/> {phoneDisplay}</a>
   </div></footer>;
@@ -23,7 +24,7 @@ export function MicrowaveDetail({crumbs,title,description,children}: {
   return <div className="microwave-page">
     <MicrowaveSchema crumbs={crumbs}/>
     <header className="topbar"><div className="container top-inner">
-      <Link href="/" className="logo"><span className="logo-mark">C</span>Codera</Link>
+      <Link href="/" className="logo"><CoderaWordmark /></Link>
       <Link href={microwavePath}>Ремонт в Гродно</Link>
       <a className="top-phone" href={`tel:${phone}`}><Phone size={16}/> {phoneDisplay}</a>
     </div></header>

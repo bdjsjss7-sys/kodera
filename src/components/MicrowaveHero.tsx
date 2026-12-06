@@ -1,3 +1,4 @@
+import { CoderaWordmark } from "@/components/CoderaWordmark";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, ClipboardCheck, Home, MapPin, Phone, Microwave, ShieldCheck, Wrench } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
@@ -19,7 +20,7 @@ export function MicrowaveHeader() {
   return (
     <header className="topbar">
       <div className="container top-inner">
-        <Link className="logo" href="/"><span className="logo-mark">C</span>Codera</Link>
+        <Link className="logo" href="/"><CoderaWordmark /></Link>
         <span className="top-sub">Выездной сервис<br />бытовой техники</span>
         <nav aria-label="Основное меню">
           {anchorLinks.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
