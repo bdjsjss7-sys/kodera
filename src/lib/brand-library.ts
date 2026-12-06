@@ -27,7 +27,7 @@ const sectionLogos = [
 ];
 
 const verifiedLogos = [
-  ["Ariston", "ariston.webp"], ["AUX", "aux.webp"], ["Daikin", "daikin.webp"],
+  ["Ariston", "ariston.webp"], ["AUX", "aux-brand.webp"], ["Daikin", "daikin.webp"],
   ["Dreame", "dreame.webp"], ["Dyson", "dyson.webp"], ["Ecovacs", "ecovacs.webp"],
   ["Eufy", "eufy.webp"], ["Fujitsu", "fujitsu.webp"], ["GE", "ge.webp"],
   ["Gree", "gree.webp"], ["iRobot", "irobot.webp"], ["Mitsubishi Electric", "mitsubishi-electric.webp"],
