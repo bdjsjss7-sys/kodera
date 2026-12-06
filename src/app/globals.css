@@ -1174,3 +1174,4 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .cd-reference-photo-unavailable { display: grid; place-items: center; min-height: 120px; padding: 14px; text-align: center; color: inherit; background: #80808022; text-decoration: underline; }
+.robot-logo-card .cd-brand-fallback { color: #242529; }

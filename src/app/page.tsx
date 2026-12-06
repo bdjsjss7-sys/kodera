@@ -95,9 +95,13 @@ const resources = [
   ]],
   [BookOpen, "Библиотека инструкций", "Документы по эксплуатации и уходу за техникой.", [
     ["/instrukcii/", "Найти инструкцию"],
+    ["/instrukcii/kofemashiny/", "Руководства кофемашин"],
+    ["/instrukcii/stiralnye-mashiny/", "Руководства стиральных машин"],
   ]],
   [FileText, "Полезные материалы", "Советы по эксплуатации, уходу и выбору техники.", [
     ["/poleznoe/", "Читать материалы"],
+    ["/poleznoe/water-hardness/", "Жёсткость воды"],
+    ["/poleznoe/milk-system-care/", "Уход за молочной системой"],
   ]],
 ] as const;
 
@@ -196,7 +200,7 @@ export default function Home() {
             <p>Условия обслуживания этих направлений уточняйте отдельно.</p>
             <ul>{serviceGroups.preview.map(([slug, name]) => <li key={slug}><Link href={servicePath(slug)}>{name} <ArrowUpRight size={14} aria-hidden="true" /></Link></li>)}</ul>
           </div>
-          <div className={styles.planned}><h3>Готовятся к запуску</h3><ul>{serviceGroups.planned.map(([slug, name]) => <li key={slug}>{name}</li>)}</ul></div>
+          {serviceGroups.planned.length > 0 && <div className={styles.planned}><h3>Готовятся к запуску</h3><ul>{serviceGroups.planned.map(([slug, name]) => <li key={slug}>{name}</li>)}</ul></div>}
         </section>
 
         <section id="prices" className={styles.decision}>

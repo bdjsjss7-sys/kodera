@@ -26,3 +26,9 @@
 .range-manuals{padding-block:42px}.range-manuals .manual-directory{margin-top:22px}.range-manuals>p{line-height:1.65}.range-manuals>p>a{color:#914306;font-weight:700}
 
 .gas-range-hero{background:radial-gradient(ellipse at 90% 30%,#443022,#121212 65%)}.gas-range-hero .gas-hero-note{font-size:13px;color:#e8c9ab;margin-top:20px}.gas-range-page #brands .oven-brand-grid{grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:900px){.gas-range-page #brands .oven-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:500px){.gas-range-page #brands .oven-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.gas-range-hero > .oven-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: 12px clamp(18px, 4vw, 48px); }
+.gas-range-hero > .oven-wrap > .crumbs { grid-column: 1 / -1; }
+.gas-range-photo { position: relative; min-width: 0; aspect-ratio: 1.65; overflow: hidden; border-radius: 9px; background: #222; }
+.gas-range-photo img { object-fit: cover; }
+@media (max-width: 760px) { .gas-range-hero > .oven-wrap { grid-template-columns: minmax(0, 1fr); } }
