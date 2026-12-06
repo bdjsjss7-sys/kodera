@@ -6,6 +6,8 @@ import {
   MapPin, Menu, Phone, SearchCheck,
 } from "lucide-react";
 import { phone, phoneDisplay, applianceTypes, cities } from "@/lib/catalog";
+import { ManualDirectory } from "@/components/ManualDirectory";
+import { homepageBrands, homepageFaults, homepagePrices } from "./home-content";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 
 const navigation = [
   ["#services", "Услуги"],
-  ["#how", "Как это работает"],
+  ["#prices", "Цены"],
   ["#resources", "Справочники"],
 ] as const;
 
@@ -33,11 +35,6 @@ const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>>
   "remont-pylesosov": "/codera-vacuum-hero.webp",
 };
 
-const brands = [
-  ["Bosch", "bosch"], ["Siemens", "siemens"], ["Electrolux", "electrolux"],
-  ["Miele", "miele"], ["De’Longhi", "delonghi"], ["Philips", "philips"],
-] as const;
-
 const principles = [
   [MapPin, "Выезд на дом", "Укажите адрес и тип прибора, чтобы уточнить возможность выезда."],
   [SearchCheck, "Диагностика по модели", "Модель, симптом и код ошибки помогают понять, с чего начать."],
@@ -54,6 +51,8 @@ const resources = [
   [SearchCheck, "Справочники неисправностей", "Значения кодов ошибок и безопасные проверки.", [
     ["/spravochnik/kofemashiny/", "Кофемашины"],
     ["/spravochnik/posudomoechnye-mashiny/", "Посудомоечные машины"],
+    ["/spravochnik/roboty-pylesosy/", "Роботы-пылесосы"],
+    ["/spravochnik/kuhonnye-vytyazhki/", "Вытяжки"],
   ]],
   [BookOpen, "Библиотека инструкций", "Документы по эксплуатации и уходу за техникой.", [
     ["/instrukcii/", "Найти инструкцию"],
@@ -61,6 +60,13 @@ const resources = [
   [FileText, "Полезные материалы", "Советы по эксплуатации, уходу и выбору техники.", [
     ["/poleznoe/", "Читать материалы"],
   ]],
+] as const;
+
+const faq = [
+  ["Сколько стоит ремонт?", "В разделе стоимости — примеры работ из прайсов Codera. Итог зависит от модели, состояния прибора, объёма работ и необходимых деталей."],
+  ["Что сообщить при обращении?", "Назовите город, тип техники, марку и модель. Опишите, когда возникла неисправность, и сообщите код ошибки, если он отображается."],
+  ["Где посмотреть гарантию?", "Условия зависят от категории и выполненных работ. Они указаны на страницах соответствующих услуг. Подтвердите их при согласовании ремонта."],
+  ["Можно ли обратиться по газовой плите?", "По газовым и комбинированным плитам уточняются условия диагностики. Работы с газовой частью выполняет уполномоченная организация."],
 ] as const;
 
 const telephone = `tel:${phone}`;
@@ -98,17 +104,25 @@ export default function Home() {
           <div className={`${styles.shell} ${styles.heroInner}`}>
             <div className={styles.heroCopy}>
               <a className={styles.location} href="#cities"><MapPin size={15} aria-hidden="true" /> Выездной сервис в Гродно</a>
-              <h1 id="home-title">Ремонт<br />бытовой техники<br /><em>на дому.</em></h1>
-              <p>От кофемашин до кухонных вытяжек. Выберите свою технику или обсудите поломку с мастером.</p>
+              <h1 id="home-title">Ремонт бытовой техники <em>на дому</em></h1>
+              <p>Опишите поломку мастеру или найдите свою технику в каталоге. Объём работ и стоимость согласуем до ремонта.</p>
               <div className={styles.heroActions}>
                 <a className={styles.primary} href={telephone}>Позвонить мастеру <Phone size={17} aria-hidden="true" /></a>
                 <a className={styles.secondary} href="#services">Выбрать технику <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className={styles.heroMedia}>
-              <Image src="/codera-range-hero.webp" alt="Встраиваемая духовка и варочная панель в домашней кухне" fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 94vw, (max-width: 1500px) 51vw, 780px" />
-            </div>
+            <figure className={styles.heroMedia} aria-label="Стиральная машина, кофемашина и робот-пылесос">
+              <div><Image src="/codera-washer-hero.webp" alt="" fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 60vw, 31vw" /></div>
+              <div><Image src="/coffee-hero-hq.webp" alt="" fill loading="eager" sizes="(max-width: 720px) 35vw, 18vw" /></div>
+              <div><Image src="/codera-robot-hero.webp" alt="" fill loading="eager" sizes="(max-width: 720px) 35vw, 18vw" /></div>
+            </figure>
           </div>
+        </section>
+
+        <section className={styles.advantages} aria-label="Преимущества сервиса">
+          <ul className={`${styles.shell} ${styles.principles}`}>
+            {principles.map(([Icon, title, copy]) => <li key={title}><Icon size={22} aria-hidden="true" /><div><h3>{title}</h3><p>{copy}</p></div></li>)}
+          </ul>
         </section>
 
         <section id="services" className={`${styles.shell} ${styles.section}`}>
@@ -128,12 +142,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.advantages} aria-labelledby="advantages-title">
-          <div className={styles.shell}>
-            <h2 id="advantages-title">Как устроен сервис</h2>
-            <ul className={styles.principles}>
-              {principles.map(([Icon, title, copy]) => <li key={title}><Icon size={24} aria-hidden="true" /><div><h3>{title}</h3><p>{copy}</p></div></li>)}
-            </ul>
+        <section id="prices" className={styles.decision}>
+          <div className={`${styles.shell} ${styles.section} ${styles.decisionGrid}`}>
+            <div>
+              <h2>Распространённые неисправности</h2>
+              <ul className={styles.dataList}>{homepageFaults.map(([fault, category, href]) => (
+                <li key={href}><Link href={href}><span><small>{category}</small>{fault}</span><ArrowUpRight size={17} aria-hidden="true" /></Link></li>
+              ))}</ul>
+            </div>
+            <div>
+              <h2>Примеры стоимости работ</h2>
+              <p>Ориентиры из прайсов Codera. Комплектующие и окончательную смету согласуем отдельно.</p>
+              <ul className={styles.dataList}>{homepagePrices.map(({ category, name, price, href }) => (
+                <li key={href}><Link href={href}><span><small>{category}</small>{name}</span><strong>от {price} BYN</strong></Link></li>
+              ))}</ul>
+            </div>
           </div>
         </section>
 
@@ -145,7 +168,14 @@ export default function Home() {
         <section className={styles.brandSection} aria-labelledby="brands-title">
           <div className={`${styles.shell} ${styles.section}`}>
             <header className={styles.sectionHeading}><h2 id="brands-title">Популярные марки</h2><p>Поддержку конкретной модели уточняйте в нужной категории техники.</p></header>
-            <ul className={styles.brandGrid}>{brands.map(([name, asset]) => <li key={asset}><Image src={`/brands/${asset}.svg`} alt={name} width={120} height={44} unoptimized /></li>)}</ul>
+            <ul className={styles.brandGrid}>{homepageBrands.slice(0, 12).map(({ name, asset, surface }) => (
+              <li key={asset} className={surface === "dark" ? styles.brandDark : surface === "mid" ? styles.brandMid : undefined}><Image src={asset} alt={name} width={120} height={44} unoptimized /></li>
+            ))}</ul>
+            <details className={styles.allBrands}><summary>Все марки с логотипами ({homepageBrands.length})</summary>
+              <ul className={styles.brandGrid}>{homepageBrands.slice(12).map(({ name, asset, surface }) => (
+                <li key={asset} className={surface === "dark" ? styles.brandDark : surface === "mid" ? styles.brandMid : undefined}><Image src={asset} alt={name} width={120} height={44} unoptimized /></li>
+              ))}</ul>
+            </details>
           </div>
         </section>
 
@@ -168,6 +198,18 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="models" className={`${styles.shell} ${styles.section} ${styles.modelSearch}`}>
+          <header className={styles.sectionHeading}><h2>Поиск модели</h2><p>Введите обозначение с шильдика прибора. Результаты ведут в существующую библиотеку моделей и инструкций.</p></header>
+          <ManualDirectory compact />
+        </section>
+
+        <section id="conditions" className={styles.conditions}>
+          <div className={`${styles.shell} ${styles.section} ${styles.decisionGrid}`}>
+            <div><h2>Гарантийные условия</h2><p>Условия зависят от техники и выполненных работ. Уточните их при согласовании ремонта. Для кофемашин условия описаны на странице услуги.</p><Link className={styles.guaranteeLink} href="/grodno/remont-kofemashin/#warranty">Условия для кофемашин <ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+            <div><h2>Частые вопросы</h2><div className={styles.faq}>{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div>
+          </div>
+        </section>
+
         <section className={styles.contact}>
           <div className={styles.shell}><div><h2>Нужен мастер?</h2><p>Подготовьте модель прибора и кратко опишите неисправность.</p></div><a href={telephone}><Phone size={21} aria-hidden="true" />{phoneDisplay}</a></div>
         </section>
@@ -176,7 +218,9 @@ export default function Home() {
       <footer className={styles.footer}><div className={styles.shell}>
         <div><Link href="/" aria-label="Codera — главная"><Image src="/brand/codera-horizontal-dark.svg" width={265} height={76} alt="" unoptimized /></Link><p>Выездной ремонт бытовой техники в Гродно.</p></div>
         <nav aria-label="Навигация в подвале">
-          <a href="#services">Услуги</a><a href="#cities">Города</a><a href="#resources">Справочники</a><Link href="/instrukcii/">Инструкции</Link>
+          <a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#cities">Города</a>
+          <a href="#resources">Справочники</a><Link href="/instrukcii/">Инструкции</Link>
+          <a href="#models">Поиск модели</a><a href="#conditions">Гарантия и вопросы</a>
         </nav>
         <a className={styles.footerPhone} href={telephone}>{phoneDisplay}</a>
       </div></footer>

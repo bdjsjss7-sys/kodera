@@ -58,15 +58,21 @@ export async function inspectLayout(page) {
 
 export async function inspectImages(page, { scrollToLazyImages = false } = {}) {
   const sample = () => page.locator("main img").evaluateAll(async (images, scrollToLazyImages) => {
+    const visible = images.filter(image => {
+      if (!image.getClientRects().length) return false;
+      if (!scrollToLazyImages) return true;
+      const closed = image.closest("details:not([open])");
+      return !closed || closed.querySelector(":scope > summary")?.contains(image);
+    });
     if (scrollToLazyImages) {
       const position = window.scrollY;
-      for (const image of images.filter(image => image.loading === "lazy" && image.getClientRects().length)) {
+      for (const image of visible.filter(image => image.loading === "lazy")) {
         image.scrollIntoView({ block: "nearest", behavior: "instant" });
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       }
       window.scrollTo({ top: position, behavior: "instant" });
     }
-    return Promise.all(images.filter(image => image.getClientRects().length).map(async image => {
+    return Promise.all(visible.map(async image => {
       if (!scrollToLazyImages) image.loading = "eager";
       let decoded = true;
       let timeout;
