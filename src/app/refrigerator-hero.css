@@ -1,35 +1,3 @@
-/* Keep the coffee service composition and replace only the appliance photograph. */
-.coffee-page.refrigerator-page .hero {
-  background-image:
-    linear-gradient(90deg, #0a0908 0%, rgba(10,9,8,.97) 15%, rgba(10,9,8,.82) 29%, rgba(10,9,8,.20) 51%, rgba(10,9,8,.03) 73%, rgba(10,9,8,.53) 100%),
-    linear-gradient(0deg, #0a0908 0%, transparent 17%, transparent 84%, rgba(10,9,8,.35) 100%),
-    url("/refrigerators/hero.webp") !important;
-  background-size: cover, cover, auto 86% !important;
-  background-position: center, center, 63% top !important;
-}
-
-@media (max-width: 1150px) {
-  .coffee-page.refrigerator-page .hero {
-    background-image:
-      linear-gradient(90deg, rgba(10,9,8,.97) 16%, rgba(10,9,8,.68) 47%, rgba(10,9,8,.20) 75%, rgba(10,9,8,.52)),
-      linear-gradient(0deg, #0a0908 31%, transparent 57%),
-      url("/refrigerators/hero.webp") !important;
-    background-size: cover, cover, auto 66% !important;
-    background-position: center, center, calc(50% + 17vw) top !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .coffee-page.refrigerator-page .hero {
-    background-image:
-      linear-gradient(90deg, rgba(10,9,8,.96), rgba(10,9,8,.47)),
-      linear-gradient(0deg, #0a0908 44%, transparent 76%),
-      url("/refrigerators/hero-mobile.webp") !important;
-    background-size: cover, cover, auto 49% !important;
-    background-position: center, center, 74% top !important;
-  }
-}
-
 /* Longer service links need the shared compact menu through this range. */
 @media (1150px < width <= 1270px) {
   .coffee-page.refrigerator-page .top-inner nav {
@@ -90,4 +58,28 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
   text-align: center;
+}
+
+.coffee-page.refrigerator-page main #types .fr-type-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.coffee-page.refrigerator-page main #types .fr-type-cards img { aspect-ratio: 1.22; object-position: center 54%; }
+.coffee-page.refrigerator-page main #types .fr-type-cards .fr-card { padding: clamp(8px, 1.2vw, 15px); }
+.coffee-page.refrigerator-page main #types .fr-card h3 a:hover,
+.coffee-page.refrigerator-page main #articles .fr-card h3 a:hover { color: #a24500; text-decoration: underline; }
+.coffee-page.refrigerator-page main #types .fr-system-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.coffee-page.refrigerator-page main #types .fr-system-cards .fr-card { background: #e9edf0; border-color: #d7dce0; }
+.coffee-page.refrigerator-page main #types .fr-system-cards img { aspect-ratio: 2; object-position: center 44%; }
+.coffee-page.refrigerator-page main #works .fr-media > img,
+.coffee-page.refrigerator-page main #care .fr-media > img { width: 100%; max-width: none; aspect-ratio: 1.28; object-fit: cover; object-position: center 44%; }
+.coffee-page.refrigerator-page main #works .fr-media .fr-cards { align-content: start; }
+
+@media (max-width: 525px) {
+  .coffee-page.refrigerator-page main #types .fr-type-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .coffee-page.refrigerator-page main #types .fr-type-cards h3,
+  .coffee-page.refrigerator-page main #types .fr-system-cards h3 { font-size: .99rem; }
+  .coffee-page.refrigerator-page main #types .fr-type-cards p,
+  .coffee-page.refrigerator-page main #types .fr-system-cards p { font-size: .84rem; line-height: 1.42; }
+  .coffee-page.refrigerator-page main #types .fr-system-cards .fr-card { padding: 8px; }
 }

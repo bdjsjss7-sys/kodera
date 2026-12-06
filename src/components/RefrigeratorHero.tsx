@@ -1,6 +1,7 @@
 import { CoderaWordmark } from "@/components/CoderaWordmark";
+import { ApplianceServiceHero } from "@/components/ApplianceServiceHero";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, ClipboardCheck, Home, MapPin, Phone, Refrigerator, ShieldCheck, Wrench } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
 import "../app/refrigerator-hero.css";
 
@@ -37,56 +38,14 @@ export function RefrigeratorHeader() {
   );
 }
 
-const proof = [
-  { icon: ShieldCheck, label: "Согласование стоимости", detail: "До начала работ" },
-  { icon: Home, label: "Выезд по Гродно", detail: "Возможность уточним по телефону" },
-  { icon: Wrench, label: "Диагностика по симптомам", detail: "Уточним модель и тип техники" },
-  { icon: ClipboardCheck, label: "Порядок обслуживания", detail: "Объясним следующие шаги" },
-];
-
 export function RefrigeratorHero() {
-  return (
-    <section className="hero">
-      <div className="container">
-        <div className="crumbs">
-          <Link href="/">Главная</Link><ChevronRight size={13} aria-hidden /><span>Гродно</span><ChevronRight size={13} aria-hidden /><span>Ремонт холодильников</span>
-        </div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow coffee-label"><Refrigerator size={16} aria-hidden />Выездной ремонт холодильников</span>
-            <h1>Ремонт<br />холодильников <em>в Гродно</em></h1>
-            <p className="hero-lead">Холодильник плохо охлаждает, шумит или под ним скапливается вода? Уточним модель и симптомы, согласуем возможность выезда и объясним порядок ремонта.</p>
-            <div className="hero-benefits">
-              <span><Home size={20} aria-hidden />Выезд по Гродно</span>
-              <span><ShieldCheck size={20} aria-hidden />Согласование работ</span>
-            </div>
-            <div className="hero-actions">
-              <a className="btn primary" href={phoneLink}><Phone size={18} aria-hidden />Связаться с мастером<ArrowRight size={17} aria-hidden /></a>
-              <a className="btn outline" href="#problems">Выбрать неисправность</a>
-            </div>
-            <div className="hero-note hero-microtrust"><Check size={15} aria-hidden />Подготовьте точный индекс модели, если он доступен</div>
-          </div>
-          <aside className="hero-contact" aria-label="Связаться с сервисом">
-            <div className="form-label"><span className="accent-icon"><Phone size={19} aria-hidden /></span><div><h2>Нужен мастер?</h2><p>Опишите проблему по телефону</p></div></div>
-            <a className="contact-number" href={phoneLink}><Phone size={18} aria-hidden />{phoneDisplay}</a>
-            <div className="hero-contact-separator" />
-            <div className="hero-contact-steps">
-              <div><Check size={16} aria-hidden />Уточним модель и неисправность</div>
-              <div><Check size={16} aria-hidden />Согласуем возможность выезда</div>
-              <div><Check size={16} aria-hidden />Объясним условия ремонта</div>
-            </div>
-            <a className="btn primary full" href={phoneLink}><Phone size={17} aria-hidden />Позвонить<ArrowRight size={16} aria-hidden /></a>
-            <small><ShieldCheck size={14} aria-hidden />Стоимость согласуется до начала работ</small>
-          </aside>
-        </div>
-        <div className="hero-proofbar">
-          {proof.map(({ icon: Icon, label, detail }) => (
-            <div key={label}><span className="proof-icon"><Icon size={23} aria-hidden /></span><span><strong>{label}</strong><small>{detail}</small></span></div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <ApplianceServiceHero
+    noun="холодильников"
+    description="Холодильник плохо охлаждает, шумит или под ним скапливается вода? Уточним модель и симптомы, согласуем возможность выезда и объясним порядок ремонта."
+    note="Подготовьте точный индекс модели, если он доступен."
+    image="/refrigerators/hero.webp"
+    mobileImage="/refrigerators/hero-mobile.webp"
+  />;
 }
 
 const localLogos: Readonly<Record<string, string>> = {

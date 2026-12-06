@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ClipboardList, MapPin, Menu, SearchCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ClipboardList, MapPin, Menu, Phone, SearchCheck } from "lucide-react";
 import { CoderaWordmark } from "@/components/CoderaWordmark";
 import { LocalBrandLogo } from "@/components/LocalBrandLogo";
 import { RemainingEstimate, RemainingModels } from "@/components/RemainingTools";
 import { phone, phoneDisplay } from "@/lib/catalog";
 import { servicePath } from "@/lib/service-registry";
 import { absoluteUrl, serializeJsonLd, socialMetadata } from "@/lib/seo";
+import { findBrandLogo } from "@/lib/brand-library";
 import { remainingLibraryPaths, type RemainingSection } from "@/lib/remaining-types";
 import styles from "./remaining-service.module.css";
 
@@ -58,52 +59,174 @@ function Contact({ label }: { label: string }) {
   </div></section>;
 }
 
-export function RemainingService({section}: {section: RemainingSection}) {
-  const brands = [...new Set(section.models.map(model => model.brand))].sort();
-  return <div className={styles.page}><Header /><main>
-    <section className={styles.hero}><div className={styles.wrap}>
-      <div><Crumbs section={section} /><p className={styles.location}><MapPin size={16} aria-hidden="true" /> Гродно · справочный раздел</p>
-        <h1>{section.title} <em>в Гродно</em></h1><p>{section.intro}</p>
-        <div className={styles.actions}><a className={styles.primary} href="#contacts">Уточнить условия</a><a className={styles.outline} href="#diagnostics">Выбрать симптом <ArrowDown size={16} aria-hidden="true" /></a></div>
+type VisualContext = { section: RemainingSection; art: "steam" | "air" | "water" };
+
+function EquipmentPhoto({ art, image, className }: { art: VisualContext["art"]; image: number; className?: string }) {
+  return <div className={`${styles.equipmentPhoto} ${className ?? ""}`}>
+    <Image src={`/service-editorial/${art}-${image}.webp`} alt="" fill sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 410px" />
+  </div>;
+}
+
+function ServiceFrame({ section, art, children }: VisualContext & { children: React.ReactNode }) {
+  return <div className={styles.page} data-equipment={art}><Header /><main>
+    <section className={`${styles.hero} ${styles[art]}`}>
+      <Image src={`/service-editorial/${art}-hero.webp`} alt="" fill fetchPriority="high" loading="eager" sizes="100vw" />
+      <div className={styles.wrap}>
+        <Crumbs section={section} />
+        <p className={styles.location}><MapPin size={16} aria-hidden="true" /> Гродно · справочный раздел</p>
+        <h1>{section.title} <em>в Гродно</em></h1>
+        <p>{section.intro}</p>
+        <div className={styles.actions}>
+          <a className={styles.primary} href={`tel:${phone}`}><Phone size={18} aria-hidden="true" /> Уточнить условия</a>
+          <a className={styles.outline} href="#diagnostics">Выбрать симптом <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
       </div>
-      <div className={styles.photo}><Image src={hero(section)} alt={section.label} fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 94vw, 40vw" /></div>
-    </div></section>
+    </section>
     <div className={styles.features}><ul className={styles.wrap}>
       <li><MapPin size={20} aria-hidden="true" /> Возможность выезда по адресу уточняется</li>
       <li><SearchCheck size={20} aria-hidden="true" /> Диагностика по точной модели и симптомам</li>
       <li><ClipboardList size={20} aria-hidden="true" /> Согласование работ и цены в BYN</li>
     </ul></div>
-    <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="types-heading"><h2 id="types-heading">Типы техники</h2>
-      <ul className={styles.cards}>{section.types.map(([id, title, copy]) => <li key={id}><h3>{title}</h3><p>{copy}</p></li>)}</ul>
-      <h2>Производители в каталоге</h2><ul className={styles.brands}>{brands.map(name => <li key={name}><LocalBrandLogo name={name} /></li>)}</ul>
-    </section>
-    <section className={styles.band} id="diagnostics"><div className={`${styles.wrap} ${styles.section}`}>
-      <h2>Распространённые неисправности</h2><p className={styles.notice}>{section.safety}</p>
-      <ul className={styles.faults}>{section.faults.map(item => <li key={item.id}><Link href={`${section.guide}#${item.id}`}>{item.title}<ArrowUpRight size={17} aria-hidden="true" /></Link></li>)}</ul>
-      <Link href={section.guide}>Все материалы диагностики <ArrowUpRight size={17} aria-hidden="true" /></Link>
-    </div></section>
-    <section className={`${styles.wrap} ${styles.section}`} id="models"><h2>Каталог моделей</h2>
-      <p>Подборка обозначений из каталогов и технических источников. Совместимость деталей и доступность обслуживания уточняются по полной маркировке.</p>
-      <RemainingModels models={section.models} types={section.types} />
-    </section>
-    <section className={styles.band} id="prices"><div className={`${styles.wrap} ${styles.section}`}>
-      <h2>Диагностика, работы и стоимость</h2>
-      <p>Стоимость в BYN, комплектующие и условия выезда согласуются после уточнения модели и результатов диагностики.</p>
-      <ul className={styles.cards}>{section.works.map(([title, detail]) => <li key={title}><h3>{title}</h3><p>{detail}</p></li>)}</ul>
-      <RemainingEstimate faults={section.faults} guide={section.guide} types={section.types} />
-    </div></section>
-    <section className={`${styles.wrap} ${styles.section}`} id="manuals"><h2>Инструкции</h2>
-      <p>В библиотеке собраны подтверждённые руководства и источники для поиска документации по маркировке.</p>
-      <Link href={remainingLibraryPaths[section.slug]}>Открыть библиотеку для этой техники</Link>
-      <h2>Полезные материалы</h2><div className={styles.cards}>{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
-    </section>
-    <section className={styles.band}><div className={`${styles.wrap} ${styles.section}`}><h2>Как согласовывается ремонт</h2>
-      <ol className={styles.steps}><li>Подготовьте модель и описание симптома.</li><li>Согласуйте формат диагностики и доступ к прибору.</li><li>Уточните стоимость, детали и гарантию на согласованные работы.</li></ol>
-      <h2>Гарантийные условия</h2><p>Срок и объём гарантии зависят от вида работ и деталей. Условия уточняются при согласовании.</p>
-      <h2>Частые вопросы</h2><div className={styles.faq}>{section.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-    </div></section>
+    {children}
     <Contact label={section.label} />
   </main><footer className={styles.footer}><div className={styles.wrap}><Link href="/"><CoderaWordmark /></Link><Link href="/#services">Все направления</Link><Link href="/#resources">Справочные материалы</Link></div></footer></div>;
+}
+
+function ServiceBrands({ section }: {section: RemainingSection}) {
+  const brands = [...new Set(section.models.map(model => model.brand))].sort((a, b) => a.localeCompare(b, "ru"));
+  const withLogos = brands.filter(brand => findBrandLogo(brand));
+  const other = brands.filter(brand => !findBrandLogo(brand));
+  return <section className={styles.brandBand}><div className={`${styles.wrap} ${styles.section}`}>
+    <div className={styles.sectionHeader}>
+      <h2>Производители в каталоге</h2><p>{brands.length} марок · подбирайте технику по полной маркировке</p>
+    </div>
+    {!!withLogos.length && <ul className={styles.brands}>{withLogos.map(name => <li key={name}><LocalBrandLogo name={name} /></li>)}</ul>}
+    {!!other.length && <details className={styles.otherBrands}>
+      <summary>Другие производители в каталоге · {other.length}</summary>
+      <ul>{other.map(name => <li key={name}>{name}</li>)}</ul>
+    </details>}
+  </div></section>;
+}
+
+type EquipmentType = RemainingSection["types"][number];
+
+function TypeCard({ type, art, image }: { type: EquipmentType; art: VisualContext["art"]; image?: number }) {
+  return <li className={styles.typeCard}>
+    {image && <EquipmentPhoto art={art} image={image} />}
+    <div><h3>{type[1]}</h3><p>{type[2]}</p></div>
+  </li>;
+}
+
+function Diagnostics({ section, art, image, title }: VisualContext & { image: number; title: string }) {
+  return <section className={styles.darkBand} id="diagnostics"><div className={`${styles.wrap} ${styles.section}`}>
+    <div className={styles.sectionHeader}><h2>{title}</h2><Link href={section.guide}>Все материалы диагностики <ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+    <div className={styles.diagnosticGrid}>
+      <EquipmentPhoto art={art} image={image} />
+      <ul>{section.faults.map(item => <li key={item.id}>
+        <Link href={`${section.guide}#${item.id}`}>{item.title}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+      </li>)}</ul>
+    </div>
+    <p className={styles.notice}>{section.safety}</p>
+  </div></section>;
+}
+
+function WorkList({ section, art, images }: VisualContext & { images: [number, number] }) {
+  return <section className={styles.workBand}><div className={`${styles.wrap} ${styles.section} ${styles.workLayout}`}>
+    <div><h2>Какие работы могут потребоваться</h2>
+      <dl className={styles.workList}>{section.works.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+    </div>
+    <div className={styles.workPhotos}>{images.map(image => <EquipmentPhoto key={image} art={art} image={image} />)}</div>
+  </div></section>;
+}
+
+function Estimate({ section }: { section: RemainingSection }) {
+  return <section className={styles.estimateBand} id="prices"><div className={`${styles.wrap} ${styles.section} ${styles.estimateLayout}`}>
+    <div><h2>Как уточнить стоимость</h2><p>Стоимость в BYN, комплектующие и условия выезда согласуются после уточнения модели и результатов диагностики.</p></div>
+    <RemainingEstimate faults={section.faults} guide={section.guide} types={section.types} />
+  </div></section>;
+}
+
+function Catalog({ section }: { section: RemainingSection }) {
+  return <section className={`${styles.wrap} ${styles.section}`} id="models">
+    <div className={styles.sectionHeader}><h2>Каталог моделей</h2><p>{section.models.length} обозначений из каталогов и технических источников.</p></div>
+    <RemainingModels models={section.models} types={section.types} />
+  </section>;
+}
+
+function ServiceEditorial({ section, art, image }: VisualContext & { image: number }) {
+  return <section className={styles.editorialBand} id="manuals"><div className={`${styles.wrap} ${styles.section}`}>
+    <div className={styles.editorialIntro}>
+      <EquipmentPhoto art={art} image={image} />
+      <div><h2>Инструкции и уход</h2><p>Подбирайте руководство по маркировке прибора. В библиотеке подтверждённые документы отделены от поисковых ссылок.</p>
+        <Link href={remainingLibraryPaths[section.slug]}>Открыть библиотеку <ArrowUpRight size={17} aria-hidden="true" /></Link>
+      </div>
+    </div>
+    <div className={styles.editorialArticles}>{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+  </div></section>;
+}
+
+function ServiceFAQ({ section }: { section: RemainingSection }) {
+  return <section className={styles.darkBand}><div className={`${styles.wrap} ${styles.section} ${styles.faqLayout}`}>
+    <div><h2>Как согласовывается ремонт</h2>
+      <ol className={styles.steps}><li>Подготовьте модель и описание симптома.</li><li>Согласуйте формат диагностики и доступ к прибору.</li><li>Уточните стоимость, детали и гарантию на согласованные работы.</li></ol>
+      <h3>Гарантийные условия</h3><p>Срок и объём гарантии зависят от вида работ и деталей. Условия уточняются при согласовании.</p>
+    </div>
+    <div><h2>Частые вопросы</h2><div className={styles.faq}>{section.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+  </div></section>;
+}
+
+export function SteamService({ section }: { section: RemainingSection }) {
+  const props = { section, art: "steam" as const };
+  const photos = [1, 3, 2, 4, 5];
+  return <ServiceFrame {...props}>
+    <ServiceBrands section={section} />
+    <section className={`${styles.wrap} ${styles.section}`}>
+      <h2>Паровые станции, утюги и гладильные системы</h2>
+      <ul className={`${styles.typeGrid} ${styles.steamTypes}`}>{section.types.map((type, i) => <TypeCard key={type[0]} type={type} art="steam" image={photos[i]} />)}</ul>
+    </section>
+    <Diagnostics {...props} image={7} title="Пар пропал, нагрев изменился или появилась течь?" />
+    <WorkList {...props} images={[6, 8]} />
+    <Estimate section={section} />
+    <Catalog section={section} />
+    <ServiceEditorial {...props} image={9} />
+    <ServiceFAQ section={section} />
+  </ServiceFrame>;
+}
+
+export function AirService({ section }: { section: RemainingSection }) {
+  const props = { section, art: "air" as const };
+  const photos: Record<string, number> = { wall: 1, portable: 3, multi: 2, outdoor: 6, other: 4 };
+  return <ServiceFrame {...props}>
+    <section className={`${styles.wrap} ${styles.section} ${styles.airTypes}`}>
+      <div><h2>Внутренний блок, наружный блок или моноблок?</h2><p>Выберите конструкцию прибора. Для сплит-систем подготовьте маркировку обоих блоков.</p></div>
+      <ul className={styles.typeGrid}>{section.types.map(type => <TypeCard key={type[0]} type={type} art="air" image={photos[type[0]]} />)}</ul>
+    </section>
+    <Diagnostics {...props} image={7} title="Диагностика по работе блоков и индикации" />
+    <ServiceBrands section={section} />
+    <Catalog section={section} />
+    <WorkList {...props} images={[5, 8]} />
+    <Estimate section={section} />
+    <ServiceEditorial {...props} image={9} />
+    <ServiceFAQ section={section} />
+  </ServiceFrame>;
+}
+
+export function WaterService({ section }: { section: RemainingSection }) {
+  const props = { section, art: "water" as const };
+  const photos = [1, 3, 4];
+  return <ServiceFrame {...props}>
+    <Diagnostics {...props} image={7} title="Вода не нагревается или прибор отключается?" />
+    <section className={`${styles.wrap} ${styles.section}`}>
+      <div className={styles.sectionHeader}><h2>Виды водонагревателей</h2><p>Полная маркировка помогает различить способ нагрева и исполнение прибора.</p></div>
+      <ul className={`${styles.typeGrid} ${styles.waterTypes}`}>{section.types.map((type, i) => <TypeCard key={type[0]} type={type} art="water" image={photos[i]} />)}</ul>
+    </section>
+    <WorkList {...props} images={[5, 6]} />
+    <Estimate section={section} />
+    <ServiceBrands section={section} />
+    <Catalog section={section} />
+    <ServiceEditorial {...props} image={9} />
+    <ServiceFAQ section={section} />
+  </ServiceFrame>;
 }
 
 export function RemainingGuide({section}: {section: RemainingSection}) {
