@@ -225,3 +225,5 @@
 .page :is(input, textarea, select, button):focus-visible { outline: 2px solid #ad4b00; outline-offset: 3px; }
 @media (max-width: 720px) { .contact > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .formFields { grid-template-columns: minmax(0, 1fr); } }
+.planned p { color: #535459; margin-bottom: 8px; }
+.planned a { display: inline-flex; gap: 5px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }

@@ -9,7 +9,8 @@ export const robotErrors=[
         "action": "Уберите внешние препятствия вокруг башни. Не вскрывайте лазерный модуль.",
         "diagnosis": "Проверяем вращение, питание и обмен с LDS.",
         "model": "Модели с соответствующей LDS-индикацией",
-        "source": "https://support.roborock.com/hc/en-us/articles/360035369092-What-should-I-do-when-error-1-occurs"
+        "source": "https://support.roborock.com/hc/en-us/articles/360035369092-What-should-I-do-when-error-1-occurs",
+        "id": "1"
       },
       {
         "code": "Error 2",
@@ -18,7 +19,8 @@ export const robotErrors=[
         "action": "Выключите робот и очистите доступные зазоры без усилия.",
         "diagnosis": "Проверка хода бампера и датчиков.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "2"
       },
       {
         "code": "Error 3",
@@ -27,7 +29,8 @@ export const robotErrors=[
         "action": "Перенесите робот на ровный пол.",
         "diagnosis": "Проверка подвески и датчиков положения.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "3"
       },
       {
         "code": "Error 4",
@@ -36,7 +39,8 @@ export const robotErrors=[
         "action": "Протрите доступные окна сухой мягкой салфеткой, перенесите робот на ровный пол.",
         "diagnosis": "Проверка оптики и цепей датчиков.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "4"
       },
       {
         "code": "Error 5",
@@ -45,7 +49,8 @@ export const robotErrors=[
         "action": "При выключенном роботе снимите и очистите щётку согласно инструкции.",
         "diagnosis": "Проверка вращения, редуктора и управляющей цепи.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "5"
       },
       {
         "code": "Error 6",
@@ -54,7 +59,8 @@ export const robotErrors=[
         "action": "Очистите съёмную щётку по инструкции.",
         "diagnosis": "Проверка двигателя и редуктора.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "6"
       },
       {
         "code": "Error 7",
@@ -63,7 +69,8 @@ export const robotErrors=[
         "action": "Выключите робот, осмотрите доступные колёса.",
         "diagnosis": "Проверка редуктора, двигателя и энкодера.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "7"
       },
       {
         "code": "Error 8",
@@ -72,7 +79,8 @@ export const robotErrors=[
         "action": "Освободите пространство и перенесите робот.",
         "diagnosis": "Проверка проходимости и датчиков при повторении.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "8"
       },
       {
         "code": "Error 9",
@@ -81,7 +89,8 @@ export const robotErrors=[
         "action": "Установите контейнер и фильтр по руководству.",
         "diagnosis": "Проверка датчика присутствия по конструкции.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "9"
       },
       {
         "code": "Error 12",
@@ -90,7 +99,8 @@ export const robotErrors=[
         "action": "Зарядите штатным устройством.",
         "diagnosis": "При повторении проверяем ёмкость и потребление.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "10"
       },
       {
         "code": "Error 13",
@@ -99,7 +109,8 @@ export const robotErrors=[
         "action": "Осмотрите доступные контакты, очистите сухой салфеткой согласно инструкции.",
         "diagnosis": "Проверка станции, контактов и цепи зарядки.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "11"
       },
       {
         "code": "Error 14",
@@ -108,7 +119,8 @@ export const robotErrors=[
         "action": "Не заряжайте повреждённую или вздутую батарею; обратитесь в сервис.",
         "diagnosis": "Проверка батареи и её управления.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "12"
       },
       {
         "code": "Error 16",
@@ -117,7 +129,8 @@ export const robotErrors=[
         "action": "Перенесите робот на ровный пол.",
         "diagnosis": "Проверка подвески и датчиков положения.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "13"
       },
       {
         "code": "Error 17",
@@ -126,7 +139,8 @@ export const robotErrors=[
         "action": "Очистите съёмную щётку по инструкции.",
         "diagnosis": "Проверка двигателя и редуктора.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "14"
       },
       {
         "code": "Error 18",
@@ -135,7 +149,8 @@ export const robotErrors=[
         "action": "Проверьте контейнер и фильтр по инструкции.",
         "diagnosis": "Проверка турбины и её управления.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "15"
       },
       {
         "code": "Error 21",
@@ -144,7 +159,8 @@ export const robotErrors=[
         "action": "Выключите робот и очистите доступные зазоры без усилия.",
         "diagnosis": "Проверка хода бампера и датчиков.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "16"
       },
       {
         "code": "Error 22",
@@ -153,7 +169,8 @@ export const robotErrors=[
         "action": "Освободите пространство вокруг базы, очистите доступные окна.",
         "diagnosis": "Проверка сигналов базы и робота.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "17"
       },
       {
         "code": "Error 23",
@@ -162,7 +179,8 @@ export const robotErrors=[
         "action": "Освободите пространство вокруг базы, очистите доступные окна.",
         "diagnosis": "Проверка сигналов базы и робота.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "18"
       },
       {
         "code": "Error 26",
@@ -171,7 +189,8 @@ export const robotErrors=[
         "action": "Очистите доступное окно по инструкции.",
         "diagnosis": "Проверка сигнала соответствующего датчика.",
         "model": "Roborock Q7",
-        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569"
+        "source": "https://support.roborock.com/hc/en-us/article_attachments/6681974092569",
+        "id": "19"
       },
       {
         "code": "Error 10",
@@ -180,7 +199,8 @@ export const robotErrors=[
         "action": "Очистите фильтр по руководству и полностью высушите перед установкой.",
         "diagnosis": "Проверка воздушного тракта и фильтра.",
         "model": "Модели из справочной статьи Roborock Error 10",
-        "source": "https://support.roborock.com/hc/en-us/articles/360035731571-What-should-I-do-when-error-10-occurs"
+        "source": "https://support.roborock.com/hc/en-us/articles/360035731571-What-should-I-do-when-error-10-occurs",
+        "id": "20"
       },
       {
         "code": "Error 42",
@@ -189,7 +209,8 @@ export const robotErrors=[
         "action": "Отключите станцию от сети и очистите доступный узел по инструкции.",
         "diagnosis": "Проверяем привод щётки и положение механизма.",
         "model": "S7 MaxV Ultra и совместимые станции с моющей щёткой",
-        "source": "https://support.roborock.com/hc/en-us/articles/6569168939033-What-should-I-do-if-the-robot-alerts-Error-42-Maintenance-brush-jammed"
+        "source": "https://support.roborock.com/hc/en-us/articles/6569168939033-What-should-I-do-if-the-robot-alerts-Error-42-Maintenance-brush-jammed",
+        "id": "21"
       }
     ]
   },
@@ -203,7 +224,8 @@ export const robotErrors=[
         "action": "Проверьте отсутствие внешнего препятствия.",
         "diagnosis": "Диагностика LDS и его питания.",
         "model": "Mi Robot Vacuum; не Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07725/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07725/",
+        "id": "1"
       },
       {
         "code": "Error 7",
@@ -212,7 +234,8 @@ export const robotErrors=[
         "action": "Уберите доступный мусор при выключенном роботе.",
         "diagnosis": "Проверка двигателя, редуктора и обратной связи.",
         "model": "Mi Robot Vacuum; не Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07725/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07725/",
+        "id": "2"
       },
       {
         "code": "Error 18",
@@ -221,7 +244,8 @@ export const robotErrors=[
         "action": "Проверьте контейнер и фильтр по инструкции.",
         "diagnosis": "Проверка турбины и цепи управления.",
         "model": "Mi Robot Vacuum; не Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07725/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07725/",
+        "id": "3"
       },
       {
         "code": "Error 01",
@@ -230,7 +254,8 @@ export const robotErrors=[
         "action": "Очистите доступную часть колеса.",
         "diagnosis": "Проверка двигателя и обратной связи.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "4"
       },
       {
         "code": "Error 09",
@@ -239,7 +264,8 @@ export const robotErrors=[
         "action": "Установите контейнер согласно инструкции.",
         "diagnosis": "Проверка датчика присутствия и его цепей.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "5"
       },
       {
         "code": "Error 1",
@@ -248,7 +274,8 @@ export const robotErrors=[
         "action": "Выключите робот и очистите доступные зазоры без усилия.",
         "diagnosis": "Проверка хода бампера и датчиков.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "6"
       },
       {
         "code": "Error 2",
@@ -257,7 +284,8 @@ export const robotErrors=[
         "action": "Перенесите робот на ровный пол.",
         "diagnosis": "Проверка подвески и датчиков положения.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "7"
       },
       {
         "code": "Error 3",
@@ -266,7 +294,8 @@ export const robotErrors=[
         "action": "Протрите доступные окна сухой мягкой салфеткой, перенесите робот на ровный пол.",
         "diagnosis": "Проверка оптики и цепей датчиков.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "8"
       },
       {
         "code": "Error 4",
@@ -275,7 +304,8 @@ export const robotErrors=[
         "action": "При выключенном роботе снимите и очистите щётку согласно инструкции.",
         "diagnosis": "Проверка вращения, редуктора и управляющей цепи.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "9"
       },
       {
         "code": "Error 5",
@@ -284,7 +314,8 @@ export const robotErrors=[
         "action": "Очистите съёмную щётку по инструкции.",
         "diagnosis": "Проверка двигателя и редуктора.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "10"
       },
       {
         "code": "Error 6",
@@ -293,7 +324,8 @@ export const robotErrors=[
         "action": "Выключите робот, осмотрите доступные колёса.",
         "diagnosis": "Проверка редуктора, двигателя и энкодера.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "11"
       },
       {
         "code": "Error 7",
@@ -302,7 +334,8 @@ export const robotErrors=[
         "action": "Освободите пространство и перенесите робот.",
         "diagnosis": "Проверка проходимости и датчиков при повторении.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "12"
       },
       {
         "code": "Error 8",
@@ -311,7 +344,8 @@ export const robotErrors=[
         "action": "Установите контейнер и фильтр по руководству.",
         "diagnosis": "Проверка датчика присутствия по конструкции.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "13"
       },
       {
         "code": "Error 9",
@@ -320,7 +354,8 @@ export const robotErrors=[
         "action": "Перенесите робот за пределы ограничения.",
         "diagnosis": "Проверка настроек карты и датчиков.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "14"
       },
       {
         "code": "Error 10",
@@ -329,7 +364,8 @@ export const robotErrors=[
         "action": "Осмотрите доступные контакты, очистите сухой салфеткой согласно инструкции.",
         "diagnosis": "Проверка станции, контактов и цепи зарядки.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "15"
       },
       {
         "code": "Error 11",
@@ -338,7 +374,8 @@ export const robotErrors=[
         "action": "Дождитесь нормальной температуры в пределах инструкции, не нагревайте батарею принудительно.",
         "diagnosis": "Проверка температурного контроля и состояния батареи.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "16"
       },
       {
         "code": "Error 12",
@@ -347,7 +384,8 @@ export const robotErrors=[
         "action": "Перенесите робот за пределы ограничения.",
         "diagnosis": "Проверка настроек карты и датчиков.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "17"
       },
       {
         "code": "Error 13",
@@ -356,7 +394,8 @@ export const robotErrors=[
         "action": "Очистите доступное окно по инструкции.",
         "diagnosis": "Проверка сигнала соответствующего датчика.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "18"
       },
       {
         "code": "Error 14",
@@ -365,7 +404,8 @@ export const robotErrors=[
         "action": "Запишите код и модель; используйте только штатный перезапуск.",
         "diagnosis": "Проверка питания, интерфейсов и управления.",
         "model": "Mi Robot Vacuum-Mop (не Essential и не LDS Mi Robot Vacuum)",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07588/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07588/",
+        "id": "19"
       },
       {
         "code": "Error 02",
@@ -374,7 +414,8 @@ export const robotErrors=[
         "action": "Очистите доступное колесо при выключенном роботе.",
         "diagnosis": "Проверка привода и обратной связи.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "20"
       },
       {
         "code": "Error 03",
@@ -383,7 +424,8 @@ export const robotErrors=[
         "action": "Очистите доступное окно датчика.",
         "diagnosis": "Проверка оптики.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "21"
       },
       {
         "code": "Error 04",
@@ -392,7 +434,8 @@ export const robotErrors=[
         "action": "Установите робот на штатную базу.",
         "diagnosis": "При повторении проверяем батарею.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "22"
       },
       {
         "code": "Error 05",
@@ -401,7 +444,8 @@ export const robotErrors=[
         "action": "Осмотрите доступные зазоры.",
         "diagnosis": "Проверка хода и датчиков.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "23"
       },
       {
         "code": "Error 06",
@@ -410,7 +454,8 @@ export const robotErrors=[
         "action": "Очистите съёмную щётку.",
         "diagnosis": "Проверка привода.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "24"
       },
       {
         "code": "Error 07",
@@ -419,7 +464,8 @@ export const robotErrors=[
         "action": "Очистите щётку.",
         "diagnosis": "Проверка привода.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "25"
       },
       {
         "code": "Error 08",
@@ -428,7 +474,8 @@ export const robotErrors=[
         "action": "Выполните штатный перезапуск; при повторении обратитесь в сервис.",
         "diagnosis": "Проверка турбины и управления.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "26"
       },
       {
         "code": "Error 10",
@@ -437,7 +484,8 @@ export const robotErrors=[
         "action": "Проверьте установку робота на станцию.",
         "diagnosis": "Проверка питания и зарядной цепи.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "27"
       },
       {
         "code": "Error 11",
@@ -446,7 +494,8 @@ export const robotErrors=[
         "action": "Заполните бак по инструкции.",
         "diagnosis": "При повторении проверяем контроль воды.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "28"
       },
       {
         "code": "Error 12",
@@ -455,7 +504,8 @@ export const robotErrors=[
         "action": "Поставьте на ровный пол.",
         "diagnosis": "Проверка подвески и датчиков.",
         "model": "Mi Robot Vacuum-Mop Essential",
-        "source": "https://www.mi.com/global/support/faq/details/KA-07589/"
+        "source": "https://www.mi.com/global/support/faq/details/KA-07589/",
+        "id": "29"
       }
     ]
   },
@@ -469,7 +519,8 @@ export const robotErrors=[
         "action": "Перенесите робот на ровный пол.",
         "diagnosis": "Проверка подвески и привода.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "1"
       },
       {
         "code": "Error 2",
@@ -478,7 +529,8 @@ export const robotErrors=[
         "action": "Очистите съёмные щётки.",
         "diagnosis": "Диагностика чистящего модуля.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "2"
       },
       {
         "code": "Error 6",
@@ -487,7 +539,8 @@ export const robotErrors=[
         "action": "Протрите датчики по инструкции, перенесите робот на ровный пол.",
         "diagnosis": "Проверка оптики и сигналов.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "3"
       },
       {
         "code": "Error 9",
@@ -496,7 +549,8 @@ export const robotErrors=[
         "action": "Проверьте свободный ход без усилия.",
         "diagnosis": "Проверка механизма и датчиков.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "4"
       },
       {
         "code": "Error 14",
@@ -505,7 +559,8 @@ export const robotErrors=[
         "action": "Установите контейнер правильно.",
         "diagnosis": "Проверка механизма распознавания.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "5"
       },
       {
         "code": "Error 26",
@@ -514,7 +569,8 @@ export const robotErrors=[
         "action": "Очистите контейнер и обслужите фильтр по инструкции.",
         "diagnosis": "Проверка воздушного тракта и чистящего модуля.",
         "model": "Roomba j и Combo 10 Max",
-        "source": "https://answers.irobot.com/en-GB/knowledge/31103"
+        "source": "https://answers.irobot.com/en-GB/knowledge/31103",
+        "id": "6"
       },
       {
         "code": "Charging Error 19",
@@ -523,7 +579,8 @@ export const robotErrors=[
         "action": "Осмотрите доступные контакты, очистите сухой салфеткой согласно инструкции.",
         "diagnosis": "Проверка станции, контактов и цепи зарядки.",
         "model": "Roomba, совместимые модели с указанным кодом зарядки",
-        "source": "https://answers.irobot.com/knowledge/19562"
+        "source": "https://answers.irobot.com/knowledge/19562",
+        "id": "7"
       },
       {
         "code": "Charging Error 119",
@@ -532,7 +589,8 @@ export const robotErrors=[
         "action": "Осмотрите доступные контакты, очистите сухой салфеткой согласно инструкции.",
         "diagnosis": "Проверка станции, контактов и цепи зарядки.",
         "model": "Roomba, совместимые модели с указанным кодом зарядки",
-        "source": "https://answers.irobot.com/knowledge/10619"
+        "source": "https://answers.irobot.com/knowledge/10619",
+        "id": "8"
       }
     ]
   },
@@ -546,7 +604,8 @@ export const robotErrors=[
         "action": "Проверьте доступную область башни без разборки.",
         "diagnosis": "Проверка питания, привода и связи.",
         "model": "Модели с сообщением LDS Abnormal",
-        "source": "https://dreametech.zendesk.com/hc/en-us/articles/56992461043609-Robot-Vacuum-and-Mop-LDS-Abnormal"
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/56992461043609-Robot-Vacuum-and-Mop-LDS-Abnormal",
+        "id": "1"
       },
       {
         "code": "Abnormal Washboard Water Level",
@@ -555,7 +614,8 @@ export const robotErrors=[
         "action": "Отключите станцию, проверьте посадку бака, уплотнение и съёмный поддон.",
         "diagnosis": "Проверяем откачку, герметичность и контроль уровня.",
         "model": "Роботы со станцией промывки, применимость по руководству",
-        "source": "https://dreametech.zendesk.com/hc/en-us/articles/55645216613401-Robot-Vacuum-and-Mop-Abnormal-Washboard-Water-Level"
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/55645216613401-Robot-Vacuum-and-Mop-Abnormal-Washboard-Water-Level",
+        "id": "2"
       },
       {
         "code": "Washboard Water Level Abnormal",
@@ -564,7 +624,8 @@ export const robotErrors=[
         "action": "Проверьте посадку и состояние доступного уплотнения по инструкции.",
         "diagnosis": "Проверяем герметичность тракта и откачку.",
         "model": "Aqua 10 Roller",
-        "source": "https://dreametech.zendesk.com/hc/en-us/articles/52091825769753-Aqua-10-Roller-Washboard-Water-Level-Abnormal"
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/52091825769753-Aqua-10-Roller-Washboard-Water-Level-Abnormal",
+        "id": "3"
       },
       {
         "code": "Please Add Detergent",
@@ -573,7 +634,8 @@ export const robotErrors=[
         "action": "Проверьте отсек и используйте только разрешённое производителем средство.",
         "diagnosis": "Проверка дозатора и его контроля.",
         "model": "Модели Dreame с автоматическим дозированием, сверить руководство",
-        "source": "https://dreametech.zendesk.com/hc/en-us/articles/58044750118297-Robot-Vacuum-APP-Prompts-Please-Add-Detergent"
+        "source": "https://dreametech.zendesk.com/hc/en-us/articles/58044750118297-Robot-Vacuum-APP-Prompts-Please-Add-Detergent",
+        "id": "4"
       }
     ]
   },
@@ -587,7 +649,8 @@ export const robotErrors=[
         "action": "Выключите робот, очистите доступные колёса.",
         "diagnosis": "Проверка привода.",
         "model": "DEEBOT N20e Plus",
-        "source": "https://help.ecovacs.com/ch-it/support/deebot-n20e-plus-white"
+        "source": "https://help.ecovacs.com/ch-it/support/deebot-n20e-plus-white",
+        "id": "1"
       },
       {
         "code": "LDS component error",
@@ -596,7 +659,8 @@ export const robotErrors=[
         "action": "Проверьте отсутствие внешних препятствий.",
         "diagnosis": "Диагностика LDS.",
         "model": "DEEBOT N20e Plus",
-        "source": "https://help.ecovacs.com/ch-it/support/deebot-n20e-plus-white"
+        "source": "https://help.ecovacs.com/ch-it/support/deebot-n20e-plus-white",
+        "id": "2"
       },
       {
         "code": "Water tank not installed or low water level",
@@ -605,7 +669,8 @@ export const robotErrors=[
         "action": "Проверьте уровень и установите бак по инструкции.",
         "diagnosis": "Проверяем контроль уровня и присутствия.",
         "model": "DEEBOT T80S OMNI",
-        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni",
+        "id": "3"
       },
       {
         "code": "Bumper is stuck",
@@ -614,7 +679,8 @@ export const robotErrors=[
         "action": "Выключите робот и осмотрите зазоры.",
         "diagnosis": "Проверяем ход и датчики.",
         "model": "DEEBOT T80S OMNI",
-        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni",
+        "id": "4"
       },
       {
         "code": "Dust Bag installation error",
@@ -623,7 +689,8 @@ export const robotErrors=[
         "action": "Установите совместимый мешок по инструкции.",
         "diagnosis": "Проверяем посадку и распознавание.",
         "model": "DEEBOT T80S OMNI",
-        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni"
+        "source": "https://help.ecovacs.com/us/support/deebot-t80s-omni",
+        "id": "5"
       },
       {
         "code": "Water Tray Not Installed",
@@ -632,7 +699,8 @@ export const robotErrors=[
         "action": "Установите поддон по руководству.",
         "diagnosis": "Проверяем датчик и соединения.",
         "model": "DEEBOT X9 PRO OMNI",
-        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni"
+        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni",
+        "id": "6"
       },
       {
         "code": "Clean Water Tank Anomaly",
@@ -641,7 +709,8 @@ export const robotErrors=[
         "action": "Проверьте бак по инструкции.",
         "diagnosis": "Проверяем подачу и контроль уровня.",
         "model": "DEEBOT X9 PRO OMNI",
-        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni"
+        "source": "https://help.ecovacs.com/fr/support/deebot-x9-pro-omni",
+        "id": "7"
       }
     ]
   },
@@ -655,7 +724,8 @@ export const robotErrors=[
         "action": "При выключенном роботе снимите и очистите щётку согласно инструкции.",
         "diagnosis": "Проверка вращения, редуктора и управляющей цепи.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "1"
       },
       {
         "code": "C02",
@@ -664,7 +734,8 @@ export const robotErrors=[
         "action": "Выключите робот, осмотрите доступные колёса.",
         "diagnosis": "Проверка редуктора, двигателя и энкодера.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "2"
       },
       {
         "code": "C03",
@@ -673,7 +744,8 @@ export const robotErrors=[
         "action": "Выключите робот, осмотрите доступные колёса.",
         "diagnosis": "Проверка редуктора, двигателя и энкодера.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "3"
       },
       {
         "code": "C05",
@@ -682,7 +754,8 @@ export const robotErrors=[
         "action": "Выключите робот и очистите доступные зазоры без усилия.",
         "diagnosis": "Проверка хода бампера и датчиков.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "4"
       },
       {
         "code": "C06",
@@ -691,7 +764,8 @@ export const robotErrors=[
         "action": "Очистите доступное окно по инструкции.",
         "diagnosis": "Проверка сигнала соответствующего датчика.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "5"
       },
       {
         "code": "C07",
@@ -700,7 +774,8 @@ export const robotErrors=[
         "action": "Протрите доступные окна сухой мягкой салфеткой, перенесите робот на ровный пол.",
         "diagnosis": "Проверка оптики и цепей датчиков.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "6"
       },
       {
         "code": "C11",
@@ -709,7 +784,8 @@ export const robotErrors=[
         "action": "Запишите код и модель; используйте только штатный перезапуск.",
         "diagnosis": "Проверка питания, интерфейсов и управления.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "7"
       },
       {
         "code": "C00 / !",
@@ -718,7 +794,8 @@ export const robotErrors=[
         "action": "Освободите пространство и перенесите робот.",
         "diagnosis": "Проверка проходимости и датчиков при повторении.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "8"
       },
       {
         "code": "No batt",
@@ -727,7 +804,8 @@ export const robotErrors=[
         "action": "Не заряжайте повреждённую или вздутую батарею; обратитесь в сервис.",
         "diagnosis": "Проверка батареи и её управления.",
         "model": "POWERbot, модели с C-индикацией",
-        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/"
+        "source": "https://www.samsung.com/latin_en/support/home-appliances/check-the-information-codes-on-my-powerbot/",
+        "id": "9"
       }
     ]
   },
@@ -741,7 +819,8 @@ export const robotErrors=[
         "action": "Выключите робот, проверьте доступный механизм колеса.",
         "diagnosis": "Проверяем привод и обратную связь.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "1"
       },
       {
         "code": "E12",
@@ -750,7 +829,8 @@ export const robotErrors=[
         "action": "Выключите робот, проверьте доступный механизм колеса.",
         "diagnosis": "Проверяем привод и обратную связь.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "2"
       },
       {
         "code": "E13",
@@ -759,7 +839,8 @@ export const robotErrors=[
         "action": "При выключенном приборе очистите доступную щётку.",
         "diagnosis": "Проверяем двигатель и редуктор.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "3"
       },
       {
         "code": "E14",
@@ -768,7 +849,8 @@ export const robotErrors=[
         "action": "При выключенном приборе очистите доступную щётку.",
         "diagnosis": "Проверяем двигатель и редуктор.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "4"
       },
       {
         "code": "E21",
@@ -777,7 +859,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол.",
         "diagnosis": "Проверяем подвеску и сигналы датчиков.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "5"
       },
       {
         "code": "E22",
@@ -786,7 +869,8 @@ export const robotErrors=[
         "action": "Очистите оптические окна мягкой сухой салфеткой и поставьте робот на ровный пол.",
         "diagnosis": "Проверяем оптику; защиту от падения не отключаем.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "6"
       },
       {
         "code": "E23",
@@ -795,7 +879,8 @@ export const robotErrors=[
         "action": "Осмотрите свободный ход бампера при выключенном роботе.",
         "diagnosis": "Проверяем датчики и механику.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "7"
       },
       {
         "code": "E31",
@@ -804,7 +889,8 @@ export const robotErrors=[
         "action": "Перенесите робот в свободную зону.",
         "diagnosis": "Проверяем проходимость и приводы.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "8"
       },
       {
         "code": "E32",
@@ -813,7 +899,8 @@ export const robotErrors=[
         "action": "Установите контейнер по руководству.",
         "diagnosis": "Проверяем посадку и распознавание.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "9"
       },
       {
         "code": "E33",
@@ -822,7 +909,8 @@ export const robotErrors=[
         "action": "Проверьте посадку бака по инструкции.",
         "diagnosis": "Проверяем датчики бака.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "10"
       },
       {
         "code": "E41",
@@ -831,7 +919,8 @@ export const robotErrors=[
         "action": "Выполните штатный перезапуск; повреждённую батарею не заряжайте.",
         "diagnosis": "Проверяем питание и состояние батареи.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "11"
       },
       {
         "code": "E42",
@@ -840,7 +929,8 @@ export const robotErrors=[
         "action": "Очистите доступные окна датчиков.",
         "diagnosis": "Проверяем оптическую систему.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "12"
       },
       {
         "code": "E43",
@@ -849,7 +939,8 @@ export const robotErrors=[
         "action": "Выполните штатный перезапуск на ровной поверхности.",
         "diagnosis": "Проверяем питание и обмен с датчиком.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "13"
       },
       {
         "code": "LO",
@@ -858,7 +949,8 @@ export const robotErrors=[
         "action": "Зарядите штатным устройством.",
         "diagnosis": "При повторении проверяем ёмкость и потребление.",
         "model": "V80",
-        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual"
+        "source": "https://manuals.plus/ilife/v80-robotic-vacuum-cleaner-manual",
+        "id": "14"
       }
     ]
   },
@@ -872,7 +964,8 @@ export const robotErrors=[
         "action": "Очистите контейнер и фильтр согласно инструкции.",
         "diagnosis": "Проверяем воздушный тракт и турбину.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "1"
       },
       {
         "code": "AUBN",
@@ -881,7 +974,8 @@ export const robotErrors=[
         "action": "Установите контейнер по руководству.",
         "diagnosis": "Проверяем посадку и распознавание.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "2"
       },
       {
         "code": "E1xx",
@@ -890,7 +984,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "3"
       },
       {
         "code": "E2xx",
@@ -899,7 +994,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "4"
       },
       {
         "code": "E3xx",
@@ -908,7 +1004,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "5"
       },
       {
         "code": "E4xx",
@@ -917,7 +1014,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "6"
       },
       {
         "code": "E5xx",
@@ -926,7 +1024,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "7"
       },
       {
         "code": "E6xx",
@@ -935,7 +1034,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "8"
       },
       {
         "code": "E7xx",
@@ -944,7 +1044,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "9"
       },
       {
         "code": "E8xx",
@@ -953,7 +1054,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "10"
       },
       {
         "code": "E9xx",
@@ -962,7 +1064,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "11"
       },
       {
         "code": "EAxx",
@@ -971,7 +1074,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "12"
       },
       {
         "code": "EBxx",
@@ -980,7 +1084,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "13"
       },
       {
         "code": "ECxx",
@@ -989,7 +1094,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "14"
       },
       {
         "code": "EDxx",
@@ -998,7 +1104,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "15"
       },
       {
         "code": "EExx",
@@ -1007,7 +1114,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "16"
       },
       {
         "code": "EFxx",
@@ -1016,7 +1124,8 @@ export const robotErrors=[
         "action": "Поставьте робот на ровный пол и проверьте ход бампера.",
         "diagnosis": "Проверяем указанные датчики и подвеску. Символ x обозначает переменную позицию кода.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "17"
       },
       {
         "code": "Exx1",
@@ -1025,7 +1134,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "18"
       },
       {
         "code": "Exx2",
@@ -1034,7 +1144,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "19"
       },
       {
         "code": "Exx3",
@@ -1043,7 +1154,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "20"
       },
       {
         "code": "Exx4",
@@ -1052,7 +1164,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "21"
       },
       {
         "code": "Exx5",
@@ -1061,7 +1174,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "22"
       },
       {
         "code": "Exx6",
@@ -1070,7 +1184,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "23"
       },
       {
         "code": "Exx7",
@@ -1079,7 +1194,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "24"
       },
       {
         "code": "Exx8",
@@ -1088,7 +1204,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "25"
       },
       {
         "code": "Exx9",
@@ -1097,7 +1214,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "26"
       },
       {
         "code": "ExxA",
@@ -1106,7 +1224,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "27"
       },
       {
         "code": "ExxB",
@@ -1115,7 +1234,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "28"
       },
       {
         "code": "ExxC",
@@ -1124,7 +1244,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "29"
       },
       {
         "code": "ExxD",
@@ -1133,7 +1254,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "30"
       },
       {
         "code": "ExxE",
@@ -1142,7 +1264,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "31"
       },
       {
         "code": "ExxF",
@@ -1151,7 +1274,8 @@ export const robotErrors=[
         "action": "Очистите соответствующие доступные окна; поставьте робот на ровную поверхность.",
         "diagnosis": "Проверяем оптику и сигналы. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "32"
       },
       {
         "code": "Ex1x",
@@ -1160,7 +1284,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "33"
       },
       {
         "code": "Ex2x",
@@ -1169,7 +1294,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "34"
       },
       {
         "code": "Ex3x",
@@ -1178,7 +1304,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "35"
       },
       {
         "code": "Ex4x",
@@ -1187,7 +1314,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "36"
       },
       {
         "code": "Ex5x",
@@ -1196,7 +1324,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "37"
       },
       {
         "code": "Ex6x",
@@ -1205,7 +1334,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "38"
       },
       {
         "code": "Ex7x",
@@ -1214,7 +1344,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "39"
       },
       {
         "code": "Ex8x",
@@ -1223,7 +1354,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "40"
       },
       {
         "code": "Ex9x",
@@ -1232,7 +1364,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "41"
       },
       {
         "code": "ExAx",
@@ -1241,7 +1374,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "42"
       },
       {
         "code": "ExBx",
@@ -1250,7 +1384,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "43"
       },
       {
         "code": "ExCx",
@@ -1259,7 +1394,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "44"
       },
       {
         "code": "ExDx",
@@ -1268,7 +1404,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "45"
       },
       {
         "code": "ExEx",
@@ -1277,7 +1414,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "46"
       },
       {
         "code": "ExFx",
@@ -1286,7 +1424,8 @@ export const robotErrors=[
         "action": "Очистите передние окна датчиков.",
         "diagnosis": "Проверяем сигналы указанных датчиков. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "47"
       },
       {
         "code": "L01x",
@@ -1295,7 +1434,8 @@ export const robotErrors=[
         "action": "Очистите контейнер и фильтр согласно инструкции.",
         "diagnosis": "Проверяем воздушный тракт и турбину.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "48"
       },
       {
         "code": "L0x1",
@@ -1304,7 +1444,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "49"
       },
       {
         "code": "L0x2",
@@ -1313,7 +1454,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "50"
       },
       {
         "code": "L0x3",
@@ -1322,7 +1464,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "51"
       },
       {
         "code": "L0x4",
@@ -1331,7 +1474,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "52"
       },
       {
         "code": "L0x5",
@@ -1340,7 +1484,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "53"
       },
       {
         "code": "L0x6",
@@ -1349,7 +1494,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "54"
       },
       {
         "code": "L0x7",
@@ -1358,7 +1504,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "55"
       },
       {
         "code": "L0x8",
@@ -1367,7 +1514,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "56"
       },
       {
         "code": "L0x9",
@@ -1376,7 +1524,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "57"
       },
       {
         "code": "L0xA",
@@ -1385,7 +1534,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "58"
       },
       {
         "code": "L0xB",
@@ -1394,7 +1544,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "59"
       },
       {
         "code": "L0xC",
@@ -1403,7 +1554,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "60"
       },
       {
         "code": "L0xD",
@@ -1412,7 +1564,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "61"
       },
       {
         "code": "L0xE",
@@ -1421,7 +1574,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "62"
       },
       {
         "code": "L0xF",
@@ -1430,7 +1584,8 @@ export const robotErrors=[
         "action": "Выключите прибор и очистите доступные механизмы.",
         "diagnosis": "Проверяем привод каждого указанного узла. x — переменная позиция.",
         "model": "PVCR 0920WV Rufer",
-        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf"
+        "source": "https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/iblock/ffe/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%A0%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81%20Polaris%20PVCR%200920WV%20Rufer.pdf",
+        "id": "63"
       }
     ]
   },
@@ -1444,7 +1599,8 @@ export const robotErrors=[
         "action": "Проверьте совместимость магнитной ленты и положение робота.",
         "diagnosis": "Проверяем распознавание ограничения.",
         "model": "L70 Hybrid",
-        "source": "https://service.eufy.com/article-description/What-should-I-do-if-my-RoboVac-L70-Hybrid-stops-with-Error-9"
+        "source": "https://service.eufy.com/article-description/What-should-I-do-if-my-RoboVac-L70-Hybrid-stops-with-Error-9",
+        "id": "1"
       }
     ]
   }
@@ -1501,7 +1657,8 @@ export const robotFaultGroups=[
         "Несовместимость батареи, разъём, защита или питание",
         "Сверяем характеристики и ревизию батареи."
       ]
-    ]
+    ],
+    "id": "1"
   },
   {
     "title": "Навигация и датчики",
@@ -1566,7 +1723,8 @@ export const robotFaultGroups=[
         "Боковой датчик, одометрия или механика",
         "Проверяем сигнал датчика стены и привод."
       ]
-    ]
+    ],
+    "id": "2"
   },
   {
     "title": "Колёса, щётки и всасывание",
@@ -1616,7 +1774,8 @@ export const robotFaultGroups=[
         "Износ редуктора, мотор или ограничение тока",
         "Проверяем механическую нагрузку и привод."
       ]
-    ]
+    ],
+    "id": "3"
   },
   {
     "title": "Влажная уборка и распознавание модулей",
@@ -1681,7 +1840,8 @@ export const robotFaultGroups=[
         "Несовместимость ревизии, соединения или датчики",
         "Сверяем артикул платы и сигналы распознавания."
       ]
-    ]
+    ],
+    "id": "4"
   },
   {
     "title": "Станции самоочистки",
@@ -1766,7 +1926,8 @@ export const robotFaultGroups=[
         "Ёмкость, дозатор, насос или настройки",
         "Проверяем предусмотренную моделью систему дозирования."
       ]
-    ]
+    ],
+    "id": "5"
   },
   {
     "title": "Электроника, приложение и последствия повреждений",
@@ -1826,6 +1987,7 @@ export const robotFaultGroups=[
         "Перегрев или повреждение электрических цепей",
         "Прекратите использование и зарядку; необходим осмотр."
       ]
-    ]
+    ],
+    "id": "6"
   }
 ];

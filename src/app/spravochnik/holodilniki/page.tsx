@@ -6,7 +6,7 @@ import { refrigeratorGuide, refrigeratorManuals, refrigeratorPath } from "@/lib/
 import { homeCrumb, refrigeratorCrumb, refrigeratorGuideCrumb, refrigeratorMetadata } from "@/lib/refrigerator-routes";
 
 const title = "Коды ошибок холодильников и морозильников";
-const description = "Поиск по коду, производителю и серии. Применимость, безопасные действия и источники для каждой расшифровки.";
+const description = "Поиск кодов холодильников и морозильников по производителю и серии. Значения ошибок, безопасные действия и ссылки на инструкции.";
 export const metadata = refrigeratorMetadata(title,description,refrigeratorGuide);
 
 export default function Page() {

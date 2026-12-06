@@ -353,7 +353,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     }
     await page.getByRole("link", { name: "Выбрать технику" }).click();
     assert.equal(new URL(page.url()).hash, "#services");
-    const service = page.locator("#services").getByRole("link", { name: "Кофемашины", exact: true });
+    const service = page.locator('#services a[href="/grodno/remont-kofemashin/"]');
     const destination = await service.getAttribute("href");
     assert.match(destination, /^\/grodno\/[^/]+\/$/);
     await service.click();

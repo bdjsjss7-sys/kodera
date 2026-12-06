@@ -6,7 +6,7 @@ import { microwaveGuide, microwaveManuals, microwavePath } from "@/lib/microwave
 import { homeCrumb, microwaveCrumb, microwaveGuideCrumb, microwaveMetadata } from "@/lib/microwave-routes";
 
 const title = "Коды ошибок микроволновых печей";
-const description = "Поиск по коду, производителю и серии. Применимость, безопасные действия и источники для каждой расшифровки.";
+const description = "Расшифровки кодов микроволновых печей с привязкой к модели. Безопасные действия снаружи прибора и ссылки на источники.";
 export const metadata = microwaveMetadata(title,description,microwaveGuide);
 
 export default function Page() {

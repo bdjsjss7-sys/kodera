@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl, serializeJsonLd, socialMetadata } from "@/lib/seo";
+import { previewServiceSlugs, publishedServiceSlugs, servicePath } from "@/lib/service-registry";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileText,
   MapPin, Menu, Phone, SearchCheck, Package,
@@ -12,7 +14,9 @@ import { CallPreparation, HomeBrands } from "./HomeControls";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  title: { absolute: "Ремонт бытовой техники на дому в Гродно | Codera" },
+  description: "Codera — выездной ремонт бытовой техники в Гродно. Выберите услугу, уточните стоимость в BYN или найдите инструкцию по модели.",
+  ...socialMetadata("/", "Ремонт бытовой техники на дому в Гродно | Codera", "Выездной сервис в Гродно, цены в BYN, диагностика и инструкции.", "/home/appliances.webp"),
   icons: { icon: "/brand/codera-icon.svg" },
 };
 
@@ -59,11 +63,14 @@ const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>>
 
 const serviceGroups = applianceTypes.reduce<{
   active: (typeof applianceTypes)[number][];
+  preview: (typeof applianceTypes)[number][];
   planned: (typeof applianceTypes)[number][];
 }>((groups, item) => {
-  groups[homepageBrandCategories.some(category => category.id === item[0]) ? "active" : "planned"].push(item);
+  const availability = publishedServiceSlugs.some(slug => slug === item[0]) ? "active"
+    : previewServiceSlugs.some(slug => slug === item[0]) ? "preview" : "planned";
+  groups[availability].push(item);
   return groups;
-}, { active: [], planned: [] });
+}, { active: [], preview: [], planned: [] });
 
 const principles = [
   [MapPin, "Выезд на дом", "Укажите адрес и тип прибора, чтобы уточнить возможность выезда."],
@@ -83,6 +90,8 @@ const resources = [
     ["/spravochnik/posudomoechnye-mashiny/", "Посудомоечные машины"],
     ["/spravochnik/roboty-pylesosy/", "Роботы-пылесосы"],
     ["/spravochnik/kuhonnye-vytyazhki/", "Вытяжки"],
+    ["/spravochnik/holodilniki/", "Холодильники"],
+    ["/spravochnik/mikrovolnovye-pechi/", "Микроволновые печи"],
   ]],
   [BookOpen, "Библиотека инструкций", "Документы по эксплуатации и уходу за техникой.", [
     ["/instrukcii/", "Найти инструкцию"],
@@ -114,6 +123,13 @@ const telephone = `tel:${phone}`;
 export default function Home() {
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Codera", url: absoluteUrl("/"), logo: absoluteUrl("/brand/codera-icon.svg"), telephone: phone },
+          { "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "Codera", url: absoluteUrl("/"), inLanguage: "ru-BY", publisher: { "@id": absoluteUrl("/#organization") } },
+        ],
+      }) }} />
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <Link className={styles.brand} href="/" aria-label="Codera — главная">
@@ -156,7 +172,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.advantages} aria-label="Преимущества сервиса">
+        <section className={styles.advantages} aria-labelledby="advantages-title">
+          <h2 className="sr-only" id="advantages-title">Преимущества сервиса</h2>
           <ul className={`${styles.shell} ${styles.principles}`}>
             {principles.map(([Icon, title, copy]) => <li key={title}><Icon size={22} aria-hidden="true" /><div><h3>{title}</h3><p>{copy}</p></div></li>)}
           </ul>
@@ -166,7 +183,7 @@ export default function Home() {
           <header className={styles.sectionHeading}><h2>Что нужно<br className={styles.desktopBreak} /> отремонтировать?</h2><p>Выберите вид техники, чтобы посмотреть условия ремонта, распространённые неисправности и способы связи.</p></header>
           <div className={styles.serviceGrid}>
             {serviceGroups.active.map(([slug, name]) => (
-              <Link className={styles.service} key={slug} href={`/grodno/${slug}/`}>
+              <Link className={styles.service} key={slug} href={servicePath(slug)}>
                 <div className={styles.servicePhoto}>
                   {serviceImages[slug] ? <Image src={serviceImages[slug]} alt="" fill sizes="(max-width: 620px) 45vw, (max-width: 920px) 29vw, (max-width: 1500px) 23vw, 330px" />
                     : <Package size={32} aria-hidden="true" />}
@@ -174,6 +191,10 @@ export default function Home() {
                 <span className={styles.serviceLabel}><span><strong>{name}</strong><small>{descriptions[slug]}</small></span><ArrowUpRight size={18} aria-hidden="true" /></span>
               </Link>
             ))}
+          </div>
+          <div className={styles.planned}><h3>Диагностика и справочные материалы</h3>
+            <p>Условия обслуживания этих направлений уточняйте отдельно.</p>
+            <ul>{serviceGroups.preview.map(([slug, name]) => <li key={slug}><Link href={servicePath(slug)}>{name} <ArrowUpRight size={14} aria-hidden="true" /></Link></li>)}</ul>
           </div>
           <div className={styles.planned}><h3>Готовятся к запуску</h3><ul>{serviceGroups.planned.map(([slug, name]) => <li key={slug}>{name}</li>)}</ul></div>
         </section>
@@ -246,7 +267,7 @@ export default function Home() {
         <section id="contact" className={styles.contact} aria-labelledby="contact-title">
           <div className={styles.shell}>
             <div><h2 id="contact-title">Свяжитесь с мастером</h2><p>Гродно. Уточните возможность выезда, условия диагностики и время обращения по телефону.</p><a href={telephone}><Phone size={20} aria-hidden="true" />{phoneDisplay}</a></div>
-            <CallPreparation categories={homepageBrandCategories} telephone={telephone} />
+            <CallPreparation categories={homepageBrandCategories.filter(category => publishedServiceSlugs.some(slug => slug === category.id))} telephone={telephone} />
           </div>
         </section>
       </main>

@@ -14,10 +14,10 @@ import { robotBrands } from "@/lib/robot-routes";
 import { vacuumBrands, vacuumPrices, vacuumEntries } from "@/lib/vacuum-data";
 import { washerErrors, washerPrices, washerFaults } from "@/lib/washer";
 
-const brandKey = (name: string) => {
-  const key = name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  return ({ "kärcher": "karcher" } as Record<string, string>)[key] ?? key;
-};
+import { brandKey, brandLogos } from "@/lib/brand-library";
+
+import { refrigeratorBrands } from "@/lib/refrigerator-routes";
+import { microwaveBrands } from "@/lib/microwave-routes";
 
 const categories = [
   ["remont-kofemashin", "Кофемашины", coffeeManualCatalog.map(model => model.brand)],
@@ -31,6 +31,8 @@ const categories = [
   ["remont-vytyazhek", "Вытяжки", rangeHoodBrands],
   ["remont-robotov-pylesosov", "Роботы-пылесосы", robotBrands],
   ["remont-pylesosov", "Пылесосы", vacuumBrands],
+  ["remont-holodilnikov", "Холодильники", refrigeratorBrands],
+  ["remont-mikrovolnovok", "Микроволновые печи", microwaveBrands],
 ] as const;
 
 export const homepageBrandCategories = categories.map(([id, name]) => ({ id, name }));
@@ -48,27 +50,7 @@ for (const [id, , entries] of categories) {
   }
 }
 
-const legacyLogos = [
-  ["Bosch", "bosch"], ["Siemens", "siemens"], ["Electrolux", "electrolux"],
-  ["Miele", "miele"], ["De’Longhi", "delonghi"], ["Philips", "philips"],
-  ["Nivona", "nivona"], ["Nespresso", "nespresso"], ["Melitta", "melitta"],
-  ["Krups", "krups"], ["Kenwood", "kenwood"], ["Jura", "jura"],
-  ["Gaggia", "gaggia"], ["Bork", "bork"], ["Ariete", "ariete"],
-  ["Saeco", "saeco"], ["Redmond", "redmond"], ["Polaris", "polaris"],
-  ["Smeg", "smeg"], ["Tchibo", "tchibo"],
-];
-
-const hoodLogos = [
-  ["Samsung", "samsung.svg"], ["Whirlpool", "whirlpool.svg"], ["Beko", "beko.svg"],
-  ["AEG", "aeg.webp"], ["Gorenje", "gorenje.webp"], ["Haier", "haier.svg"],
-  ["Candy", "candy.svg"], ["Midea", "midea.webp"], ["Hisense", "hisense.webp"],
-  ["Elica", "elica.svg"], ["ELBA", "elba.svg"], ["Faber", "faber.webp"],
-];
-
-export const homepageBrands = [
-  ...legacyLogos.map(([name, file]) => ({ name, asset: `/brands/${file}.svg`, surface: file === "kenwood" ? "mid" : "dark" })),
-  ...hoodLogos.map(([name, file]) => ({ name, asset: `/range-hoods/logos/${file}`, surface: "light" })),
-].flatMap(logo => {
+export const homepageBrands = brandLogos.flatMap(logo => {
   const brand = brandIndex.get(brandKey(logo.name));
   return brand ? [{ ...logo, categories: brand.categories }] : [];
 });

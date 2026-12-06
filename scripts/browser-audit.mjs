@@ -17,7 +17,7 @@ const { values } = parseArgs({ options: {
   jobs: { type: "string", default: "2" },
   output: { type: "string", default: "qa-artifacts/browser" },
 } });
-const widths = [320, 390, 768, 1024, 1440, 1920];
+const widths = [320, 360, 390, 430, 768, 1024, 1440, 1920];
 const output = resolve(values.output);
 const jobs = Number(values.jobs);
 if (!Number.isInteger(jobs) || jobs < 1 || jobs > 4) throw new Error("--jobs: 1–4");

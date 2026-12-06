@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./home.module.css";
+import leadStyles from "./lead-intake.module.css";
 
 type Category = { id: string; name: string };
 type Brand = { name: string; asset: string; surface: string; categories: string[] };
@@ -34,32 +35,107 @@ export function HomeBrands({ brands, categories }: { brands: Brand[]; categories
   </>;
 }
 
+type LeadAvailability = { privacyURL: string; consentVersion: string };
+const leadAPI = "/api/leads/";
+const unavailable = "Приём обращения не подтверждён. Можно повторить отправку или позвонить.";
+
 export function CallPreparation({ categories, telephone }: { categories: Category[]; telephone: string }) {
+  const [settings, setSettings] = useState<LeadAvailability | null>(null);
   const [note, setNote] = useState("");
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const pending = useRef(false);
+  const submission = useRef<{ id: string; payload: string } | null>(null);
 
-  function prepare(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(leadAPI, { cache: "no-store", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.available && typeof data.privacyURL === "string" && typeof data.consentVersion === "string") {
+          setSettings({ privacyURL: data.privacyURL, consentVersion: data.consentVersion });
+        }
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
+
+  async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const fields = [["Техника", "appliance"], ["Производитель", "brand"], ["Модель", "model"], ["Неисправность", "issue"], ["Номер для связи", "phone"]];
-    setNote(fields.flatMap(([label, key]) => {
-      const value = String(data.get(key) ?? "").trim();
-      return value ? [`${label}: ${value}`] : [];
-    }).join("\n"));
-    setStatus("");
+    if (pending.current) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const appliance = String(data.get("appliance") ?? "");
+    const category = categories.find(item => item.id === appliance);
+    const brand = String(data.get("brand") ?? "").trim();
+    const model = String(data.get("model") ?? "").trim();
+    const issue = String(data.get("issue") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+
+    if (!settings) {
+      const fields = [["Техника", category?.name], ["Производитель", brand], ["Модель", model], ["Неисправность", issue], ["Номер для связи", phone]];
+      setNote(fields.flatMap(([label, value]) => value ? [`${label}: ${value}`] : []).join("\n"));
+      setStatus("");
+      return;
+    }
+
+    const record = {
+      city: "grodno", appliance, brand, model, issue, phone,
+      consent: data.get("consent") === "on", consentVersion: settings.consentVersion,
+      website: data.get("website") ?? "",
+    };
+    const payload = JSON.stringify(record);
+    try {
+      if (submission.current?.payload !== payload) submission.current = { id: crypto.randomUUID(), payload };
+      const { id } = submission.current;
+      pending.current = true;
+      setSending(true);
+      setStatus("");
+      const response = await fetch(leadAPI, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...record, id }),
+        signal: AbortSignal.timeout(11000),
+      });
+      const result = await response.json();
+      if (response.status === 202 && result.accepted === true && result.id === id) {
+        setStatus(`Заявка принята. Номер ${id}.`);
+        form.reset();
+        submission.current = null;
+        window.dispatchEvent(new Event("codera:lead-accepted"));
+      } else if (response.status === 400) {
+        setStatus("Проверьте поля и укажите контактный номер Беларуси.");
+      } else if (response.status === 429) {
+        setStatus("Слишком много попыток. Попробуйте позже или позвоните.");
+      } else {
+        setStatus(unavailable);
+      }
+    } catch {
+      setStatus(unavailable);
+    } finally {
+      pending.current = false;
+      setSending(false);
+    }
   }
 
-  return <form method="dialog" className={styles.contactForm} onSubmit={prepare}>
-    <p>Подготовьте данные для разговора. Поля остаются в браузере. Связь с мастером — по телефону.</p>
+  return <form method="dialog" className={styles.contactForm} onSubmit={prepare} aria-busy={sending}>
+    <p>{settings
+      ? "Оставьте контактный номер и кратко опишите неисправность. Обращение поступит оператору сервиса."
+      : "Подготовьте данные для разговора. Поля остаются в браузере. Связь с мастером — по телефону."}</p>
     <div className={styles.formFields}>
-      <label>Тип техники<select name="appliance" required defaultValue=""><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id}>{name}</option>)}</select></label>
+      <label>Город<select name="city" defaultValue="grodno"><option value="grodno">Гродно</option></select></label>
+      <label>Тип техники<select name="appliance" required defaultValue=""><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id} value={id}>{name}</option>)}</select></label>
       <label>Производитель<input name="brand" maxLength={70} /></label>
       <label>Модель<input name="model" maxLength={80} /></label>
-      <label>Ваш телефон<input name="phone" type="tel" autoComplete="tel" maxLength={30} /></label>
+      <label>Ваш телефон<input name="phone" type="tel" autoComplete="tel" maxLength={30} required={Boolean(settings)} /></label>
       <label>Что случилось<textarea name="issue" maxLength={500} required rows={3} /></label>
     </div>
-    <div className={styles.formActions}><button type="submit">Подготовить описание</button><a href={telephone}>Позвонить</a></div>
-    {note && <div className={styles.prepared}>
+    {settings && <>
+      <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
+      <div className={leadStyles.notice}><label><input name="consent" type="checkbox" required /> Согласен на обработку контактных данных для ответа на обращение.</label><a href={settings.privacyURL}>Политика конфиденциальности</a></div>
+    </>}
+    <div className={styles.formActions}><button type="submit" disabled={sending}>{sending ? "Отправляем…" : settings ? "Отправить заявку" : "Подготовить описание"}</button><a href={telephone}>Позвонить</a></div>
+    {!settings && note && <div className={styles.prepared}>
       <label>Описание для разговора<textarea readOnly rows={5} value={note} /></label>
       <button type="button" onClick={async () => {
         try { await navigator.clipboard.writeText(note); setStatus("Описание скопировано."); }

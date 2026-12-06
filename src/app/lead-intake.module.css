@@ -1,0 +1,28 @@
+.notice {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  color: #242529;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.notice label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.notice input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: #b04f00;
+}
+
+.notice a {
+  justify-self: start;
+  text-decoration: underline;
+}

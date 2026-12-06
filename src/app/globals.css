@@ -50,12 +50,12 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .problem-card:hover{box-shadow:0 14px 34px #d26c001a}
 .coffee-page .dark-benefits{border:1px solid #40352c;box-shadow:0 13px 32px #00000013}
 .coffee-page .price-panel,.coffee-page .local-info{box-shadow:0 14px 45px #12121208}
-.coffee-page .feature-photo{background:linear-gradient(0deg,#110d0bea,#1a110ca6),url("https://images.pexels.com/photos/31961236/pexels-photo-31961236.jpeg?auto=compress&cs=tinysrgb&w=1100") center/cover no-repeat}
+.coffee-page .feature-photo{background:linear-gradient(0deg,#110d0bea,#1a110ca6),url("/coffee-hero-hq.webp") center/cover no-repeat}
 .coffee-page .coffee-bean-art{background:none;height:185px}
 .coffee-page .feature-photo .photo-message{background:#120e0a77;padding:10px 15px;border-radius:12px;backdrop-filter:blur(5px)}
 .coffee-page .steps-grid{gap:15px}
 .coffee-page .step-card{box-shadow:0 5px 25px #0f0f0f06}
-.coffee-page .final-banner{background:linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%),url("https://images.pexels.com/photos/2668498/pexels-photo-2668498.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover no-repeat;border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
+.coffee-page .final-banner{background:linear-gradient(90deg,#110b08ed 0%,#27150bcc 100%),url("/coffee-hero-hq.webp") center/cover no-repeat;border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
 .coffee-page .final-banner h2{font-size:32px}
 .coffee-page .final-art{min-width:75px}
 @media(max-width:1200px){.coffee-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.coffee-page .hero-contact{grid-column:1/-1;max-width:500px;margin:6px 0 0}.coffee-page .hero-visual{margin:0}.coffee-page .top-inner nav{display:none}}
@@ -123,7 +123,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .showcase-heading h2{font-size:clamp(29px,3.3vw,43px);font-weight:900;letter-spacing:-1.5px;line-height:1.13;margin:14px 0 0}
 .coffee-page .showcase-heading>p{max-width:440px;line-height:1.65;font-size:14px;color:#686a6c}
 .coffee-page .showcase-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;min-height:465px}
-.coffee-page .showcase-image{border-radius:22px;min-height:465px;position:relative;background:linear-gradient(0deg,#0e0807e8,transparent 57%),url("https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1300") center/cover no-repeat;overflow:hidden}
+.coffee-page .showcase-image{border-radius:22px;min-height:465px;position:relative;background:linear-gradient(0deg,#0e0807e8,transparent 57%),url("/coffee-hero-hq.webp") center/cover no-repeat;overflow:hidden}
 .coffee-page .showcase-image-copy{position:absolute;bottom:36px;left:35px;right:25px;color:white}
 .coffee-page .showcase-image-copy span,.coffee-page .photo-corner{display:inline-block;color:#ffc287;font-size:11px;font-weight:900;letter-spacing:1.4px}
 .coffee-page .showcase-image-copy strong{display:block;font-size:clamp(24px,3vw,35px);line-height:1.1;letter-spacing:-1.2px;max-width:355px;margin-top:12px}
@@ -159,7 +159,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .benefit-wrap .benefit{border-color:#e5d9cf}
 .coffee-page .benefit-wrap .benefit span{color:#635d56}
 .coffee-page .editorial-photo-section{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:75px;margin-bottom:15px}
-.coffee-page .editorial-photo-photo{position:relative;min-height:370px;border-radius:20px 0 0 20px;overflow:hidden;background:linear-gradient(0deg,#120a0755,transparent 45%),url("https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1300") center/cover no-repeat}
+.coffee-page .editorial-photo-photo{position:relative;min-height:370px;border-radius:20px 0 0 20px;overflow:hidden;background:linear-gradient(0deg,#120a0755,transparent 45%),url("/coffee-hero-hq.webp") center/cover no-repeat}
 .coffee-page .photo-corner{position:absolute;bottom:21px;left:25px;background:#17110cba;border:1px solid #ffab5088;border-radius:30px;padding:9px 13px}
 .coffee-page .editorial-photo-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:0 20px 20px 0;background:#fff;border:1px solid #ece7e2;padding:36px 40px}
 .coffee-page .editorial-photo-text h2{font-size:clamp(25px,2.75vw,36px);font-weight:900;letter-spacing:-1.2px;line-height:1.18;margin:15px 0}
@@ -799,7 +799,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page.washer-service .hero.washer-shared-hero{
  position:relative;
  background-color:#0b0b0b!important;
- background-image:linear-gradient(90deg,#0b0b0b 0%,#0b0b0b 24%,#0b0b0be0 34%,#0b0b0b30 56%,#0b0b0b30 70%,#0b0b0b 94%),linear-gradient(0deg,#0b0b0b 0%,transparent 20%,transparent 80%,#0b0b0b60 100%),url("https://images.pexels.com/photos/4700391/pexels-photo-4700391.jpeg?auto=compress&cs=tinysrgb&w=1920")!important;
+ background-image:linear-gradient(90deg,#0b0b0b 0%,#0b0b0b 24%,#0b0b0be0 34%,#0b0b0b30 56%,#0b0b0b30 70%,#0b0b0b 94%),linear-gradient(0deg,#0b0b0b 0%,transparent 20%,transparent 80%,#0b0b0b60 100%),url("/coffee-hero-hq.webp")!important;
  background-repeat:no-repeat!important;
  background-size:cover,cover,auto 108%!important;
  background-position:center,center,66% 50%!important;
@@ -808,7 +808,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1 em{display:block}
 .washer-hero-source{position:absolute;right:16px;bottom:3px;z-index:3;color:#c6bdb5!important;font-size:10px}
 @media(max-width:1100px){.coffee-page.washer-service .hero.washer-shared-hero{background-position:center,center,80% center!important;background-size:cover,cover,auto 100%!important}}
-@media(max-width:760px){.coffee-page.washer-service .hero.washer-shared-hero{background-image:linear-gradient(90deg,#0b0b0bec,#0b0b0b80),linear-gradient(0deg,#0b0b0b 5%,transparent 70%,#0b0b0b70),url("https://images.pexels.com/photos/4700391/pexels-photo-4700391.jpeg?auto=compress&cs=tinysrgb&w=900")!important;background-size:cover,cover,auto 55%!important;background-position:center,center,65% top!important}.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1{font-size:clamp(32px,8.5vw,49px)!important}}
+@media(max-width:760px){.coffee-page.washer-service .hero.washer-shared-hero{background-image:linear-gradient(90deg,#0b0b0bec,#0b0b0b80),linear-gradient(0deg,#0b0b0b 5%,transparent 70%,#0b0b0b70),url("/codera-washer-hero.webp")!important;background-size:cover,cover,auto 55%!important;background-position:center,center,65% top!important}.coffee-page.washer-service .hero.washer-shared-hero .hero-copy h1{font-size:clamp(32px,8.5vw,49px)!important}}
 
 /* Dedicated image layer: no dependence on conflicting coffee background rules. */
 .coffee-page.washer-service .hero.washer-shared-hero{background:#0b0b0b!important;isolation:isolate;overflow:hidden}
@@ -1163,3 +1163,14 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
  .coffee-page:not(.washer-service) .final-banner{flex-wrap:wrap}
  .coffee-page:not(.washer-service) .footer-inner{flex-wrap:wrap}
 }
+
+/* Shared visual assets for legacy service and information templates. */
+.cd-site-wordmark { display: block; width: clamp(94px, 13vw, 137px); max-width: 100%; height: auto; flex-shrink: 0; }
+.cd-brand-logo { display: inline-grid; place-items: center; min-width: 0; width: 100%; max-width: 172px; min-height: 48px; padding: 6px 9px; border-radius: 6px; background: #fff; }
+.cd-brand-logo--dark { background: #222326; }
+.cd-brand-logo--mid { background: #77787b; }
+.cd-brand-logo img { width: 100%; max-width: 120px; height: 34px; object-fit: contain; }
+.cd-brand-fallback { font-weight: 700; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.cd-reference-photo-unavailable { display: grid; place-items: center; min-height: 120px; padding: 14px; text-align: center; color: inherit; background: #80808022; text-decoration: underline; }

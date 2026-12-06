@@ -17,3 +17,15 @@ const manualsWithoutRangeHoods:ManualRecord[]=Array.from(new Map(base.map(m=>{co
 export const manuals:ManualRecord[]=[...manualsWithoutRangeHoods,...rangeHoodManualRecords,...microwaveManualRecords,...refrigeratorManualRecords];
 export const manualCategoryPath=(id:string)=>"/instrukcii/"+(manualCategories.find(c=>c[0]===id)?.[1]||"")+"/";
 export const manualPath=(m:ManualRecord)=>manualCategoryPath(m.category)+m.key+"/";
+
+export function getManualCounts(records: readonly ManualRecord[]) {
+    const russian = new Set(records.flatMap(record => record.exact ? [record.exact.trim()] : []));
+    const other = new Set(records.flatMap(record => record.english ? [record.english.trim()] : []));
+    return {
+        models: records.length,
+        documentedModels: records.filter(record => record.exact || record.english).length,
+        documents: new Set([...russian, ...other]).size,
+        russianDocuments: russian.size,
+        otherDocuments: other.size,
+    };
+}

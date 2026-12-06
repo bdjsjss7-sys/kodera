@@ -9,7 +9,7 @@ const files=[
  ],type:"image/jpeg"},
  {path:path.join(outputDir,"brands","polaris.jpg"),urls:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo_polaris.jpg"],type:"image/jpeg"},
 ];
-async function download({path:dest,urls,type}){
+async function download({path:dest,urls}){
  try{const s=await fs.stat(dest);if(s.size>800)return;}catch{}
  await fs.mkdir(path.dirname(dest),{recursive:true});
  for(const url of urls){
