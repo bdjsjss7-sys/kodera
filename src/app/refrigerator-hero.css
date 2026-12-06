@@ -1,0 +1,93 @@
+/* Keep the coffee service composition and replace only the appliance photograph. */
+.coffee-page.refrigerator-page .hero {
+  background-image:
+    linear-gradient(90deg, #0a0908 0%, rgba(10,9,8,.97) 15%, rgba(10,9,8,.82) 29%, rgba(10,9,8,.20) 51%, rgba(10,9,8,.03) 73%, rgba(10,9,8,.53) 100%),
+    linear-gradient(0deg, #0a0908 0%, transparent 17%, transparent 84%, rgba(10,9,8,.35) 100%),
+    url("/refrigerators/hero.webp") !important;
+  background-size: cover, cover, auto 86% !important;
+  background-position: center, center, 63% top !important;
+}
+
+@media (max-width: 1150px) {
+  .coffee-page.refrigerator-page .hero {
+    background-image:
+      linear-gradient(90deg, rgba(10,9,8,.97) 16%, rgba(10,9,8,.68) 47%, rgba(10,9,8,.20) 75%, rgba(10,9,8,.52)),
+      linear-gradient(0deg, #0a0908 31%, transparent 57%),
+      url("/refrigerators/hero.webp") !important;
+    background-size: cover, cover, auto 66% !important;
+    background-position: center, center, calc(50% + 17vw) top !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .coffee-page.refrigerator-page .hero {
+    background-image:
+      linear-gradient(90deg, rgba(10,9,8,.96), rgba(10,9,8,.47)),
+      linear-gradient(0deg, #0a0908 44%, transparent 76%),
+      url("/refrigerators/hero-mobile.webp") !important;
+    background-size: cover, cover, auto 49% !important;
+    background-position: center, center, 74% top !important;
+  }
+}
+
+/* Longer service links need the shared compact menu through this range. */
+@media (1150px < width <= 1270px) {
+  .coffee-page.refrigerator-page .top-inner nav {
+    display: none;
+  }
+
+  .coffee-page.refrigerator-page .codera-mobile-menu {
+    display: block;
+    position: relative;
+    order: 8;
+    margin-left: auto;
+  }
+
+  .coffee-page.refrigerator-page .codera-mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 23px;
+  }
+
+  .coffee-page.refrigerator-page .codera-mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .coffee-page.refrigerator-page .codera-mobile-menu > div {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    width: 245px;
+    background: #191919;
+    border: 1px solid #454545;
+    border-radius: 10px;
+    padding: 6px;
+    z-index: 20;
+    box-shadow: 0 10px 30px #0005;
+  }
+
+  .coffee-page.refrigerator-page .codera-mobile-menu a {
+    display: block;
+    padding: 11px 12px;
+    font-size: 14px;
+    color: #fff;
+  }
+}
+
+.coffee-page.refrigerator-page .brand-strip .brand-logo-card img.brand-logo-image {
+  filter: none !important;
+}
+
+.refrigerator-brand-label {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

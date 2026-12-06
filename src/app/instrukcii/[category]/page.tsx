@@ -7,6 +7,13 @@ import { RangeHoodLibraryStats } from "@/components/RangeHoodLibraryStats";
 import { RangeHoodSchema } from "@/components/RangeHoodShell";
 import { homeCrumb, rangeHoodMetadata } from "@/lib/range-hood-routes";
 
+import { RefrigeratorLibraryStats } from "@/components/RefrigeratorLibraryStats";
+import { MicrowaveLibraryStats } from "@/components/MicrowaveLibraryStats";
+import { RefrigeratorSchema } from "@/components/RefrigeratorShell";
+import { MicrowaveSchema } from "@/components/MicrowaveShell";
+import { refrigeratorMetadata } from "@/lib/refrigerator-routes";
+import { microwaveMetadata } from "@/lib/microwave-routes";
+
 type Props = { params: Promise<{category: string}> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,6 +28,8 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const description = "Поиск руководств по производителям, моделям и доступным языкам. " + entry[6];
   const path = manualCategoryPath(entry[0]);
   if (entry[0]==="rangeHood") return rangeHoodMetadata(title,description,path);
+  if (entry[0]==="refrigerator") return refrigeratorMetadata(title,description,path);
+  if (entry[0]==="microwave") return microwaveMetadata(title,description,path);
   return {title,description,alternates:{canonical:path},robots:{index:false,follow:true}};
 }
 
@@ -29,16 +38,23 @@ export default async function Page({params}: Props) {
   const entry = manualCategories.find(item=>item[1]===category);
   if (!entry) notFound();
   const isRangeHood = entry[0]==="rangeHood";
+  const isRefrigerator = entry[0]==="refrigerator";
+  const isMicrowave = entry[0]==="microwave";
+  const crumbs = [homeCrumb,{name:"Инструкции",path:"/instrukcii/"},{name:entry[2],path:manualCategoryPath(entry[0])}];
   return <main className="manual-page">
-    {isRangeHood && <RangeHoodSchema crumbs={[homeCrumb,{name:"Инструкции",path:"/instrukcii/"},{name:entry[2],path:manualCategoryPath(entry[0])}]}/>}
+    {isRangeHood && <RangeHoodSchema crumbs={crumbs}/>}
+    {isRefrigerator && <RefrigeratorSchema crumbs={crumbs}/>}
+    {isMicrowave && <MicrowaveSchema crumbs={crumbs}/>}
     <header className="manual-head"><div className="manual-wrap"><Link href="/">Codera</Link><Link href="/instrukcii/">Вся библиотека</Link></div></header>
     <section className="manual-hero"><div className="manual-wrap">
       <Link href="/instrukcii/">Инструкции /</Link><h1>{entry[2]}: инструкции и документация</h1>
       <p>{entry[6]}</p><Link href={`/grodno/${entry[3]}/`}>Ремонт в Гродно →</Link>
-      {isRangeHood && <p><Link href={entry[5]}>Коды ошибок кухонных вытяжек →</Link></p>}
+      {entry[5] && <p><Link href={entry[5]}>Справочник кодов ошибок →</Link></p>}
     </div></section>
     <div className="manual-wrap manual-body">
       {isRangeHood && <RangeHoodLibraryStats/>}
+      {isRefrigerator && <RefrigeratorLibraryStats/>}
+      {isMicrowave && <MicrowaveLibraryStats/>}
       <ManualDirectory category={entry[0]}/>
     </div>
   </main>;

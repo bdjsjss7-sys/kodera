@@ -9,3 +9,8 @@
 .rh-library-stats div {padding:13px;border:1px solid #e1e3e7;border-radius:12px;background:#fff}
 .rh-library-stats dt {font-size:14px;color:var(--muted)}
 .rh-library-stats dd {margin:6px 0 0;font-size:23px;font-weight:800}
+
+.fr-library-stats,.mw-library-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 175px),1fr));gap:10px;margin:0 0 18px}
+.fr-library-stats div,.mw-library-stats div {padding:13px;border:1px solid #e1e3e7;border-radius:12px;background:#fff}
+.fr-library-stats dt,.mw-library-stats dt {font-size:14px;color:var(--muted)}
+.fr-library-stats dd,.mw-library-stats dd {margin:6px 0 0;font-size:23px;font-weight:800}
