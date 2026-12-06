@@ -48,12 +48,12 @@
 .sectionHeading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); align-items: end; gap: 11px 26px; margin-bottom: clamp(18px, 3vw, 34px); }
 .sectionHeading h2, .process h2, .contact h2, .advantages h2 { margin: 0; font-size: clamp(1.6rem, 3.2vw, 3rem); line-height: 1; letter-spacing: -.05em; }
 .sectionHeading p { max-width: 42ch; margin: 0; color: #535459; line-height: 1.55; }
-.serviceGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.35vw, 20px); }
+.serviceGrid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.35vw, 20px); }
 .service { display: grid; grid-template-rows: auto 1fr; min-width: 0; background: #fff; border: 1px solid var(--line); }
 .servicePhoto { aspect-ratio: 1.82; position: relative; overflow: hidden; background: #242323; }
 .servicePhoto img { object-fit: cover; object-position: center; transition: transform 230ms ease-out; }
 .service:hover img { transform: scale(1.035); }
-.serviceLabel { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 12px; min-height: 55px; line-height: 1.2; overflow-wrap: anywhere; }
+.serviceLabel { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; padding: 12px; min-height: 55px; line-height: 1.2; overflow-wrap: anywhere; }
 .serviceLabel svg { flex: 0 0 auto; color: #a24500; }
 .service:hover .serviceLabel { background: #fff4e9; }
 
@@ -183,12 +183,8 @@
   .brandGrid li { min-height: 57px; padding: 8px; }
 }
 
-.servicePhoto > svg { position: absolute; inset: 0; margin: auto; color: var(--accent); }
 .serviceLabel small { display: block; color: #55565b; font-size: .79rem; margin-top: 4px; line-height: 1.3; }
-.planned { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 13px; }
-.planned h3 { font-weight: 700; margin-bottom: 8px; }
-.planned ul { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
-.planned li { padding: 5px 10px; border: 1px solid #d5d5d7; color: #505158; font-size: .85rem; }
+.serviceStatus { display: block; margin-top: 6px; color: #8d4000; font-size: .73rem; font-weight: 700; }
 .groupList { margin-top: 12px; }
 .groupList details { border-top: 1px solid #bcbec2; }
 .groupList details:last-child { border-bottom: 1px solid #bcbec2; }
@@ -225,5 +221,3 @@
 .page :is(input, textarea, select, button):focus-visible { outline: 2px solid #ad4b00; outline-offset: 3px; }
 @media (max-width: 720px) { .contact > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .formFields { grid-template-columns: minmax(0, 1fr); } }
-.planned p { color: #535459; margin-bottom: 8px; }
-.planned a { display: inline-flex; gap: 5px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }

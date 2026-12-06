@@ -5,7 +5,7 @@ import { absoluteUrl, serializeJsonLd, socialMetadata } from "@/lib/seo";
 import { previewServiceSlugs, publishedServiceSlugs, servicePath } from "@/lib/service-registry";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileText,
-  MapPin, Menu, Phone, SearchCheck, Package,
+  MapPin, Menu, Phone, SearchCheck,
 } from "lucide-react";
 import { phone, phoneDisplay, applianceTypes, cities } from "@/lib/catalog";
 import { ManualDirectory } from "@/components/ManualDirectory";
@@ -33,21 +33,21 @@ const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
   "remont-stiralnyh-mashin": "Слив, отжим, протечки и нагрев",
   "remont-posudomoechnyh-mashin": "Набор воды, слив и качество мойки",
   "remont-sushilnyh-mashin": "Сушка, нагрев и отвод конденсата",
-  "remont-holodilnikov": "Холодильники и морозильные камеры",
+  "remont-holodilnikov": "Охлаждение, наледь и утечки воды",
   "remont-duhovyh-shkafov": "Нагрев, конвекция и управление",
   "remont-varochnyh-paneley": "Зоны нагрева и сенсорное управление",
   "remont-elektroplit": "Конфорки, переключатели и духовка",
   "remont-gazovyh-plit": "Диагностика и условия обслуживания",
-  "remont-mikrovolnovok": "Микроволновые печи",
+  "remont-mikrovolnovok": "Нагрев, управление и вращение поддона",
   "remont-vytyazhek": "Тяга, шум, подсветка и управление",
   "remont-robotov-pylesosov": "Зарядка, движение и уборка",
   "remont-pylesosov": "Тяга, питание и электрощётки",
-  "remont-parogeneratorov": "Парогенераторы и гладильные системы",
-  "remont-kondicionerov": "Бытовые кондиционеры",
-  "remont-vodonagrevateley": "Бытовые водонагреватели",
+  "remont-parogeneratorov": "Подача пара, нагрев и протечки",
+  "remont-kondicionerov": "Охлаждение, шум и отвод конденсата",
+  "remont-vodonagrevateley": "Нагрев воды, протечки и индикация",
 };
 
-const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>> = {
+const serviceImages: Record<(typeof applianceTypes)[number][0], string> = {
   "remont-kofemashin": "/coffee-hero-hq.webp",
   "remont-stiralnyh-mashin": "/codera-washer-hero.webp",
   "remont-posudomoechnyh-mashin": "/codera-dishwasher-hero.webp",
@@ -59,18 +59,22 @@ const serviceImages: Partial<Record<(typeof applianceTypes)[number][0], string>>
   "remont-vytyazhek": "/range-hoods/hero.webp",
   "remont-robotov-pylesosov": "/codera-robot-hero.webp",
   "remont-pylesosov": "/codera-vacuum-hero.webp",
+  "remont-holodilnikov": "/refrigerators/hero.webp",
+  "remont-mikrovolnovok": "/microwaves/hero.webp",
+  "remont-parogeneratorov": "/new-services/remont-parogeneratorov.webp",
+  "remont-kondicionerov": "/new-services/remont-kondicionerov.webp",
+  "remont-vodonagrevateley": "/new-services/remont-vodonagrevateley.webp",
 };
 
-const serviceGroups = applianceTypes.reduce<{
-  active: (typeof applianceTypes)[number][];
-  preview: (typeof applianceTypes)[number][];
-  planned: (typeof applianceTypes)[number][];
-}>((groups, item) => {
-  const availability = publishedServiceSlugs.some(slug => slug === item[0]) ? "active"
-    : previewServiceSlugs.some(slug => slug === item[0]) ? "preview" : "planned";
-  groups[availability].push(item);
-  return groups;
-}, { active: [], preview: [], planned: [] });
+const serviceImagePositions: Partial<Record<(typeof applianceTypes)[number][0], string>> = {
+  "remont-parogeneratorov": "center 27%",
+  "remont-kondicionerov": "center 18%",
+  "remont-vodonagrevateley": "center 77%",
+};
+
+const previewServices = new Set<(typeof applianceTypes)[number][0]>(previewServiceSlugs);
+const visibleServices = new Set([...publishedServiceSlugs, ...previewServiceSlugs]);
+const serviceCards = applianceTypes.filter(([slug]) => visibleServices.has(slug));
 
 const principles = [
   [MapPin, "Выезд на дом", "Укажите адрес и тип прибора, чтобы уточнить возможность выезда."],
@@ -186,21 +190,22 @@ export default function Home() {
         <section id="services" className={`${styles.shell} ${styles.section}`}>
           <header className={styles.sectionHeading}><h2>Что нужно<br className={styles.desktopBreak} /> отремонтировать?</h2><p>Выберите вид техники, чтобы посмотреть условия ремонта, распространённые неисправности и способы связи.</p></header>
           <div className={styles.serviceGrid}>
-            {serviceGroups.active.map(([slug, name]) => (
+            {serviceCards.map(([slug, name]) => (
               <Link className={styles.service} key={slug} href={servicePath(slug)}>
                 <div className={styles.servicePhoto}>
-                  {serviceImages[slug] ? <Image src={serviceImages[slug]} alt="" fill sizes="(max-width: 620px) 45vw, (max-width: 920px) 29vw, (max-width: 1500px) 23vw, 330px" />
-                    : <Package size={32} aria-hidden="true" />}
+                  <Image src={serviceImages[slug]} alt="" fill style={{ objectPosition: serviceImagePositions[slug] }} sizes="(max-width: 620px) 45vw, (max-width: 990px) 30vw, (max-width: 1500px) 23vw, 330px" />
                 </div>
-                <span className={styles.serviceLabel}><span><strong>{name}</strong><small>{descriptions[slug]}</small></span><ArrowUpRight size={18} aria-hidden="true" /></span>
+                <span className={styles.serviceLabel}>
+                  <span>
+                    <strong>{name}</strong>
+                    <small>{descriptions[slug]}</small>
+                    {previewServices.has(slug) && <span className={styles.serviceStatus}>Справочный раздел</span>}
+                  </span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>
-          <div className={styles.planned}><h3>Диагностика и справочные материалы</h3>
-            <p>Условия обслуживания этих направлений уточняйте отдельно.</p>
-            <ul>{serviceGroups.preview.map(([slug, name]) => <li key={slug}><Link href={servicePath(slug)}>{name} <ArrowUpRight size={14} aria-hidden="true" /></Link></li>)}</ul>
-          </div>
-          {serviceGroups.planned.length > 0 && <div className={styles.planned}><h3>Готовятся к запуску</h3><ul>{serviceGroups.planned.map(([slug, name]) => <li key={slug}>{name}</li>)}</ul></div>}
         </section>
 
         <section id="prices" className={styles.decision}>
