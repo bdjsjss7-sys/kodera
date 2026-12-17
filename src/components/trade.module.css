@@ -1,0 +1,141 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(20px, 5vw, 80px);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.dark {
+  background: #161719;
+  color: white;
+}
+.warning {
+  border-left: 4px solid var(--orange);
+  padding-left: 16px;
+  margin: 20px 0;
+}
+.list {
+  max-height: 420px;
+  overflow: auto;
+  padding-right: 14px;
+  overscroll-behavior: auto;
+}
+.list summary:hover,
+.grid summary:hover {
+  color: #984600;
+}
+.list dl {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+.list dt {
+  font-size: 0.87rem;
+  font-weight: bold;
+  color: #595b60;
+}
+.list a {
+  margin-bottom: 16px;
+}
+.list button {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+  align-items: start;
+}
+.grid article,
+.box {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.grid img {
+  transition: transform 0.35s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid article:hover img {
+    transform: scale(1.045);
+  }
+}
+.grid h3 {
+  margin: 18px 16px 6px;
+  font-size: 1.26rem;
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+}
+.grid p {
+  margin: 0 16px 12px;
+  color: #505259;
+  font-size: 0.94rem;
+  min-height: 4.7em;
+}
+.grid details {
+  margin: 0 16px;
+  border-top: 1px solid #ddd;
+}
+.grid summary,
+.grid a {
+  padding: 13px 0;
+  cursor: pointer;
+  font-weight: bold;
+  min-height: 46px;
+}
+.grid a {
+  display: block;
+  font-weight: 500;
+}
+.box {
+  padding: clamp(16px, 3vw, 34px);
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.box output {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: bold;
+  min-width: 0;
+}
+.field select,
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 8px;
+  background: white;
+  border: 1px solid #939599;
+  border-radius: 6px;
+  font-weight: 400;
+  font-size: 16px;
+}
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid p {
+    min-height: 0;
+  }
+}

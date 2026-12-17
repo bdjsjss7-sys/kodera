@@ -24,5 +24,7 @@ export const applianceTypes = [
  ["remont-pylesosov","Пылесосы"],
  ["remont-parogeneratorov","Парогенераторы"],
  ["remont-kondicionerov","Кондиционеры"],
+ ["uslugi-santehnika","Сантехник"],
+ ["uslugi-elektrika","Электрик"],
  ["remont-vodonagrevateley","Водонагреватели"]
 ] as const;

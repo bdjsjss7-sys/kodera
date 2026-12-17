@@ -22,7 +22,7 @@ export function remainingMetadata(section: RemainingSection, guide = false) {
   };
 }
 
-function Header() {
+export function Header() {
   const links = [[ "/#services", "Услуги"], ["/#resources", "Справочники"], ["/instrukcii/", "Инструкции"]];
   return <header className={styles.header}><div className={styles.wrap}>
     <Link href="/"><CoderaWordmark /></Link>

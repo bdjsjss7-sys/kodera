@@ -22,6 +22,8 @@ export const metadata: Metadata = {
 
 const navigation = [
   ["#services", "Услуги"],
+  [servicePath("uslugi-santehnika"), "Сантехник"],
+  [servicePath("uslugi-elektrika"), "Электрик"],
   ["#prices", "Цены"],
   ["#brands", "Марки"],
   ["#resources", "Диагностика"],
@@ -29,6 +31,8 @@ const navigation = [
 ] as const;
 
 const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
+  "uslugi-santehnika": "Водоснабжение, монтаж и протечки",
+  "uslugi-elektrika": "Проводка, освещение и защита",
   "remont-kofemashin": "Подача воды, заварочный блок и нагрев",
   "remont-stiralnyh-mashin": "Слив, отжим, протечки и нагрев",
   "remont-posudomoechnyh-mashin": "Набор воды, слив и качество мойки",
@@ -48,6 +52,8 @@ const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
 };
 
 const serviceImages: Record<(typeof applianceTypes)[number][0], string> = {
+  "uslugi-santehnika": "/trades/uslugi-santehnika/0.webp",
+  "uslugi-elektrika": "/trades/uslugi-elektrika/1.webp",
   "remont-kofemashin": "/coffee-hero-hq.webp",
   "remont-stiralnyh-mashin": "/codera-washer-hero.webp",
   "remont-posudomoechnyh-mashin": "/codera-dishwasher-hero.webp",
@@ -171,7 +177,7 @@ export default function Home() {
               <p>Опишите поломку мастеру или найдите свою технику в каталоге. Объём работ и стоимость согласуем до ремонта.</p>
               <div className={styles.heroActions}>
                 <a className={styles.primary} href="#contact">Связаться с мастером <Phone size={17} aria-hidden="true" /></a>
-                <a className={styles.secondary} href="#services">Выбрать технику <ArrowDown size={16} aria-hidden="true" /></a>
+                <a className={styles.secondary} href="#services">Выбрать услугу <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
             </div>
             <figure className={styles.heroMedia}>
@@ -188,7 +194,7 @@ export default function Home() {
         </section>
 
         <section id="services" className={`${styles.shell} ${styles.section}`}>
-          <header className={styles.sectionHeading}><h2>Что нужно<br className={styles.desktopBreak} /> отремонтировать?</h2><p>Выберите вид техники, чтобы посмотреть условия ремонта, распространённые неисправности и способы связи.</p></header>
+          <header className={styles.sectionHeading}><h2>Услуги в Гродно</h2><p>Выберите ремонт техники, сантехнические работы или электромонтаж.</p></header>
           <div className={styles.serviceGrid}>
             {serviceCards.map(([slug, name]) => (
               <Link className={styles.service} key={slug} href={servicePath(slug)}>
@@ -284,7 +290,7 @@ export default function Home() {
       <footer className={styles.footer}><div className={styles.shell}>
         <div><Link href="/" aria-label="Codera — главная"><Image src="/brand/codera-horizontal-dark.svg" width={265} height={76} alt="" unoptimized /></Link><p>Выездной ремонт бытовой техники в Гродно.</p></div>
         <nav aria-label="Навигация в подвале">
-          <a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#cities">Города</a>
+          <a href="#services">Услуги</a><a href={servicePath("uslugi-santehnika")}>Сантехник</a><a href={servicePath("uslugi-elektrika")}>Электрик</a><a href="#prices">Цены</a><a href="#cities">Города</a>
           <a href="#resources">Справочники</a><Link href="/instrukcii/">Инструкции</Link>
           <a href="#models">Поиск модели</a><a href="#conditions">Гарантия и вопросы</a>
         </nav>

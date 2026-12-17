@@ -1,0 +1,163 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Header } from "./RemainingService";
+import { LocalBrandLogo } from "./LocalBrandLogo";
+import { TradeTools } from "./TradeTools";
+import { cities, phone, phoneDisplay } from "@/lib/catalog";
+import { servicePath } from "@/lib/service-registry";
+import { absoluteUrl, socialMetadata, serializeJsonLd } from "@/lib/seo";
+import type { Trade } from "@/lib/trades/types";
+import s from "./remaining-service.module.css";
+import t from "./trade.module.css";
+
+const city = cities.find((c) => c.slug === "grodno")!;
+const cover = (trade: Trade) => "/trades/" + trade.slug + "/hero.webp";
+export function tradeMetadata(trade: Trade) {
+  const title =
+    trade.title +
+    " " +
+    city.inCity +
+    " — " +
+    (trade.slug === "uslugi-elektrika"
+      ? "проводка, щиты и освещение"
+      : "монтаж, засоры и протечки");
+  return {
+    ...socialMetadata(
+      servicePath(trade.slug),
+      title,
+      trade.intro,
+      cover(trade),
+    ),
+    title,
+    description: trade.intro,
+    robots: { index: false, follow: true },
+  };
+}
+export function TradePage({ trade }: { trade: Trade }) {
+  const url = absoluteUrl(servicePath(trade.slug));
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        url,
+        name: trade.title,
+        description: trade.intro,
+        areaServed: city.name,
+        provider: { "@type": "Organization", name: "Codera", telephone: phone },
+        image: absoluteUrl(cover(trade)),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Главная",
+            item: absoluteUrl("/"),
+          },
+          { "@type": "ListItem", position: 2, name: trade.title, item: url },
+        ],
+      },
+    ],
+  };
+  return (
+    <div className={s.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+      />
+      <Header />
+      <main>
+        <section className={s.hero + " " + s.water}>
+          <Image
+            src={cover(trade)}
+            alt={trade.hero}
+            fill
+            preload
+            sizes="100vw"
+          />
+          <div className={s.wrap}>
+            <nav className={s.crumbs} aria-label="Хлебные крошки">
+              <Link href="/">Главная</Link>
+              <span aria-current="page">{trade.title}</span>
+            </nav>
+            <h1>
+              {trade.title} <em>{city.inCity}</em>
+            </h1>
+            <p>{trade.intro}</p>
+            <div className={s.actions}>
+              <a className={s.primary} href="#jobs">
+                Подобрать услугу ↓
+              </a>
+              <a className={s.outline} href="#diagnosis">
+                Найти симптом
+              </a>
+              <a className={s.outline} href="#contact">
+                Заявка
+              </a>
+            </div>
+          </div>
+        </section>
+        <TradeTools trade={trade}>
+          <section className={s.brandBand}>
+            <div className={s.wrap + " " + s.section}>
+              <h2>Производители подключаемой техники</h2>
+              <p>
+                Для проверки совместимости назовите марку и полный код модели с
+                заводской таблички.
+              </p>
+              <ul className={s.brands}>
+                {trade.brands.map((name) => (
+                  <li key={name}>
+                    <LocalBrandLogo name={name} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+          <section className={s.wrap + " " + s.section}>
+            <h2>От обращения до проверки</h2>
+            <div className={s.editorialArticles}>
+              {trade.steps.map((step, i) => (
+                <article key={step}>
+                  <strong>0{i + 1}</strong>
+                  <p>{step}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className={t.dark}>
+            <div className={[s.wrap, s.section, s.faq, t.split].join(" ")}>
+              <h2>Вопросы и условия гарантии</h2>
+              <div>
+                {trade.faq.map(([q, a]) => (
+                  <details key={q}>
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        </TradeTools>
+        <nav className={s.wrap + " " + s.section} aria-label="Связанные услуги">
+          <h2>Смежные работы</h2>
+          <div className={s.actions}>
+            {trade.related.map(([slug, label]) => (
+              <Link key={slug} href={"/" + city.slug + "/" + slug + "/"}>
+                {label} ↗
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </main>
+      <footer className={s.footer}>
+        <div className={s.wrap}>
+          <Link href="/#services">Все услуги</Link>
+          <a href={"tel:" + phone}>{phoneDisplay}</a>
+        </div>
+      </footer>
+    </div>
+  );
+}

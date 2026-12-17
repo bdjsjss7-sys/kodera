@@ -433,7 +433,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
       await page.keyboard.press("Enter");
       assert.equal(await mobileNav.isVisible(), false);
     }
-    await page.getByRole("link", { name: "Выбрать технику" }).click();
+    await page.getByRole("link", { name: "Выбрать услугу" }).click();
     assert.equal(new URL(page.url()).hash, "#services");
     const service = page.locator('#services a[href="/grodno/remont-kofemashin/"]');
     const destination = await service.getAttribute("href");

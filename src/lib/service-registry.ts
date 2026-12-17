@@ -11,6 +11,7 @@ export const publishedServiceSlugs = [
 
 // Commercial launch and indexing are separate review decisions.
 export const previewServiceSlugs = [
+  "uslugi-santehnika", "uslugi-elektrika",
   "remont-holodilnikov", "remont-mikrovolnovok", "remont-parogeneratorov", "remont-kondicionerov", "remont-vodonagrevateley",
 ] as const satisfies readonly Appliance[];
 

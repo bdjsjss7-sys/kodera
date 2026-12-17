@@ -221,3 +221,8 @@
 .page :is(input, textarea, select, button):focus-visible { outline: 2px solid #ad4b00; outline-offset: 3px; }
 @media (max-width: 720px) { .contact > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .formFields { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 991px) and (max-width: 1180px) {
+  .desktopNav { gap: 10px; }
+  .desktopNav a { font-size: .85rem; }
+  .headerCity { display: none; }
+}

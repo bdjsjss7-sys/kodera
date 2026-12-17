@@ -39,7 +39,7 @@ type LeadAvailability = { privacyURL: string; consentVersion: string };
 const leadAPI = "/api/leads/";
 const unavailable = "Приём обращения не подтверждён. Можно повторить отправку или позвонить.";
 
-export function CallPreparation({ categories, telephone }: { categories: Category[]; telephone: string }) {
+export function CallPreparation({ categories, telephone, selection }: { categories: Category[]; telephone: string; selection?: string }) {
   const [settings, setSettings] = useState<LeadAvailability | null>(null);
   const [note, setNote] = useState("");
   const [status, setStatus] = useState("");
@@ -69,11 +69,11 @@ export function CallPreparation({ categories, telephone }: { categories: Categor
     const category = categories.find(item => item.id === appliance);
     const brand = String(data.get("brand") ?? "").trim();
     const model = String(data.get("model") ?? "").trim();
-    const issue = String(data.get("issue") ?? "").trim();
+    const issue = [selection, String(data.get("issue") ?? "").trim()].filter(Boolean).join("\n");
     const phone = String(data.get("phone") ?? "").trim();
 
     if (!settings) {
-      const fields = [["Техника", category?.name], ["Производитель", brand], ["Модель", model], ["Неисправность", issue], ["Номер для связи", phone]];
+      const fields = [[selection === undefined ? "Техника" : "Услуга", category?.name], ["Производитель", brand], ["Модель", model], ["Неисправность", issue], ["Номер для связи", phone]];
       setNote(fields.flatMap(([label, value]) => value ? [`${label}: ${value}`] : []).join("\n"));
       setStatus("");
       return;
@@ -122,13 +122,13 @@ export function CallPreparation({ categories, telephone }: { categories: Categor
     <p>{settings
       ? "Оставьте контактный номер и кратко опишите неисправность. Обращение поступит оператору сервиса."
       : "Подготовьте данные для разговора. Поля остаются в браузере. Связь с мастером — по телефону."}</p>
-    <div className={styles.formFields}>
+    {selection && <p>{selection}</p>}<div className={styles.formFields}>
       <label>Город<select name="city" defaultValue="grodno"><option value="grodno">Гродно</option></select></label>
-      <label>Тип техники<select name="appliance" required defaultValue=""><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id} value={id}>{name}</option>)}</select></label>
+      <label>{selection === undefined ? "Тип техники" : "Услуга"}<select name="appliance" required defaultValue={selection === undefined ? "" : categories[0].id}><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id} value={id}>{name}</option>)}</select></label>
       <label>Производитель<input name="brand" maxLength={70} /></label>
       <label>Модель<input name="model" maxLength={80} /></label>
       <label>Ваш телефон<input name="phone" type="tel" autoComplete="tel" maxLength={30} required={Boolean(settings)} /></label>
-      <label>Что случилось<textarea name="issue" maxLength={500} required rows={3} /></label>
+      <label>Что случилось<textarea name="issue"  maxLength={500 - (selection ? selection.length + 1 : 0)} required={!selection} rows={3} /></label>
     </div>
     {settings && <>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />

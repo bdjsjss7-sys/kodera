@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const publicHeaders = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 const respond = (body: object, status = 200) => NextResponse.json(body, { status, headers: publicHeaders });
-const active = new Set<string>(publishedServiceSlugs);
+const active = new Set<string>([...publishedServiceSlugs, "uslugi-santehnika", "uslugi-elektrika"]);
 
 function serviceOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");

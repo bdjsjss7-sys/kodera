@@ -34,3 +34,7 @@ Codera — самостоятельная русскоязычная платф�
 Актуальный канонический домен Codera — `https://www.kodera.pro/`. Команды проверки и зависимости запуска приведены в [PRODUCTION_UPGRADE.md](PRODUCTION_UPGRADE.md).
 
 Итоговые показатели каталогов, графа внутренних ссылок и проверок продолжения `29c591a` приведены в [FINAL_DEVELOPMENT_REPORT.md](FINAL_DEVELOPMENT_REPORT.md). Происхождение локальных знаков — в [BRAND_ASSETS.md](BRAND_ASSETS.md).
+
+## Сантехник и электрик
+
+Новые разделы и порядок заполнения тарифов описаны в [архитектуре](ARCHITECTURE.md#инженерные-работы). Состояние запуска см. в [PROJECT_STATE.md](PROJECT_STATE.md).
