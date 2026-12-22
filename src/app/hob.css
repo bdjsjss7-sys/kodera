@@ -32,3 +32,18 @@
 .gas-range-photo { position: relative; min-width: 0; aspect-ratio: 1.65; overflow: hidden; border-radius: 9px; background: #222; }
 .gas-range-photo img { object-fit: cover; }
 @media (max-width: 760px) { .gas-range-hero > .oven-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+.gas-scope { display:flex; align-items:flex-start; gap:16px; margin:22px 0 32px; padding:22px; background:#fff1e5; border:1px solid #d88a4a; border-radius:12px; }
+.gas-scope>svg,.gas-fault-advice-danger>svg { flex:none; color:#a13d00; }
+.gas-scope h2,.gas-fault-advice h2 { margin:0 0 10px; font-size:clamp(21px,2.4vw,29px); }
+.gas-scope p,.gas-fault-advice p { line-height:1.65; }
+.gas-scope a,.gas-fault-page a:not(.btn) { color:#914306; font-weight:700; }
+.gas-fault-danger { border-color:#ae3a21!important; background:#fff2ed!important; }
+.gas-fault-danger strong { color:#8f2415!important; }
+.gas-empty { padding:16px; border:1px solid #ddd; border-radius:10px; }
+.gas-result-danger { background:linear-gradient(145deg,#701f13,#241211)!important; border:2px solid #bd4d27; }
+.gas-fault-advice { display:flex; gap:16px; margin-block:32px; padding:24px; border:1px solid #dedbd7; border-radius:12px; background:white; }
+.gas-fault-advice-danger { background:#fff1e5; border:2px solid #bd572c; }
+.gas-fault-page .hob-hero { min-height:270px; }
+.gas-fault-page .hob-hero h1 { max-width:900px; }
+@media(max-width:600px){.gas-scope,.gas-fault-advice{padding:16px;gap:10px}.gas-fault-advice{flex-direction:column}}

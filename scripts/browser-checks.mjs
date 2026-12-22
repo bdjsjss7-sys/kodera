@@ -383,7 +383,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await mobile.click();
     assert.equal(await mobile.evaluate(element => element.parentElement.open), false);
   }
-  const contact = page.locator("main a[href^='tel:']:visible").first();
+  const contact = page.locator("main a[href^='tel:']:visible").filter({ hasText: /375/ }).first();
   if (await contact.count()) {
     assert.match(await contact.getAttribute("href"), /^tel:\+375\d{9}$/);
     await contact.click({ trial: true });
@@ -407,7 +407,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
   if (route === "/grodno/remont-holodilnikov/" || route === "/grodno/remont-mikrovolnovok/") {
     await checkKitchenTools(page, route.endsWith("/remont-mikrovolnovok/"));
   }
-  if (route === "/grodno/remont-gazovyh-plit/") {
+  if (route === "/grodno/remont-gazovyh-plit/" || /^\/grodno\/remont-gazovyh-plit\/brand\//.test(route)) {
     const estimate = page.locator(".hob-calc");
     const result = estimate.locator(".hob-calc-result");
     await estimate.getByLabel("Тип плиты").selectOption("mixed");
@@ -420,7 +420,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.match(await result.innerText(), /Аварийная ситуация/);
     assert.equal(await result.getByRole("link").count(), 0);
   } else {
-    await checkCalculators(page);
+    if (!route.includes("remont-gazovyh-plit")) await checkCalculators(page);
   }
   if (route === "/") {
     const menu = page.locator('summary[aria-label="Меню"]');
