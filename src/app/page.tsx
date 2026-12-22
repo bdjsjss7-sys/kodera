@@ -80,7 +80,7 @@ const serviceImagePositions: Partial<Record<(typeof applianceTypes)[number][0], 
 
 const previewServices = new Set<(typeof applianceTypes)[number][0]>(previewServiceSlugs);
 const visibleServices = new Set([...publishedServiceSlugs, ...previewServiceSlugs]);
-const serviceCards = applianceTypes.filter(([slug]) => visibleServices.has(slug));
+const serviceCards = applianceTypes.filter(([slug]) => visibleServices.has(slug)).sort(([a], [b]) => Number(b.startsWith("uslugi-")) - Number(a.startsWith("uslugi-")));
 
 const principles = [
   [MapPin, "Выезд на дом", "Укажите адрес и тип прибора, чтобы уточнить возможность выезда."],

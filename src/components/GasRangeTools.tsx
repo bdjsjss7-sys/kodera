@@ -36,7 +36,7 @@ export function GasRangeTools() {
   const rows = gasFaults.filter((fault) => terms.every((term) =>
     norm(fault.join(" ") + " " + (aliases[fault[0]] || "")).includes(term)));
   const selected = gasFaults.find((fault) => fault[0] === symptom);
-  const urgent = symptom === "smell" || symptom === "flame" || symptom === "uneven" || symptom === "oven";
+  const urgent = symptom === "smell" || symptom === "flame" || symptom === "uneven" || symptom === "oven" || symptom === "knob" || symptom === "temperature";
   return <>
     <section id="diagnostics" className="oven-section oven-diagnostic-panel">
       <span className="oven-kicker">ИНТЕРАКТИВНАЯ ДИАГНОСТИКА</span>
