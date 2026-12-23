@@ -14,5 +14,5 @@ export const metadata: Metadata = {
  verification: process.env.CODERA_GOOGLE_SITE_VERIFICATION ? { google: process.env.CODERA_GOOGLE_SITE_VERIFICATION } : undefined
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="ru-BY"><body>{children}{process.env.VERCEL_ENV === "production" && <CoderaAnalytics measurementId={process.env.NEXT_PUBLIC_CODERA_GA4_ID} adsDestination={process.env.NEXT_PUBLIC_CODERA_ADS_LEAD_DESTINATION} />}</body></html>;
+ return <html lang="ru-BY"><body>{children}<footer className="site-legal-footer"><a href="/privacy/">Политика обработки персональных данных</a></footer>{process.env.VERCEL_ENV === "production" && <CoderaAnalytics measurementId={process.env.NEXT_PUBLIC_CODERA_GA4_ID} adsDestination={process.env.NEXT_PUBLIC_CODERA_ADS_LEAD_DESTINATION} />}</body></html>;
 }
