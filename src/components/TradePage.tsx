@@ -102,7 +102,7 @@ export function TradePage({ trade }: { trade: Trade }) {
         <TradeTools trade={trade}>
           <section className={s.brandBand}>
             <div className={s.wrap + " " + s.section}>
-              <h2>Производители подключаемой техники</h2>
+              {trade.slug === "uslugi-elektrika" ? <><h2>Подготовка к электромонтажу</h2><p>До обращения уточните расположение точек, параметры техники и доступ к существующим линиям.</p><div className={s.editorialArticles}>{trade.groups.filter((_, i) => [0,1,9,11].includes(i)).map(([name,,tip]) => <article key={name}><h3>{name}</h3><p>{tip}</p><a href="#jobs">Выбрать работу →</a></article>)}</div></> : <><h2>Производители подключаемой техники</h2>
               <p>
                 Для проверки совместимости назовите марку и полный код модели с
                 заводской таблички.
@@ -113,7 +113,7 @@ export function TradePage({ trade }: { trade: Trade }) {
                     <LocalBrandLogo name={name} />
                   </li>
                 ))}
-              </ul>
+              </ul></>}
             </div>
           </section>
           <section className={s.wrap + " " + s.section}>
