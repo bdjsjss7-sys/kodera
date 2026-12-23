@@ -159,3 +159,67 @@
 @media(max-width:900px){.gas-range-page .gas-range-hero>.oven-wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}.gas-range-page .gas-photo-heading{grid-template-columns:1fr;gap:14px}.gas-range-page .gas-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.gas-range-page .gas-range-hero>.oven-wrap{grid-template-columns:minmax(0,1fr)}.gas-range-page .gas-hero-copy{padding:26px 0 18px}.gas-range-page .gas-range-photo{aspect-ratio:1.42}.gas-range-page .gas-photo-grid{grid-template-columns:minmax(0,1fr)}.gas-range-page .gas-photo-media{aspect-ratio:1.6}.gas-range-page .gas-photo-grid figcaption{padding:14px 15px 17px}.gas-range-page .gas-photo-section{padding-block:46px}.gas-range-page .oven-editorial-grid{grid-template-columns:minmax(0,1fr)}.gas-range-page .oven-editorial-grid article{min-height:0}.gas-range-page .top-inner nav{display:none}}
 @media(prefers-reduced-motion:reduce){.gas-range-page .gas-photo-media img{transition:none}}
+
+
+/* Gas hero: full-bleed photo, matching coffee-page contact panel, responsive nav. */
+.gas-range-page .gas-range-hero{position:relative;isolation:isolate;overflow:hidden;min-height:680px;padding:24px 0 42px;background:#101112;border:0}
+.gas-range-page .gas-range-hero>.gas-range-photo{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#171412;pointer-events:none}
+.gas-range-page .gas-range-photo img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.gas-range-page .gas-range-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,14,.98) 0%,rgba(13,13,14,.92) 28%,rgba(13,13,14,.58) 53%,rgba(13,13,14,.2) 100%),linear-gradient(0deg,rgba(13,13,14,.64),transparent 30%,transparent 80%,rgba(13,13,14,.28));pointer-events:none}
+.gas-range-page .gas-range-hero>.gas-hero-wrap{position:relative;z-index:1;display:block;max-width:1390px}
+.gas-range-page .gas-range-hero .crumbs{color:#e1d8ce;margin-bottom:12px}
+.gas-range-page .gas-hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.62fr);gap:clamp(34px,6vw,92px);align-items:center;min-height:570px}
+.gas-range-page .gas-hero-copy{max-width:760px;padding:36px 0}
+.gas-range-page .gas-range-hero h1{max-width:760px;font-size:clamp(48px,5.6vw,82px);line-height:1.04;letter-spacing:-.045em;margin:22px 0}
+.gas-range-page .gas-hero-copy>p{font-size:18px;line-height:1.65;max-width:680px;color:#f0e9e2;text-shadow:0 2px 12px #000}
+.gas-range-page .gas-hero-copy .hero-benefits{gap:20px;flex-wrap:wrap}
+.gas-range-page .gas-hero-contact{width:100%;max-width:390px;justify-self:end;padding:28px;border:1px solid #d27b2f;border-radius:23px;background:rgba(30,23,19,.96);color:#fff;box-shadow:0 22px 68px #0008;backdrop-filter:blur(8px)}
+.gas-range-page .gas-hero-contact h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:26px;line-height:1.2;font-weight:800;color:#fff}
+.gas-range-page .gas-hero-contact h2 svg,.gas-range-page .gas-hero-contact>small svg{color:#ff941f;flex:none}
+.gas-range-page .gas-hero-contact>p{margin:0 0 20px;color:#cfc4ba;font-size:14px}
+.gas-range-page .gas-contact-number{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px;border-radius:13px;background:#f6f3f0;color:#171514;font-size:clamp(17px,1.6vw,21px);font-weight:850;text-decoration:none;white-space:nowrap}
+.gas-range-page .gas-contact-number svg{color:#f18113;flex:none}
+.gas-range-page .gas-hero-contact ul{display:grid;gap:12px;margin:19px 0 20px;padding:16px 0 0;border-top:1px solid #ffffff20;list-style:none}
+.gas-range-page .gas-hero-contact li{position:relative;padding-left:22px;color:#e5ddd5;font-size:13px;line-height:1.45}
+.gas-range-page .gas-hero-contact li:before{content:"✓";position:absolute;left:0;color:#ff9b27;font-weight:900}
+.gas-range-page .gas-contact-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:14px 18px;font-size:16px;font-weight:800}
+.gas-range-page .gas-hero-contact>small{display:flex;align-items:flex-start;gap:7px;margin-top:14px;color:#bdb2a8;font-size:11px;line-height:1.45}
+.gas-range-page .gas-range-hero .gas-hero-note{max-width:670px}
+.gas-range-page .top-inner .codera-mobile-menu{display:none}
+.gas-range-page .top-inner .codera-mobile-menu summary{color:#fff;cursor:pointer;font-size:0;list-style:none}
+.gas-range-page .top-inner .codera-mobile-menu summary::-webkit-details-marker{display:none}
+.gas-range-page .top-inner .codera-mobile-menu summary:before{content:"☰";font-size:21px}
+.gas-range-page .top-inner .codera-mobile-menu>div{position:absolute;z-index:20;right:12px;top:calc(100% - 2px);display:grid;min-width:210px;padding:10px;background:#171717;border:1px solid #45413d;border-radius:12px;box-shadow:0 14px 36px #0008}
+.gas-range-page .top-inner .codera-mobile-menu>div a{padding:11px;color:#fff;text-decoration:none}
+@media(max-width:1120px){
+ .gas-range-page .top-inner nav{display:none}
+ .gas-range-page .top-inner .codera-mobile-menu{display:block;position:relative}
+ .gas-range-page .gas-hero-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.68fr);gap:32px}
+ .gas-range-page .gas-hero-contact{padding:24px}
+}
+@media(max-width:820px){
+ .gas-range-page .gas-range-hero{min-height:0;padding:16px 0 30px}
+ .gas-range-page .gas-range-photo img{object-position:66% center}
+ .gas-range-page .gas-range-photo:after{background:linear-gradient(90deg,rgba(13,13,14,.96),rgba(13,13,14,.72) 58%,rgba(13,13,14,.5)),linear-gradient(0deg,rgba(13,13,14,.9),transparent 34%,rgba(13,13,14,.25))}
+ .gas-range-page .gas-hero-layout{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;align-items:start}
+ .gas-range-page .gas-hero-copy{padding:30px 0 8px}
+ .gas-range-page .gas-range-hero h1{font-size:clamp(44px,9vw,66px);max-width:700px}
+ .gas-range-page .gas-hero-contact{justify-self:start;max-width:460px;margin:14px 0 0}
+}
+@media(max-width:600px){
+ .gas-range-page .gas-range-hero{padding:12px 0 24px}
+ .gas-range-page .gas-range-hero>.gas-hero-wrap{padding-inline:18px}
+ .gas-range-page .gas-range-hero .crumbs{margin-bottom:4px;font-size:12px}
+ .gas-range-page .gas-hero-copy{padding-top:18px}
+ .gas-range-page .gas-range-hero h1{font-size:clamp(39px,11vw,54px);line-height:1.02;margin:16px 0}
+ .gas-range-page .gas-hero-copy>p{font-size:16px;line-height:1.55}
+ .gas-range-page .gas-hero-copy .hero-benefits{gap:10px 16px;margin:18px 0}
+ .gas-range-page .gas-hero-copy .hero-benefits span{font-size:12px}
+ .gas-range-page .gas-hero-copy .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .gas-range-page .gas-hero-copy .hero-actions .btn{justify-content:center;min-height:50px}
+ .gas-range-page .gas-hero-contact{max-width:none;padding:20px;border-radius:18px}
+ .gas-range-page .gas-hero-contact h2{font-size:22px}
+ .gas-range-page .gas-contact-number{min-height:54px;font-size:18px}
+ .gas-range-page .gas-hero-contact ul{gap:9px;margin:15px 0}
+}
+@media(prefers-reduced-motion:reduce){.gas-range-page .gas-hero-contact{backdrop-filter:none}}
