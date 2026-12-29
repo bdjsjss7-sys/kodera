@@ -17,6 +17,7 @@ Codera — самостоятельная русскоязычная платф�
 | [CATALOG_RULES.md](CATALOG_RULES.md) | Происхождение данных, подтверждение и подсчёт записей |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Проверенный снимок, ограничения и расхождения |
 | [RANGE_HOOD_SECTION.md](RANGE_HOOD_SECTION.md) | Маршруты вытяжек, проверки и источники |
+| [CLEANER_EXPERT_STAGE_3.md](CLEANER_EXPERT_STAGE_3.md) | Наполнение роботов и пылесосов, источники и приёмка |
 | [COFFEE_EXPERT_STAGE_2.md](COFFEE_EXPERT_STAGE_2.md) | Наполнение кофемашин, источники, границы подтверждения и проверка |
 | [CONTENT_EXPANSION_PLAN.md](CONTENT_EXPANSION_PLAN.md) | 12 этапов развития всего сайта, порядок и приёмка |
 | [EXPERT_CONTENT_STANDARD.md](EXPERT_CONTENT_STANDARD.md) | Обязательный стандарт экспертного наполнения, доказательств, безопасности и QA |

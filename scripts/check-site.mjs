@@ -32,6 +32,32 @@ try{
   const brandService=await get(link.replace("/spravochnik/kofemashiny/","/grodno/remont-kofemashin/"));assert.match(brandService,/noindex/i);assert.match(brandService,/Особенности диагностики/);
  }
  assert.equal(checked,112,"Diagnostic pages");
+
+// Stage 3: confirm rendered expert content, article links and retained diagnostic addresses.
+ const robotService="/grodno/remont-robotov-pylesosov/", vacuumService="/grodno/remont-pylesosov/";
+ const robotHtml=await get(robotService), vacuumHtml=await get(vacuumService);
+ for(const [html,count,prefix] of [[robotHtml,8,"robot"],[vacuumHtml,6,"vacuum"]]){
+  assert.match(html,/id="expert-guide"/);assert.match(html,/Что сообщить мастеру/);
+  const marker=new RegExp('id="'+prefix+'-(map|dock|power|air|empty|mop|tray|dry|pulse|runtime|brush|dust|tank|wet)"','g');
+  assert.equal([...html.matchAll(marker)].length,count,"Expert scenario count");
+ }
+ for(const [slug,html,servicePath] of [["robot-map-vs-navigation",robotHtml,robotService],["robot-dock-troubleshooting",robotHtml,robotService],["robot-station-water-and-dust",robotHtml,robotService],["vacuum-stops-during-cleaning",vacuumHtml,vacuumService],["wet-vacuum-water-flow",vacuumHtml,vacuumService]]){
+  const path="/poleznoe/"+slug+"/";assert(html.includes('href="'+path+'"'),"Missing service link "+path);
+  const article=await get(path);assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="'+servicePath+'#expert-guide"'));
+ }
+ const robotData=await import("../src/lib/robot-data.ts");
+ const vacuumData=await import("../src/lib/vacuum-data.ts");
+ const robotSlug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ let robotChecked=0;
+ for(const g of robotData.robotErrors)for(const e of g.entries){const detail=await get("/spravochnik/roboty-pylesosy/"+robotSlug(g.brand)+"/"+e.id+"/");assert.match(detail,/noindex/i);assert.match(detail,/Безопасность:/);robotChecked++}
+ assert.equal(robotChecked,156);
+ for(const g of robotData.robotFaultGroups){const detail=await get(robotService+"diagnostika/"+g.id+"/");assert.match(detail,/noindex/i);assert.match(detail,/Направление проверки/);}
+ for(const e of vacuumData.vacuumEntries){const detail=await get(vacuumService+"diagnostika/"+e.id+"/");assert.match(detail,/noindex/i);assert.match(detail,/Безопасность:/);}
+ assert.equal(vacuumData.vacuumEntries.length,49);
+ for(const b of ["Roborock","Dreame","Xiaomi","Ecovacs","iRobot","Polaris","Samsung","Lydsto","Viomi","Midea","Roidmi","Eufy","Yeedi","360","ILIFE","Hobot","Kitfort","Tefal"]){const detail=await get(robotService+"brand/"+robotSlug(b)+"/");assert.match(detail,/noindex/i);assert(detail.includes(robotService+"#expert-guide"));}
+ for(const b of ["Dyson","Dreame","Samsung","LG","Tineco","Xiaomi","Bosch","Philips","Polaris","Karcher","Thomas","Rowenta","Miele","Electrolux","Bissell","Deerma","Kitfort","Jimmy"]){const detail=await get(vacuumService+"brand/"+b.toLowerCase()+"/");assert.match(detail,/noindex/i);assert(detail.includes(vacuumService+"#expert-guide"));}
+ console.log("OK: 14 cleaner scenarios, 5 articles, 156 robot codes, 6 robot fault groups, 49 vacuum diagnostics, 36 brand services.");
+
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");
