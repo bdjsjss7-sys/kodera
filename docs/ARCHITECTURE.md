@@ -44,3 +44,7 @@ Next.js 16.4.6 App Router, React 19.2, TypeScript, Tailwind CSS 4 и Lucide. П�
 Маршруты /grodno/uslugi-santehnika/ и /grodno/uslugi-elektrika/ используют TradePage и TradeTools. Данные в src/lib/trades/water.ts и power.ts. Первое поле неисправности соответствует индексу группы оборудования и номеру файла в public/trades/<slug>/. При перестановке групп сверить связи и фотографии. Изображения сгенерированы для этих страниц. Марки подключаемых приборов берутся из общей библиотеки LocalBrandLogo.
 
 В src/lib/trades/types.ts заполнить rates[slug] по точному названию работы в BYN за единицу после утверждения. Отсутствие цены оставляет запрос расчёта по телефону. Перед расширением географии проверить servicePath, город в TradePage, CallPreparation и validateLead. Для теста на локальном npm start с отключёнными заявками выполнить CODERA_CHROMIUM_PATH=/usr/bin/chromium node scripts/check-trades.mjs.
+
+## Экспертное наполнение
+
+Актуальная полная инвентаризация файловых шаблонов на 29 декабря 2026: [CONTENT_AUDIT_STAGE_1.md](CONTENT_AUDIT_STAGE_1.md), [content-inventory.json](content-inventory.json). Эти документы дополняют историческую карту выше. Целевой контракт редакционных данных и постепенное переиспользование компонентов описаны в [EXPERT_CONTENT_STANDARD.md](EXPERT_CONTENT_STANDARD.md); текущие URL и существующие источники данных сохраняются.

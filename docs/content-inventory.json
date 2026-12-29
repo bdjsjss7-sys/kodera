@@ -1,0 +1,253 @@
+{
+  "baselineCommit": "9781d8650acc17e3f259761332cf014f280c865b",
+  "scope": "Source page templates, not generated URLs or Google index coverage",
+  "services": [
+    {
+      "slug": "remont-duhovyh-shkafov",
+      "stage": 5,
+      "status": "published",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-duhovyh-shkafov/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-duhovyh-shkafov/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-duhovyh-shkafov/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-elektroplit",
+      "stage": 5,
+      "status": "published",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-elektroplit/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-elektroplit/diagnostika/[fault]/page.tsx",
+        "src/app/grodno/remont-elektroplit/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-gazovyh-plit",
+      "stage": 5,
+      "status": "published",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-gazovyh-plit/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-gazovyh-plit/diagnostika/[fault]/page.tsx",
+        "src/app/grodno/remont-gazovyh-plit/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-holodilnikov",
+      "stage": 6,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-holodilnikov/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-holodilnikov/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-holodilnikov/page.tsx",
+        "src/app/grodno/remont-holodilnikov/tip/[kind]/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-kofemashin",
+      "stage": 2,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-kofemashin/[brand]/page.tsx",
+        "src/app/grodno/remont-kofemashin/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-kondicionerov",
+      "stage": 6,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-kondicionerov/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-mikrovolnovok",
+      "stage": 6,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-mikrovolnovok/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-mikrovolnovok/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-mikrovolnovok/page.tsx",
+        "src/app/grodno/remont-mikrovolnovok/tip/[kind]/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-parogeneratorov",
+      "stage": 6,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-parogeneratorov/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-posudomoechnyh-mashin",
+      "stage": 4,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-posudomoechnyh-mashin/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-posudomoechnyh-mashin/neispravnosti/[symptom]/page.tsx",
+        "src/app/grodno/remont-posudomoechnyh-mashin/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-pylesosov",
+      "stage": 3,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-pylesosov/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-pylesosov/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-pylesosov/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-robotov-pylesosov",
+      "stage": 3,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-robotov-pylesosov/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-robotov-pylesosov/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-robotov-pylesosov/model/[model]/page.tsx",
+        "src/app/grodno/remont-robotov-pylesosov/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-stiralnyh-mashin",
+      "stage": 4,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-stiralnyh-mashin/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-sushilnyh-mashin",
+      "stage": 4,
+      "status": "published",
+      "indexApproved": true,
+      "templates": [
+        "src/app/grodno/remont-sushilnyh-mashin/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-varochnyh-paneley",
+      "stage": 5,
+      "status": "published",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-varochnyh-paneley/[kind]/page.tsx",
+        "src/app/grodno/remont-varochnyh-paneley/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-varochnyh-paneley/diagnostika/[fault]/page.tsx",
+        "src/app/grodno/remont-varochnyh-paneley/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-vodonagrevateley",
+      "stage": 6,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-vodonagrevateley/page.tsx"
+      ]
+    },
+    {
+      "slug": "remont-vytyazhek",
+      "stage": 5,
+      "status": "published",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/remont-vytyazhek/brand/[brand]/page.tsx",
+        "src/app/grodno/remont-vytyazhek/diagnostika/[id]/page.tsx",
+        "src/app/grodno/remont-vytyazhek/page.tsx",
+        "src/app/grodno/remont-vytyazhek/tip/[kind]/page.tsx"
+      ]
+    },
+    {
+      "slug": "uslugi-elektrika",
+      "stage": 7,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/uslugi-elektrika/page.tsx"
+      ]
+    },
+    {
+      "slug": "uslugi-santehnika",
+      "stage": 7,
+      "status": "preview",
+      "indexApproved": false,
+      "templates": [
+        "src/app/grodno/uslugi-santehnika/page.tsx"
+      ]
+    }
+  ],
+  "otherTemplates": [
+    "src/app/instrukcii/[category]/[model]/page.tsx",
+    "src/app/instrukcii/[category]/page.tsx",
+    "src/app/instrukcii/kondicionery/page.tsx",
+    "src/app/instrukcii/page.tsx",
+    "src/app/instrukcii/parogeneratory/page.tsx",
+    "src/app/instrukcii/vodonagrevateli/page.tsx",
+    "src/app/page.tsx",
+    "src/app/poleznoe/[slug]/page.tsx",
+    "src/app/poleznoe/page.tsx",
+    "src/app/privacy/page.tsx",
+    "src/app/spravochnik/holodilniki/[id]/page.tsx",
+    "src/app/spravochnik/holodilniki/page.tsx",
+    "src/app/spravochnik/kofemashiny/[brand]/[error]/page.tsx",
+    "src/app/spravochnik/kofemashiny/[brand]/page.tsx",
+    "src/app/spravochnik/kofemashiny/page.tsx",
+    "src/app/spravochnik/kondicionery/page.tsx",
+    "src/app/spravochnik/kuhonnye-vytyazhki/[id]/page.tsx",
+    "src/app/spravochnik/kuhonnye-vytyazhki/page.tsx",
+    "src/app/spravochnik/mikrovolnovye-pechi/[id]/page.tsx",
+    "src/app/spravochnik/mikrovolnovye-pechi/page.tsx",
+    "src/app/spravochnik/parogeneratory/page.tsx",
+    "src/app/spravochnik/posudomoechnye-mashiny/[brand]/[code]/page.tsx",
+    "src/app/spravochnik/posudomoechnye-mashiny/[brand]/page.tsx",
+    "src/app/spravochnik/posudomoechnye-mashiny/page.tsx",
+    "src/app/spravochnik/roboty-pylesosy/[brand]/[id]/page.tsx",
+    "src/app/spravochnik/roboty-pylesosy/page.tsx",
+    "src/app/spravochnik/vodonagrevateli/page.tsx"
+  ],
+  "published": [
+    "remont-duhovyh-shkafov",
+    "remont-elektroplit",
+    "remont-gazovyh-plit",
+    "remont-kofemashin",
+    "remont-posudomoechnyh-mashin",
+    "remont-pylesosov",
+    "remont-robotov-pylesosov",
+    "remont-stiralnyh-mashin",
+    "remont-sushilnyh-mashin",
+    "remont-varochnyh-paneley",
+    "remont-vytyazhek"
+  ],
+  "preview": [
+    "remont-holodilnikov",
+    "remont-kondicionerov",
+    "remont-mikrovolnovok",
+    "remont-parogeneratorov",
+    "remont-vodonagrevateley",
+    "uslugi-elektrika",
+    "uslugi-santehnika"
+  ],
+  "indexApproved": [
+    "remont-kofemashin",
+    "remont-posudomoechnyh-mashin",
+    "remont-pylesosov",
+    "remont-robotov-pylesosov",
+    "remont-stiralnyh-mashin",
+    "remont-sushilnyh-mashin"
+  ]
+}
