@@ -1,4 +1,5 @@
 import styles from "./coffee.module.css";
+import {CoffeeDiagnosticGuide,CoffeeCareGuide} from "./CoffeeExpertSections";
 import { CoderaWordmark } from "@/components/CoderaWordmark";
 import {ManualLibraryLink} from "@/components/ManualLibraryLink";
 import {ArticleCards} from "@/components/ArticleCards";
@@ -13,7 +14,7 @@ import {brandSlug,brandServicePath,guidePath,errorBrands} from "@/lib/coffee-rou
 import {absoluteUrl,coffeeServicePath} from "@/lib/seo";
 export const metadata: Metadata = {
  title:"Ремонт кофемашин в Гродно — выезд на дом",
- description:"Ремонт и обслуживание кофемашин в Гродно. Неисправности, коды ошибок 21 марки, диагностика и варианты ремонта. Телефон +375 (29) 529-36-44.",
+ description:"Ремонт кофемашин в Гродно: диагностика по симптомам, коды ошибок 21 марки, обслуживание, цены в BYN и согласование выезда.",
  alternates:{canonical:coffeeServicePath},
  openGraph:{type:"website",locale:"ru_BY",title:"Ремонт кофемашин в Гродно | Codera",description:"Диагностика по модели и симптомам, примеры стоимости в BYN и согласование выезда в Гродно.",url:absoluteUrl(coffeeServicePath),images:[{url:"/coffee-hero-hq.webp",alt:"Кофемашина Codera"}]},
  twitter:{card:"summary_large_image",images:["/coffee-hero-hq.webp"]}
@@ -87,10 +88,10 @@ const steps=[
  ["05","Результат","Выполняем ремонт и объясняем результат"]
 ];
 const machineTypes=[
- {name:"Автоматические",detail:"Кофемашины со встроенной кофемолкой и автоматическим приготовлением напитков.",icon:Coffee},
- {name:"Рожковые",detail:"Модели с холдером, помпой, бойлером или термоблоком.",icon:Settings2},
- {name:"Капсульные",detail:"Компактные системы с капсулами, помпой и узлом прокалывания.",icon:Droplets},
- {name:"Встраиваемые",detail:"Кофемашины, интегрированные в кухонный гарнитур. Возможность выезда уточняется.",icon:Home}
+ {name:"Автоматические",detail:"В автоматах дозирование, помол, заваривание и подача воды образуют один цикл. Для молочных моделей отдельно уточняют конструкцию капучинатора.",icon:Coffee},
+ {name:"Рожковые",detail:"Рожковые машины используют фильтродержатель. Важны корзина, помол, дозирование кофе и пролив; паровая насадка имеет собственные особенности.",icon:Settings2},
+ {name:"Капсульные",detail:"В капсульных машинах учитывают систему капсул, закрытие головки, подачу воды и индикацию именно этой серии.",icon:Droplets},
+ {name:"Встраиваемые",detail:"Встроенные модели различаются по способу доступа, водоснабжению и конструкции. Не снимайте прибор из ниши самостоятельно; возможность выезда уточняется.",icon:Home}
 ];
 const diagnosticCases=[
   {
@@ -193,9 +194,11 @@ const priceFactors=[
 const prepareItems=[
  "Подготовьте марку и модель с шильдика или документов.",
  "Запишите ошибку на дисплее или сделайте её фотографию.",
- "Если машина протекает или пахнет горелым, отключите питание и не включайте повторно.",
+ "Если машина протекает, искрит, дымит или пахнет горелым, прекратите использование, обесточьте её, если безопасно, и не включайте повторно.",
  "Освободите место вокруг прибора и сохраните комплектующие, которые уже снимали.",
- "Сообщите, проводилась ли ранее чистка, ремонт или замена деталей."
+ "Сообщите, проводилась ли ранее чистка, ремонт или замена деталей.",
+ "Уточните, в каком режиме возник сбой: запуск, помол, приготовление, молоко, горячая вода или промывка.",
+ "Если ошибка мигает, запишите цвет и последовательность индикации; не запускайте опасно неисправный прибор ради видео."
 ];
 const faq=[
  ["Нужно ли самостоятельно разбирать кофемашину до приезда мастера?","Нет. При работе с электрическими и нагревательными узлами самостоятельная разборка может быть опасной. Лучше сообщить симптомы и модель."],
@@ -206,7 +209,12 @@ const faq=[
  ["Какие марки кофемашин вы обслуживаете?","В перечне — De’Longhi, Philips, Saeco, Bosch, Siemens, Jura, Nivona, Krups, Melitta и другие. Возможность ремонта конкретной модели уточняется при обращении."],
  ["Сколько времени занимает ремонт?","Это зависит от неисправности и наличия запчастей. Срок специалист уточнит после диагностики."],
  ["Можно ли вызвать мастера по Гродно?","Да, оставьте обращение по телефону. Адрес и возможность выезда согласуем перед назначением мастера."],
- ["Есть ли гарантия?","На все виды выполненных работ предусмотрена гарантия до 24 месяцев. Конкретный срок и покрытие согласуются и фиксируются при оформлении заказа."]
+ ["Есть ли гарантия?","На все виды выполненных работ предусмотрена гарантия до 24 месяцев. Конкретный срок и покрытие согласуются и фиксируются при оформлении заказа."],
+ ["Почему кофе стал слабым, хотя крепость установлена на максимум?","Параметр крепости и объём напитка различаются. У автоматов проверяют дозирование, помол и заваривание; по вкусу или виду жмыха нельзя установить причину."],
+ ["Вода в поддоне всегда означает поломку?","У ряда автоматических моделей штатная промывка направляет часть воды в поддон. Если количество внезапно изменилось, вода появляется в простое или под корпусом, требуется оценка ситуации."],
+ ["Нужно ли снимать заварочный блок для очистки?","Только если это предусмотрено именно вашей моделью. У одних автоматов блок съёмный, у других уход выполняется встроенной программой. Не извлекайте детали силой."],
+ ["Можно ли заменить очиститель молочной системы средством от накипи?","Нет, задачи у этих средств разные. Используйте только подходящее средство и предусмотренную производителем программу."],
+ ["Что делать, если ошибка повторилась после чистки?","Запишите точную индикацию, программу и этап остановки. Не повторяйте очистку вслепую: причина может не относиться к загрязнению."]
 ];
 export default function CoffeePage(){const structuredData={"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":absoluteUrl("/#organization"),name:"Codera",url:absoluteUrl("/"),telephone:phone},{"@type":"Service","@id":absoluteUrl(coffeeServicePath+"#service"),name:"Ремонт кофемашин в Гродно",serviceType:"Ремонт кофемашин",url:absoluteUrl(coffeeServicePath),provider:{"@id":absoluteUrl("/#organization")},areaServed:{"@type":"City",name:"Гродно",containedInPlace:{"@type":"Country",name:"Беларусь"}}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Главная",item:absoluteUrl("/")},{"@type":"ListItem",position:2,name:"Ремонт кофемашин в Гродно",item:absoluteUrl(coffeeServicePath)}]}]};return <div className={`coffee-page ${styles.coffee}`}><link rel="preload" as="image" href="/coffee-hero-mobile.webp" media="(max-width: 760px)"/><link rel="preload" as="image" href="/coffee-hero-hq.webp" media="(min-width: 761px)"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
  <header className="topbar"><div className="container top-inner"><Link className="logo" href="/"><CoderaWordmark /></Link><span className="top-sub">Выездной сервис<br/>бытовой техники</span><nav aria-label="Основное меню"><a href="#problems">Неисправности</a><a href="#brands">Бренды</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Стоимость</a><a href="#warranty">Гарантия</a><a href="#care">Уход</a><a href="#faq">Вопросы</a></nav><details className="codera-mobile-menu"><summary aria-label="Открыть меню">☰</summary><div><a href="#problems">Неисправности</a><a href="#brands">Производители</a><a href="#error-codes">Коды ошибок</a><a href="#prices">Цены</a><a href="#warranty">Гарантия</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></div></details><span className="location"><MapPin size={16}/>Гродно</span><a className="top-phone" href={`tel:${phone}`}><Phone size={17}/>{phoneDisplay}</a><a href={`tel:${phone}`} className="btn primary top-cta">Позвонить</a></div></header>
@@ -244,10 +252,11 @@ export default function CoffeePage(){const structuredData={"@context":"https://s
  </div>
  </section>
  <section className="section diagnostics-section" id="diagnostics"><div className="container">
- <div className="diagnostic-intro"><div><span className="eyebrow orange">03 / ДИАГНОСТИКА</span><h2>Одна проблема.<br/><em>Несколько возможных причин.</em></h2></div><p>Хороший ремонт начинается с поиска причины, а не с гадания по описанию поломки. Ниже 14 распространённых неисправностей, способы диагностики и возможные варианты ремонта.</p></div>
+ <div className="diagnostic-intro"><div><span className="eyebrow orange">03 / ДИАГНОСТИКА</span><h2>Одна проблема.<br/><em>Несколько возможных причин.</em></h2></div><p>Хороший ремонт начинается с поиска причины, а не с гадания по описанию поломки. Ниже {diagnosticCases.length} распространённых неисправностей, направления диагностики и возможные варианты ремонта.</p></div>
  <div className="compact-fault-grid">{diagnosticCases.map((item,i)=><details key={item.title} className="compact-fault"><summary><span className="fault-no">{String(i+1).padStart(2,"0")}</span><strong>{item.title}</strong><span className="fault-plus" aria-hidden="true">+</span></summary><div className="fault-body"><p><b>Причины:</b> {item.cause}</p><p><b>Диагностика:</b> {item.next}</p><p><b>Решение:</b> {item.solution}</p></div></details>)}</div>
  <div className="diagnostic-footer"><span><ShieldCheck size={20}/> Никакой замены деталей без согласования стоимости</span><a href={`tel:${phone}`} className="btn primary"><Phone size={17}/> Обсудить неисправность</a></div>
  </div></section>
+ <CoffeeDiagnosticGuide/>
  <section className="section container brand-error-section" id="error-codes">
  <div className="section-heading"><span className="eyebrow orange">04 / СПРАВОЧНИК ОШИБОК</span><h2>Коды ошибок кофемашин по производителям</h2><p>Выберите марку и найдите сообщение на дисплее. Справочник помогает понять неисправность и безопасные первые действия. Значения зависят от серии и модели; сервисные коды не универсальны.</p></div>
  <ApplianceErrorSearch groups={coffeeSearchGroups} example="E01, Error 8, General Alarm"/>
@@ -264,6 +273,7 @@ export default function CoffeePage(){const structuredData={"@context":"https://s
   <div className="editorial-photo-text"><span className="eyebrow orange">НЕ ТОЛЬКО ПОЧИНИТЬ</span><h2>Чтобы кофемашина работала стабильно, важно устранить причину</h2><p>Слабый напиток, течь, неправильный помол или ошибка на дисплее могут выглядеть похоже, но требовать разных работ. Сначала диагностика, затем понятное объяснение и согласование стоимости.</p><a className="quiet-arrow" href="#estimate">Как формируется цена <ArrowRight size={18}/></a></div>
 </section>
  <section className="section care-section" id="care"><div className="container"><div className="care-heading"><div><span className="eyebrow orange">ПОЛЕЗНО ЗНАТЬ</span><h2>Как продлить срок службы кофемашины</h2><p>Несложные действия помогают поддерживать гигиену и исправность техники. Всегда ориентируйтесь на руководство именно вашей модели.</p></div><div className="care-emblem"><Coffee size={45}/></div></div><div className="care-grid">{careItems.map(([title,description],i)=><article className="care-card" key={title}><div className="care-index">{String(i+1).padStart(2,"0")}</div><h3>{title}</h3><p>{description}</p></article>)}</div><div className="safety-note"><AlertTriangle size={23}/><p><strong>Если есть запах гари, дым, искрение или течь рядом с электрикой,</strong> прекратите использование, обесточьте прибор, если это безопасно, и обратитесь к специалисту. Не разбирайте подключённую к сети кофемашину.</p></div></div></section>
+ <CoffeeCareGuide/>
  <section className="section container" id="prepare"><div className="prepare-panel"><div><span className="eyebrow orange">ПЕРЕД ОБРАЩЕНИЕМ</span><h2>Что подготовить для диагностики</h2><p>Эти сведения помогут точнее описать неисправность и сократить лишние уточнения.</p></div><ol>{prepareItems.map(text=><li key={text}><span><Check size={17}/></span>{text}</li>)}</ol></div></section>
  <section className="container section"><div className="local-grid"><div><span className="eyebrow orange">ВАШ ГОРОД</span><h2>Выезд по Гродно и ближайшим районам</h2><p>Страница предназначена для клиентов из Гродно. Адрес, модель кофемашины, наличие нужных запчастей и время выезда уточняются индивидуально.</p><div className="districts">{["Центр","Девятовка","Ольшанка","Вишневец","Форты","Погораны"].map(x=><span key={x}><MapPin size={14}/>{x}</span>)}</div></div><div className="local-info"><MapPin size={30}/><h3>Обслуживание на дому</h3><p>Назовите свой адрес. Мы подтвердим возможность выезда и детали обращения.</p><a href={`tel:${phone}`} className="btn primary">Уточнить выезд <ArrowRight size={16}/></a></div></div></section>
  <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow orange">ОТВЕТЫ НА ВОПРОСЫ</span><h2>Часто спрашивают</h2><p>Без мелкого шрифта и обещаний, которые нельзя проверить.</p></div><div className="faq-list">{faq.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></div></section>
