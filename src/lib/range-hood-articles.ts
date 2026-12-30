@@ -1,3 +1,4 @@
+import {hoodExpertArticles} from "@/lib/expert-content/hood-articles";
 import type { Article } from "@/lib/articles";
 
 export const rangeHoodArticles = [
@@ -31,4 +32,5 @@ export const rangeHoodArticles = [
       {heading:"Подготовьте точный индекс",text:"Сфотографируйте доступный шильдик целиком, не снимая тяжёлый корпус. Внешне похожие панели и двигатели не обязательно взаимозаменяемы."},
     ],
   },
+  ...hoodExpertArticles,
 ] satisfies Article[];

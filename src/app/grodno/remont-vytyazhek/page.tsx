@@ -1,3 +1,5 @@
+import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
+import {hoodExpertScenarios} from "@/lib/expert-content/hood-guide";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, Fan, Plug, Lightbulb, Volume2, Wind, TriangleAlert } from "lucide-react";
@@ -67,7 +69,7 @@ export default function RangeHoodPage() {
         <Heading title="Диагностика по симптомам">Найдите признак и посмотрите, что можно проверить без разборки. При дыме, запахе гари, перегреве или повторном срабатывании автомата прекратите эксплуатацию.</Heading>
         <RangeHoodDiagnosticSearch items={rangeHoodSymptoms} base={rangeHoodFaultBase}/>
       </div></section>
-      <section id="types" className="section container">
+      <div className="container"><KitchenExpertGuide title="Как различить автоматику, шум и остановку вытяжки" scenarios={hoodExpertScenarios} manuals="/instrukcii/kuhonnye-vytyazhki/"/></div><section id="types" className="section container">
         <Heading title="Типы кухонных вытяжек">Конструкция, монтаж, управление и режим вентиляции описывают разные свойства одной модели.</Heading>
         <div className="rh-cards rh-type-cards">{rangeHoodTypes.map(type=><article className="rh-card" key={type.id}>
           <Image unoptimized src={`/range-hoods/${type.id}.webp`} width={512} height={512} alt={type.title}/>
