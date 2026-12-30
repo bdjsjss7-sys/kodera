@@ -1,3 +1,4 @@
+import {hobRangeExpertArticles} from "@/lib/expert-content/hob-range-articles";
 import {ovenExpertArticles} from "@/lib/expert-content/oven-articles";
 import {laundryExpertArticles} from "@/lib/expert-content/laundry-articles";
 import {dishwasherExpertArticles} from "@/lib/expert-content/dishwasher-articles";
@@ -219,6 +220,6 @@ const rows = [
 ["range","range-repair-or-replace","Когда выгодно ремонтировать электрическую плиту","Выбор решения","Как оценить состояние прибора и стоимость восстановления.","Локальная неисправность не означает необходимость замены всей плиты.","Уточните цену диагностики, стоимость деталей и состояние других узлов. Сравните полную смету с покупкой новой техники.","Не выбирайте запчасти только по внешнему виду и не откладывайте устранение опасных повреждений.","При повторном срабатывании защиты прекратите эксплуатацию до проверки."]
 ] as const;
 const existingArticles:Article[]=rows.map(([category,slug,title,kind,description,...body])=>({category,slug,title,kind,description,sections:body.map((text,i)=>({heading:["Что важно понимать","Практические рекомендации","Чего избегать","Когда нужна диагностика"][i],text}))}));
-export const articles:Article[]=[...existingArticles,...coffeeExpertArticles,...cleanerExpertArticles,...dishwasherExpertArticles,...laundryExpertArticles,...ovenExpertArticles,...rangeHoodArticles,...microwaveArticles,...refrigeratorArticles];
+export const articles:Article[]=[...existingArticles,...coffeeExpertArticles,...cleanerExpertArticles,...dishwasherExpertArticles,...laundryExpertArticles,...ovenExpertArticles,...hobRangeExpertArticles,...rangeHoodArticles,...microwaveArticles,...refrigeratorArticles];
 export const articlePath=(a:Article)=>"/poleznoe/"+a.slug+"/";
 export const categoryInfo=(id:ArticleCategory)=>articleCategories.find(c=>c[0]===id)!;
