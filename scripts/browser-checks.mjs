@@ -411,6 +411,21 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await summary.click();
     assert.equal(await cards.nth(1).evaluate(element => element.open), false);
   }
+  const kitchenCounts = {"remont-duhovyh-shkafov":6,"remont-varochnyh-paneley":6,"remont-elektroplit":5,"remont-gazovyh-plit":5,"remont-vytyazhek":5,"remont-varochnyh-paneley/indukcionnye":4,"remont-varochnyh-paneley/elektricheskie":4,"remont-varochnyh-paneley/gazovye":5};
+  const kitchenCount = kitchenCounts[route.replace(/^\/grodno\//,"").replace(/\/$/,"")];
+  if (kitchenCount) {
+    const guide = page.locator("#expert-guide");
+    assert.equal(await guide.count(),1);
+    const cards = guide.locator("details");
+    assert.equal(await cards.count(),kitchenCount);
+    assert.equal(await cards.first().evaluate(element=>element.open),true);
+    const summary=cards.nth(1).locator("summary");
+    if ([390,1440].includes(width)){await summary.focus();await page.keyboard.press("Enter");}else await summary.click();
+    assert.equal(await cards.nth(1).evaluate(element=>element.open),true);
+    assert.ok(await cards.nth(1).getByText("Что сообщить мастеру").isVisible());
+    await summary.click();
+    assert.equal(await cards.nth(1).evaluate(element=>element.open),false);
+  }
   if (![390, 1440].includes(width)) return;
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);
@@ -435,6 +450,12 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await symptom.selectOption("smell");
     assert.match(await result.innerText(), /Аварийная ситуация/);
     assert.equal(await result.getByRole("link").count(), 0);
+  } else if (route.startsWith("/grodno/remont-varochnyh-paneley/")) {
+    const calc=page.locator(".hob-calc"), type=calc.locator("select").first(), output=calc.locator("output");
+    await type.selectOption("gazovye");assert.match(await output.innerText(),/газовой службой/);assert.equal(await calc.locator("input").first().isDisabled(),true);
+    await type.selectOption("indukcionnye");assert.match(await output.innerText(),/BYN/);assert.equal(await calc.locator("input").first().isEnabled(),true);
+    const amount=async()=>Number((await output.innerText()).match(/([\d.,]+)\s*BYN/)[1].replace(",","."));
+    const before=await amount();await calc.locator("input").first().fill("37");assert.equal(await amount(),before+37);
   } else {
     if (!route.includes("remont-gazovyh-plit")) await checkCalculators(page);
   }

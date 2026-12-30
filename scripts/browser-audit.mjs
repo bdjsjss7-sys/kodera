@@ -35,7 +35,7 @@ const inventory = (await Promise.all(["grodno", "spravochnik"].map(async prefix 
 const smoke = ["/", "/grodno/remont-kofemashin/", "/grodno/remont-pylesosov/",
   "/grodno/remont-robotov-pylesosov/", "/grodno/remont-stiralnyh-mashin/",
   "/grodno/remont-sushilnyh-mashin/", "/grodno/remont-posudomoechnyh-mashin/", "/grodno/remont-elektroplit/", "/instrukcii/",
-  "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-vytyazhek/", "/grodno/remont-gazovyh-plit/"];
+  "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-vytyazhek/", "/grodno/remont-gazovyh-plit/", "/grodno/remont-duhovyh-shkafov/", "/grodno/remont-varochnyh-paneley/", "/grodno/remont-varochnyh-paneley/indukcionnye/", "/grodno/remont-varochnyh-paneley/elektricheskie/", "/grodno/remont-varochnyh-paneley/gazovye/"];
 const brandPages = paths.filter(path => /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/.test(path));
 const routes = [...new Set(values.route ?? (values.full
   ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages]
