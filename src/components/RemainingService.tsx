@@ -1,3 +1,4 @@
+import {airExpertScenarios} from "@/lib/expert-content/air-guide";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {steamExpertScenarios} from "@/lib/expert-content/steam-guide";
 import Image from "next/image";
@@ -206,6 +207,7 @@ export function AirService({ section }: { section: RemainingSection }) {
       <ul className={styles.typeGrid}>{section.types.map(type => <TypeCard key={type[0]} type={type} art="air" image={photos[type[0]]} />)}</ul>
     </section>
     <Diagnostics {...props} image={7} title="Диагностика по работе блоков и индикации" />
+    <div className={styles.wrap}><KitchenExpertGuide title="Как различить проблемы дренажа, режимов и отвода тепла" scenarios={airExpertScenarios} manuals={remainingLibraryPaths[section.slug]} safetyText="Не вскрывайте холодильный контур, не ищите утечку огнём и не осматривайте блок на высоте. При подозрении на утечку прекратите эксплуатацию и обратитесь к специалисту."/></div>
     <ServiceBrands section={section} />
     <Catalog section={section} />
     <WorkList {...props} images={[5, 8]} />
