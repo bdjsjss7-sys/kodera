@@ -411,7 +411,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await summary.click();
     assert.equal(await cards.nth(1).evaluate(element => element.open), false);
   }
-  const kitchenCounts = {"remont-duhovyh-shkafov":6,"remont-varochnyh-paneley":6,"remont-elektroplit":5,"remont-gazovyh-plit":5,"remont-vytyazhek":5,"remont-varochnyh-paneley/indukcionnye":4,"remont-varochnyh-paneley/elektricheskie":4,"remont-varochnyh-paneley/gazovye":5};
+  const kitchenCounts = {"remont-duhovyh-shkafov":6,"remont-varochnyh-paneley":6,"remont-elektroplit":5,"remont-gazovyh-plit":5,"remont-vytyazhek":5,"remont-varochnyh-paneley/indukcionnye":4,"remont-varochnyh-paneley/elektricheskie":4,"remont-varochnyh-paneley/gazovye":5,"remont-holodilnikov":6,"remont-mikrovolnovok":6,"remont-parogeneratorov":6,"remont-kondicionerov":6,"remont-vodonagrevateley":6};
   const kitchenCount = kitchenCounts[route.replace(/^\/grodno\//,"").replace(/\/$/,"")];
   if (kitchenCount) {
     const guide = page.locator("#expert-guide");
@@ -426,6 +426,8 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await summary.click();
     assert.equal(await cards.nth(1).evaluate(element=>element.open),false);
   }
+  if (route === "/grodno/remont-parogeneratorov/") {const recall=page.locator("#steam-recall");assert.equal(await recall.count(),1);assert.equal(await recall.locator("a").getAttribute("href"),"https://www.versunihome.ru/Recall/Index");assert.ok(await recall.isVisible());}
+  if (route === "/grodno/remont-vodonagrevateley/") assert.match(await page.locator("#expert-guide").innerText(),/не отключайте циркуляционный насос/);
   if (![390, 1440].includes(width)) return;
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);

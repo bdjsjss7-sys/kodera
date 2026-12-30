@@ -17,6 +17,7 @@ Codera — самостоятельная русскоязычная платф�
 | [CATALOG_RULES.md](CATALOG_RULES.md) | Происхождение данных, подтверждение и подсчёт записей |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Проверенный снимок, ограничения и расхождения |
 | [RANGE_HOOD_SECTION.md](RANGE_HOOD_SECTION.md) | Маршруты вытяжек, проверки и источники |
+| [REMAINING_EXPERT_STAGE_6.md](REMAINING_EXPERT_STAGE_6.md) | Контрольные точки холодильников, СВЧ, парогенераторов, кондиционеров и водонагревателей |
 | [KITCHEN_EXPERT_STAGE_5.md](KITCHEN_EXPERT_STAGE_5.md) | Контрольные точки кухонной техники, безопасность, источники и приёмка |
 | [CYCLE_EXPERT_STAGE_4.md](CYCLE_EXPERT_STAGE_4.md) | Контрольные точки, этапы программы и экспертное наполнение бельевой техники и ПММ |
 | [CLEANER_EXPERT_STAGE_3.md](CLEANER_EXPERT_STAGE_3.md) | Наполнение роботов и пылесосов, источники и приёмка |

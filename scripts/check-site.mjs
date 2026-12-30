@@ -93,6 +93,17 @@ try{
  for(const [slug,route] of [["oven-heat-modes","remont-duhovyh-shkafov"],["oven-clock-cooling","remont-duhovyh-shkafov"],["hob-power-sharing","remont-varochnyh-paneley"],["hob-auto-stop-noise","remont-varochnyh-paneley"],["hob-radiant-cycling","remont-varochnyh-paneley"],["range-clock-controls","remont-elektroplit"],["range-radiant-vs-fault","remont-elektroplit"],["range-cooling-vs-convection","remont-elektroplit"],["gas-safe-use","remont-gazovyh-plit"],["gas-ignition-install","remont-gazovyh-plit"],["vytyazhka-avtomatika-hob2hood","remont-vytyazhek"],["vytyazhka-shum-i-ostanovka","remont-vytyazhek"]]){const article=await get("/poleznoe/"+slug+"/");assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="/grodno/'+route+'/#expert-guide"'));if(route==="remont-gazovyh-plit")assert.match(article,/href="tel:104"/);}
  const gasMain=await get("/grodno/remont-gazovyh-plit/");assert.match(gasMain,/gas-freestanding\.webp/);assert.match(gasMain,/id="safety"/);
  const gasSmell=await get("/grodno/remont-gazovyh-plit/diagnostika/smell/");assert.match(gasSmell,/href="tel:104"/);assert.doesNotMatch(gasSmell,/Связаться с Codera по электрической части/);
+ const remainingGroups=[["holodilnikov","holodilniki","holodilniki",["holodilnik-poterya-holoda-produkty","holodilnik-klimaticheskiy-klass-i-ustanovka"]],["mikrovolnovok","mikrovolnovye-pechi","mikrovolnovye-pechi",["mikrovolnovka-posuda-i-rezhimy","mikrovolnovka-dvertsa-i-bezopasnost"]],["parogeneratorov","parogeneratory","parogeneratory",["parogenerator-kondensat-i-kapli","parogenerator-pyatna-i-uhod"]],["kondicionerov","kondicionery","kondicionery",["kondicioner-kondensat-i-dozhd","mobilnyy-kondicioner-teplo-i-voda"]],["vodonagrevateley","vodonagrevateli","vodonagrevateli",["vodonagrevatel-zapas-i-protok","vodonagrevatel-posle-otklyucheniya-vody"]]];
+ for(const [route,manual,guide,slugs] of remainingGroups){
+   const service="/grodno/remont-"+route+"/", html=await get(service), manualPath="/instrukcii/"+manual+"/", guidePath="/spravochnik/"+guide+"/";
+   assert.match(html,/id="expert-guide"/);assert.match(html,/Что сообщить мастеру/);assert.match(html,/noindex/i);assert(html.includes('href="'+manualPath+'"'));
+   assert.match(await get(manualPath),/noindex/i);assert.match(await get(guidePath),/noindex/i);
+   for(const slug of slugs){const path="/poleznoe/"+slug+"/";assert(html.includes('href="'+path+'"'));const article=await get(path);assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="'+service+'#expert-guide"'));assert(article.includes('href="'+manualPath+'"'));assert(article.includes('href="'+guidePath+'"'));}
+ }
+ const steam=await get("/grodno/remont-parogeneratorov/");assert.match(steam,/id="steam-recall"/);assert.match(steam,/https:\/\/www\.versunihome\.ru\/Recall\/Index/);
+ const water=await get("/grodno/remont-vodonagrevateley/");assert.match(water,/не отключайте циркуляционный насос/);
+ const waterGuide=await get("/spravochnik/vodonagrevateli/");assert.match(waterGuide,/не отключайте циркуляционный насос/);
+ console.log("OK: 30 remaining appliance scenarios, 10 articles, 5 guides and manual libraries; recall and water safety.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");
