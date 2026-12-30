@@ -1,3 +1,4 @@
+import {waterExpertScenarios} from "@/lib/expert-content/water-guide";
 import {airExpertScenarios} from "@/lib/expert-content/air-guide";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {steamExpertScenarios} from "@/lib/expert-content/steam-guide";
@@ -222,6 +223,7 @@ export function WaterService({ section }: { section: RemainingSection }) {
   const photos = [1, 3, 4];
   return <ServiceFrame {...props}>
     <Diagnostics {...props} image={7} title="Вода не нагревается или прибор отключается?" />
+    <div className={styles.wrap}><KitchenExpertGuide title="Как различить проблемы электрического и косвенного нагрева" scenarios={waterExpertScenarios} manuals={remainingLibraryPaths[section.slug]} customSafety={section.safety}/></div>
     <section className={`${styles.wrap} ${styles.section}`}>
       <div className={styles.sectionHeader}><h2>Виды водонагревателей</h2><p>Полная маркировка помогает различить способ нагрева и исполнение прибора.</p></div>
       <ul className={`${styles.typeGrid} ${styles.waterTypes}`}>{section.types.map((type, i) => <TypeCard key={type[0]} type={type} art="water" image={photos[i]} />)}</ul>
@@ -247,7 +249,7 @@ export function RemainingGuide({section}: {section: RemainingSection}) {
     <section className={styles.section}><h2>Коды ошибок</h2>
       {section.codes?.length ? <ul>{section.codes.map(item => <li key={item.model + item.code}><a href={item.source}>{item.model} · {item.code}</a> — {item.meaning}</li>)}</ul>
         : <p>Расшифровка зависит от модели и серии. Запишите полное обозначение прибора, код или последовательность миганий и проверьте руководство к модели.</p>}
-      <Link href={`${servicePath(section.slug)}#models`}>Перейти к каталогу моделей</Link>
+      <Link href={`${servicePath(section.slug)}#models`}>Перейти к каталогу моделей</Link><p><Link href={`${servicePath(section.slug)}#expert-guide`}>Сравнить похожие симптомы и прочитать статьи</Link></p>
     </section>
   </main><Contact label={section.label} /></div>;
 }
