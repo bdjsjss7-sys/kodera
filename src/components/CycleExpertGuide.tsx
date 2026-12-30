@@ -17,7 +17,7 @@ export function CycleExpertGuide({kind,scenarios}:{kind:CycleKind;scenarios:read
  const c=configuration[kind];
  return <section id="expert-guide" className={`washer-container washer-section washer-tone-light ${styles.section}`} aria-labelledby="expert-guide-heading">
  <div className={styles.intro}><div><h2 id="expert-guide-heading">{c.title}</h2><p>Сравните уже наблюдавшиеся признаки и назовите этап остановки. Последовательность условная: конкретная программа может повторять или пропускать этапы.</p></div><Link href={"/instrukcii/"+c.manuals+"/"} className={styles.link}>Руководства по моделям <ArrowRight size={17}/></Link></div>
- <ol className="washer-districts" aria-label="Основные этапы программы">{c.steps.map(step=><li key={step} style={{listStyle:"none"}}><span>{step}</span></li>)}</ol>
+ <ol className={styles.steps} aria-label="Основные этапы программы">{c.steps.map(step=><li key={step}>{step}</li>)}</ol>
  <CycleSafetyNote kind={kind}/>
  <div className={styles.grid}>{scenarios.map((item,i)=><details key={item.id} id={item.id} className={styles.card} open={i===0}><summary><h3>{item.title}</h3><span aria-hidden="true">+</span></summary><div className={styles.body}><p>{item.contrast}</p><dl><dt>Что сообщить мастеру</dt><dd>{item.observation}</dd><dt>Что различают при диагностике</dt><dd>{item.diagnosis}</dd></dl><ul className={styles.sources}>{item.sources.map(s=><li key={s.url}><a href={s.url} rel="noopener noreferrer">{s.title}</a><span>{s.appliesTo}</span></li>)}</ul>{item.article&&<Link className={styles.link} href={"/poleznoe/"+item.article+"/"}>Подробнее о симптоме <ArrowRight size={15}/></Link>}</div></details>)}</div>
  </section>

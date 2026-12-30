@@ -58,6 +58,36 @@ try{
  for(const b of ["Dyson","Dreame","Samsung","LG","Tineco","Xiaomi","Bosch","Philips","Polaris","Karcher","Thomas","Rowenta","Miele","Electrolux","Bissell","Deerma","Kitfort","Jimmy"]){const detail=await get(vacuumService+"brand/"+b.toLowerCase()+"/");assert.match(detail,/noindex/i);assert(detail.includes(vacuumService+"#expert-guide"));}
  console.log("OK: 14 cleaner scenarios, 5 articles, 156 robot codes, 6 robot fault groups, 49 vacuum diagnostics, 36 brand services.");
 
+ // Stage 4: diagnostics, article cross-links and retained PММ routes.
+ const {washerExpertScenarios,dryerExpertScenarios}=await import("../src/lib/expert-content/laundry-data.ts");
+ const {dishwasherExpertScenarios}=await import("../src/lib/expert-content/dishwasher-data.ts");
+ const {laundryExpertArticles}=await import("../src/lib/expert-content/laundry-articles.ts");
+ const {dishwasherExpertArticles}=await import("../src/lib/expert-content/dishwasher-articles.ts");
+ const cycleArticles=[...laundryExpertArticles,...dishwasherExpertArticles];
+ assert.equal(cycleArticles.length,7);
+ assert.equal(new Set(cycleArticles.map(x=>x.slug)).size,7);
+ for(const [kind,route,manual,scenarios,count] of [
+ ["washer","stiralnyh","stiralnye",washerExpertScenarios,7],
+ ["dryer","sushilnyh","sushilnye",dryerExpertScenarios,7],
+ ["dishwasher","posudomoechnyh","posudomoechnye",dishwasherExpertScenarios,8]]){
+  const servicePath="/grodno/remont-"+route+"-mashin/", manualPath="/instrukcii/"+manual+"-mashiny/";
+  const html=await get(servicePath);
+  assert.match(html,/id="expert-guide"/);assert.match(html,/Что сообщить мастеру/);
+  assert.equal(scenarios.length,count);assert.equal(new Set(scenarios.map(s=>s.id)).size,count);
+  assert(html.includes('href="'+manualPath+'"'));await get(manualPath);
+  for(const s of scenarios){assert(html.includes('id="'+s.id+'"'),s.id);assert.ok(s.sources.length);assert(cycleArticles.some(a=>a.slug===s.article&&a.category===kind));}
+  for(const a of cycleArticles.filter(x=>x.category===kind)){const path="/poleznoe/"+a.slug+"/";assert(html.includes('href="'+path+'"'));const article=await get(path);assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="'+servicePath+'#expert-guide"'));assert(article.includes('href="'+manualPath+'"'));}
+ }
+ const dwService="/grodno/remont-posudomoechnyh-mashin/",dwGuide="/spravochnik/posudomoechnye-mashiny/";
+ const dwHub=await get(dwGuide),dwHtml=await get(dwService);
+ const collect=(html,prefix)=>[...new Set([...html.matchAll(/href="([^"]+)"/g)].map(x=>x[1]).filter(x=>x.startsWith(prefix)))];
+ const groups=collect(dwHub,dwGuide).filter(x=>x.slice(dwGuide.length).split("/").filter(Boolean).length===1);
+ assert.equal(groups.length,15);
+ let dwCodes=0;
+ for(const group of groups){const html=await get(group);assert.match(html,/Безопасность:/);for(const path of collect(html,group).filter(x=>x.slice(group.length).split("/").filter(Boolean).length===1)){const error=await get(path);assert.match(error,/noindex/i);assert.match(error,/Направление диагностики специалиста/);dwCodes++;}}
+ assert.equal(dwCodes,128);
+ for(const [prefix,count] of [[dwService+"brand/",21],[dwService+"neispravnosti/",8]]){const links=collect(dwHtml,prefix);assert.equal(links.length,count);for(const path of links){const html=await get(path);assert.match(html,/noindex/i);assert.match(html,/Безопасность:/);assert(html.includes(dwService+"#expert-guide"));}}
+ console.log("OK: 22 cycle scenarios, 7 articles, 128 dishwasher codes, 21 brands and 8 symptoms.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");

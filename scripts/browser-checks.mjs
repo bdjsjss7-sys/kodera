@@ -395,6 +395,22 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.equal(await details.evaluate(element => element.parentElement.open), !initiallyOpen);
     await details.click();
   }
+  if (/^\/grodno\/remont-(stiralnyh|sushilnyh|posudomoechnyh)-mashin\/$/.test(route)) {
+    const guide = page.locator("#expert-guide");
+    assert.equal(await guide.count(), 1);
+    const cards = guide.locator("details");
+    assert.equal(await cards.count(), route.includes("posudomoechnyh") ? 8 : 7);
+    assert.equal(await cards.first().evaluate(element => element.open), true);
+    const summary = cards.nth(1).locator("summary");
+    if ([390, 1440].includes(width)) {
+      await summary.focus();
+      await page.keyboard.press("Enter");
+    } else await summary.click();
+    assert.equal(await cards.nth(1).evaluate(element => element.open), true);
+    assert.ok(await cards.nth(1).getByText("Что сообщить мастеру").isVisible());
+    await summary.click();
+    assert.equal(await cards.nth(1).evaluate(element => element.open), false);
+  }
   if (![390, 1440].includes(width)) return;
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);
