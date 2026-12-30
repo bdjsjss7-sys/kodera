@@ -1,3 +1,5 @@
+import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
+import {steamExpertScenarios} from "@/lib/expert-content/steam-guide";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ClipboardList, MapPin, Menu, Phone, SearchCheck } from "lucide-react";
@@ -179,12 +181,14 @@ export function SteamService({ section }: { section: RemainingSection }) {
   const props = { section, art: "steam" as const };
   const photos = [1, 3, 2, 4, 5];
   return <ServiceFrame {...props}>
+    <div className={styles.wrap}><aside id="steam-recall" className={styles.notice} aria-label="Отзывная кампания Philips"><h2>Проверьте отзывную кампанию Philips PerfectCare</h2><p>Versuni сообщила о производственном дефекте бойлера у отдельных партий серий PerfectCare 8000, 9000 и Elite, связанном с риском ожогов. Это не означает отзыв всех изделий этих серий. Сверьте точную модель и серийную маркировку на официальной странице для вашего региона.</p><p>При совпадении или сомнении прекратите эксплуатацию, безопасно отключите прибор, дайте ему остыть и обратитесь к производителю до обычной заявки на ремонт.</p><a href="https://www.versunihome.ru/Recall/Index" rel="noopener noreferrer">Официальное уведомление Versuni и контакты для Беларуси</a></aside></div>
     <ServiceBrands section={section} />
     <section className={`${styles.wrap} ${styles.section}`}>
       <h2>Паровые станции, утюги и гладильные системы</h2>
       <ul className={`${styles.typeGrid} ${styles.steamTypes}`}>{section.types.map((type, i) => <TypeCard key={type[0]} type={type} art="steam" image={photos[i]} />)}</ul>
     </section>
     <Diagnostics {...props} image={7} title="Пар пропал, нагрев изменился или появилась течь?" />
+    <div className={styles.wrap}><KitchenExpertGuide title="Как различить конденсат, подачу пара и признаки утечки" scenarios={steamExpertScenarios} manuals={remainingLibraryPaths[section.slug]} safetyText="Не открывайте горячий бойлер и не отсоединяйте шланги. Не используйте прибор при неконтролируемом выходе пара."/></div>
     <WorkList {...props} images={[6, 8]} />
     <Estimate section={section} />
     <Catalog section={section} />
