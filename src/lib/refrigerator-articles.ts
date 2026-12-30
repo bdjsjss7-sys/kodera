@@ -1,6 +1,8 @@
 import type { Article } from "@/lib/articles";
 
+import {refrigeratorExpertArticles} from "@/lib/expert-content/refrigerator-articles";
 export const refrigeratorArticles = [
+  ...refrigeratorExpertArticles,
   {
     category: "refrigerator", slug: "holodilnik-no-frost-ili-kapelnaya-sistema", kind: "Эксплуатация",
     title: "No Frost и капельная система: что важно для владельца",

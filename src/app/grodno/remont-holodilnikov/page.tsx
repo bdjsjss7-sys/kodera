@@ -1,3 +1,5 @@
+import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
+import {refrigeratorExpertScenarios} from "@/lib/expert-content/refrigerator-guide";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, ThermometerSnowflake, Droplets, Snowflake, Plug, Volume2, Refrigerator } from "lucide-react";
@@ -51,6 +53,7 @@ export default function RefrigeratorPage() {
         <Heading title="Диагностика по симптомам">Найдите признак и посмотрите, что можно проверить без разборки. При дыме, запахе гари, повреждении кабеля или воде возле розетки прекратите использование.</Heading>
         <RefrigeratorDiagnosticSearch items={refrigeratorSymptoms} base={refrigeratorFaultBase}/>
       </div></section>
+      <div className="container"><KitchenExpertGuide title="Как различить похожие симптомы холодильника" scenarios={refrigeratorExpertScenarios} manuals={refrigeratorManuals} safetyText="Не повреждайте и не вскрывайте холодильный контур, не удаляйте лёд острыми предметами. При повреждении трубок избегайте источников возгорания, безопасно проветрите помещение и вызовите специалиста."/></div>
       <section id="types" className="section container">
         <Heading title="Холодильники и морозильная техника">Устройство камер, тип установки и система оттайки влияют на порядок проверки.</Heading>
         <div className="fr-cards fr-type-cards">{refrigeratorTypes.map(type=><article className="fr-card" key={type.id}>
