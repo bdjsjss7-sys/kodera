@@ -1,3 +1,5 @@
+import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
+import {microwaveExpertScenarios} from "@/lib/expert-content/microwave-guide";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, Microwave, Plug, Flame, Timer, Radio, DoorClosed } from "lucide-react";
@@ -60,6 +62,7 @@ export default function MicrowavePage() {
         <Heading title="Диагностика по симптомам">Найдите признак и посмотрите, что можно проверить без разборки. При искрении, дыме, запахе гари, повреждении дверцы или самопроизвольном запуске прекратите эксплуатацию.</Heading>
         <MicrowaveDiagnosticSearch items={microwaveSymptoms} base={microwaveFaultBase}/>
       </div></section>
+      <div className="container"><KitchenExpertGuide title="Как различить сбои нагрева, управления и дверцы СВЧ" scenarios={microwaveExpertScenarios} manuals={microwaveManuals} safetyText="Не вскрывайте СВЧ-печь: опасное напряжение может сохраняться после отключения. Если дверца повреждена или печь работает с открытой дверью, не используйте её."/></div>
       <section id="types" className="section container">
         <Heading title="Типы микроволновых печей">Способ установки, режимы нагрева и управление помогают уточнить, какой узел проверять.</Heading>
         <div className="mw-cards mw-type-cards">{microwaveTypes.map(type=><article className="mw-card" key={type.id}>

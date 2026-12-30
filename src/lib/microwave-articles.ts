@@ -1,6 +1,8 @@
 import type { Article } from "@/lib/articles";
 
+import {microwaveExpertArticles} from "@/lib/expert-content/microwave-articles";
 export const microwaveArticles = [
+  ...microwaveExpertArticles,
   {
     category:"microwave",slug:"mikrovolnovka-inverter",kind:"Устройство",
     title:"Что меняет инвертор в микроволновой печи",
