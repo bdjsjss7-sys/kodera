@@ -1,0 +1,1 @@
+.panel{background:#f8f6f2;color:#15171a;border:1px solid #e1ddd5;border-radius:20px;padding:clamp(16px,3vw,32px);margin:28px 0;scroll-margin-top:100px;min-width:0}.panel h2,.panel h3{color:#15171a}.panel details{margin:0}.panel summary{color:#15171a}.panel a{overflow-wrap:anywhere}.panel p,.panel dd{max-width:none}.panel :is(p,dd){line-height:1.6}
