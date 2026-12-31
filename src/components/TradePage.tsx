@@ -1,3 +1,6 @@
+import {KitchenExpertGuide} from "./KitchenExpertGuide";
+import {plumbingExpertScenarios} from "@/lib/expert-content/plumbing-guide";
+import {plumbingExpertArticles} from "@/lib/expert-content/plumbing-articles";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "./RemainingService";
@@ -99,7 +102,9 @@ export function TradePage({ trade }: { trade: Trade }) {
             </div>
           </div>
         </section>
+        {trade.slug==="uslugi-santehnika"&&<section id="trade-emergency" className={s.wrap+" "+t.emergency} aria-label="Аварийные действия"><h2>Если вода заливает помещение</h2><p>{trade.safety} При угрозе жизни или пожаре звоните 112 из безопасного места. Общий стояк и неизвестные краны не разбирайте.</p><div className={t.emergencyLinks}><a href="tel:115">Диспетчерская ЖКХ 115</a><a href="tel:112">Экстренная служба 112</a><a href="https://grodno-oktjabrskij.rajon.by/spravka/zhkh/">Контакты ЖЭС Гродно</a></div></section>}
         <TradeTools trade={trade}>
+          {trade.slug==="uslugi-santehnika"&&<div className={s.wrap}><KitchenExpertGuide title="Как различить протечку, проблему подачи и засор" scenarios={plumbingExpertScenarios} customSafety={trade.safety}/><section id="trade-articles" className={s.section}><h2>Полезные материалы по сантехнике</h2><div className={s.editorialArticles}>{plumbingExpertArticles.map(a=><article key={a.slug}><h3><Link href={"/poleznoe/"+a.slug+"/"}>{a.title}</Link></h3><p>{a.description}</p></article>)}</div></section></div>}
           <section className={s.brandBand}>
             <div className={s.wrap + " " + s.section}>
               {trade.slug === "uslugi-elektrika" ? <><h2>Подготовка к электромонтажу</h2><p>До обращения уточните расположение точек, параметры техники и доступ к существующим линиям.</p><div className={s.editorialArticles}>{trade.groups.filter((_, i) => [0,1,9,11].includes(i)).map(([name,,tip]) => <article key={name}><h3>{name}</h3><p>{tip}</p><a href="#jobs">Выбрать работу →</a></article>)}</div></> : <><h2>Производители подключаемой техники</h2>
