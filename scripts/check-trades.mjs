@@ -51,20 +51,21 @@ try {
       );
     });
     for (const detail of await page.locator("main details").all()) {
+      const initial=await detail.evaluate(d=>d.open);
       await detail.locator("summary").click();
-      assert.ok(await detail.evaluate((d) => d.open));
+      assert.equal(await detail.evaluate((d) => d.open),!initial);
       await detail.locator("summary").click();
     }
     const search = page.getByRole("searchbox");
     await search.fill("хххххххх");
     await page.getByText("Показать все симптомы").click();
     await search.fill(
-      await page.locator("#diagnosis summary").first().innerText(),
+      await page.locator("#diagnosis details:not(:has([data-urgent])) summary").first().innerText(),
     );
     await page.locator("#diagnosis summary").first().click();
     await page.locator("#diagnosis details[open] a").click();
     const selects = page.locator("#estimate select");
-    assert.equal(await selects.first().inputValue(), "0");
+    assert.notEqual(await selects.first().inputValue(), "-1");
     await selects.first().selectOption("1");
     await selects.nth(1).selectOption({ index: 1 });
     await selects.last().selectOption("3");

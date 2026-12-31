@@ -104,6 +104,9 @@ try{
  const water=await get("/grodno/remont-vodonagrevateley/");assert.match(water,/не отключайте циркуляционный насос/);
  const waterGuide=await get("/spravochnik/vodonagrevateli/");assert.match(waterGuide,/не отключайте циркуляционный насос/);
  console.log("OK: 30 remaining appliance scenarios, 10 articles, 5 guides and manual libraries; recall and water safety.");
+ const tradeGroups=[["santehnika",["santehnika-zalitie-i-avarijnaya-sluzhba","santehnika-napor-i-schetchik","santehnika-zasor-i-podklyuchenie-tehniki"]],["elektrika",["elektrik-avtomat-uzo-difavtomat","elektrik-mertsanie-i-osveshchenie","elektrik-podklyuchenie-moshchnoy-tehniki"]]];
+ for(const [kind,slugs] of tradeGroups){const service="/grodno/uslugi-"+kind+"/",html=await get(service);assert.match(html,/noindex/i);for(const id of ["expert-guide","trade-emergency","trade-articles","jobs"])assert(html.includes('id="'+id+'"'));assert.match(html,/href="tel:112"/);assert.match(html,/href="tel:115"/);if(kind==="elektrika")assert.match(html,/href="tel:144"/);assert.match(html,/data-urgent="true"/);for(const slug of slugs){const path="/poleznoe/"+slug+"/";assert(html.includes('href="'+path+'"'));const article=await get(path);assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="'+service+'#expert-guide"'));assert(article.includes('href="'+service+'#jobs"'));if(slug===slugs[0])assert.match(article,/href="tel:112"/);}}
+ console.log("OK: 2 engineering services, 6 articles, emergency links and noindex.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");

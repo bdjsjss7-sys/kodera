@@ -34,7 +34,7 @@ export const plumbingExpertArticles:Article[]=[
       },
       {
         "title": "CDC: безопасность электричества при затоплении",
-        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-to-protect-yourself-from-electrical-hazards.html/",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
         "sourceType": "government",
         "checkedOn": "2026-12-31",
         "appliesTo": "Общие меры защиты при воде и электричестве; не местные телефоны"
@@ -72,7 +72,7 @@ export const plumbingExpertArticles:Article[]=[
         "text": "При изменении воды сразу во многих точках или у соседей сообщите обслуживающей организации. Не оценивайте безопасность питьевой воды по внешнему виду."
       }
     ],
-    "sources": [
+    "sources": [{"title":"EPA WaterSense: домашние утечки и обслуживание","url":"https://www.epa.gov/watersense/home-maintenance","sourceType":"government","checkedOn":"2026-12-31","appliesTo":"Сопоставление показаний счётчика при отсутствии расхода; не нормы давления Беларуси"},
       {
         "title": "Moen: снижение расхода смесителя",
         "url": "https://solutions.moen.com/Article_Library/Bathroom_Faucet%3A_Low_Flow",
@@ -144,7 +144,7 @@ export const plumbingExpertArticles:Article[]=[
       },
       {
         "title": "CDC: безопасность электричества при затоплении",
-        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-to-protect-yourself-from-electrical-hazards.html/",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
         "sourceType": "government",
         "checkedOn": "2026-12-31",
         "appliesTo": "Общие меры защиты при воде и электричестве; не местные телефоны"

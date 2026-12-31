@@ -411,7 +411,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await summary.click();
     assert.equal(await cards.nth(1).evaluate(element => element.open), false);
   }
-  const kitchenCounts = {"remont-duhovyh-shkafov":6,"remont-varochnyh-paneley":6,"remont-elektroplit":5,"remont-gazovyh-plit":5,"remont-vytyazhek":5,"remont-varochnyh-paneley/indukcionnye":4,"remont-varochnyh-paneley/elektricheskie":4,"remont-varochnyh-paneley/gazovye":5,"remont-holodilnikov":6,"remont-mikrovolnovok":6,"remont-parogeneratorov":6,"remont-kondicionerov":6,"remont-vodonagrevateley":6};
+  const kitchenCounts = {"remont-duhovyh-shkafov":6,"remont-varochnyh-paneley":6,"remont-elektroplit":5,"remont-gazovyh-plit":5,"remont-vytyazhek":5,"remont-varochnyh-paneley/indukcionnye":4,"remont-varochnyh-paneley/elektricheskie":4,"remont-varochnyh-paneley/gazovye":5,"remont-holodilnikov":6,"remont-mikrovolnovok":6,"remont-parogeneratorov":6,"remont-kondicionerov":6,"remont-vodonagrevateley":6,"uslugi-santehnika":8,"uslugi-elektrika":8};
   const kitchenCount = kitchenCounts[route.replace(/^\/grodno\//,"").replace(/\/$/,"")];
   if (kitchenCount) {
     const guide = page.locator("#expert-guide");
@@ -429,6 +429,26 @@ export async function exercisePage(page, route, width, expectedManuals) {
   if (route === "/grodno/remont-parogeneratorov/") {const recall=page.locator("#steam-recall");assert.equal(await recall.count(),1);assert.equal(await recall.locator("a").getAttribute("href"),"https://www.versunihome.ru/Recall/Index");assert.ok(await recall.isVisible());}
   if (route === "/grodno/remont-vodonagrevateley/") assert.match(await page.locator("#expert-guide").innerText(),/не отключайте циркуляционный насос/);
   if (![390, 1440].includes(width)) return;
+  if (/^\/grodno\/uslugi-(santehnika|elektrika)\/$/.test(route)) {
+    const diagnosis=page.locator("#diagnosis"), rows=diagnosis.locator("details"), urgent=rows.filter({has:page.locator("[data-urgent]")});
+    assert.equal(await rows.count(),25);assert.equal(await page.locator("#jobs article").count(),12);
+    assert.equal(await urgent.count(),route.includes("santehnika")?3:10);
+    await urgent.first().locator("summary").click();
+    assert.equal(await urgent.first().locator('a[href="#estimate"]').count(),0);
+    assert.ok(await urgent.first().locator('a[href="#trade-emergency"]').isVisible());
+    await urgent.first().locator("summary").click();
+    const search=diagnosis.getByRole("searchbox");
+    await search.fill("coderaqa-inexistent-trade");assert.equal(await rows.count(),0);
+    await diagnosis.getByRole("button",{name:"Показать все симптомы"}).click();
+    const normal=diagnosis.locator("details:not(:has([data-urgent]))").first();
+    await search.fill(await normal.locator("summary").innerText());
+    await normal.locator("summary").click();await normal.locator('a[href="#estimate"]').click();
+    const select=page.locator("#estimate select");assert.notEqual(await select.first().inputValue(),"-1");
+    await select.first().selectOption("1");await select.nth(1).selectOption({index:1});await select.last().selectOption("3");
+    assert.match(await page.locator("#estimate output").innerText(),/согласованию/);
+    await page.locator("#estimate a").click();await page.getByText("Подготовить описание",{exact:true}).click();
+    assert.match(await page.locator("textarea[readonly]").inputValue(),/× 3/);
+  }
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);
   }

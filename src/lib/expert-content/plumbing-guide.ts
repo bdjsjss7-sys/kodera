@@ -15,7 +15,7 @@ export const plumbingExpertScenarios=[
       },
       {
         "title": "CDC: безопасность электричества при затоплении",
-        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-to-protect-yourself-from-electrical-hazards.html/",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
         "sourceType": "government",
         "checkedOn": "2026-12-31",
         "appliesTo": "Общие меры защиты при воде и электричестве; не местные телефоны"
@@ -39,7 +39,7 @@ export const plumbingExpertScenarios=[
       },
       {
         "title": "CDC: безопасность электричества при затоплении",
-        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-to-protect-yourself-from-electrical-hazards.html/",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
         "sourceType": "government",
         "checkedOn": "2026-12-31",
         "appliesTo": "Общие меры защиты при воде и электричестве; не местные телефоны"
@@ -101,7 +101,7 @@ export const plumbingExpertScenarios=[
     "contrast": "Скрытый расход может возникать не только из-за трубы, но и из-за постоянного наполнения бачка или оборудования. Показания прибора учёта сами по себе не устанавливают место дефекта.",
     "observation": "Запишите существующие показания и наблюдаемую динамику при обычном пользовании. Не нарушайте пломбы и не разбирайте узел учёта.",
     "diagnosis": "Сопоставляют расход, доступные точки и состояние арматуры; при подозрении на общий узел согласуют проверку с обслуживающей организацией.",
-    "sources": [
+    "sources": [{"title":"EPA WaterSense: домашние утечки и обслуживание","url":"https://www.epa.gov/watersense/home-maintenance","sourceType":"government","checkedOn":"2026-12-31","appliesTo":"Сопоставление показаний счётчика при отсутствии расхода; не нормы давления Беларуси"},
       {
         "title": "New Braunfels Utilities: водоснабжение",
         "url": "https://nbutexas.com/community-engagement-resources/community-resources/water-troubleshooting/",
@@ -152,7 +152,7 @@ export const plumbingExpertScenarios=[
       },
       {
         "title": "CDC: безопасность электричества при затоплении",
-        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-to-protect-yourself-from-electrical-hazards.html/",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
         "sourceType": "government",
         "checkedOn": "2026-12-31",
         "appliesTo": "Общие меры защиты при воде и электричестве; не местные телефоны"
