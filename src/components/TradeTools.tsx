@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { CallPreparation } from "@/app/HomeControls";
 import { phone, phoneDisplay } from "@/lib/catalog";
-import { rates, type Trade } from "@/lib/trades/types";
+import { rates, urgentTradeSymptoms, type Trade } from "@/lib/trades/types";
 import h from "@/app/home.module.css";
 import s from "./remaining-service.module.css";
 import t from "./trade.module.css";
@@ -62,7 +62,7 @@ export function TradeTools({
           {matches.map(([index, name, cause, test, work, cost]) => (
             <details key={name} name="fault">
               <summary>{name}</summary>
-              <dl>
+              {urgentTradeSymptoms[trade.slug][name] ? <div data-urgent="true"><p className={t.warning}>{urgentTradeSymptoms[trade.slug][name]}</p><a href="#trade-emergency">Безопасные дальнейшие действия ↑</a></div> : <><dl>
                 {[
                   ["Возможная причина", cause],
                   ["Как проверит мастер", test],
@@ -81,7 +81,7 @@ export function TradeTools({
                 onClick={() => pick(index, name)}
               >
                 Подобрать работы ↓
-              </a>
+              </a></>}
             </details>
           ))}
           {!matches.length && (
