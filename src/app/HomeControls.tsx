@@ -46,7 +46,7 @@ export function CallPreparation({ categories, telephone, selection }: { categori
   const [status, setStatus] = useState("");
   const [statusSelection,setStatusSelection] = useState(selection);
   const [previousSelection,setPreviousSelection] = useState(selection);
-  if(previousSelection!==selection){setPreviousSelection(selection);setPrepared(null);setStatus("");}
+  if(previousSelection!==selection){setPreviousSelection(selection);setPrepared(null);if(!settings)setStatus("");}
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
   const submission = useRef<{ id: string; payload: string } | null>(null);
@@ -148,6 +148,6 @@ export function CallPreparation({ categories, telephone, selection }: { categori
         catch { setStatus("Выделите описание и скопируйте вручную."); }
       }}>Скопировать описание</button>
     </div>}
-    <p role="status">{statusSelection===selection?status:""}</p>
+    <p role="status">{settings||statusSelection===selection?status:""}</p>
   </form>;
 }
