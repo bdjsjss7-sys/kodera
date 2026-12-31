@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, Fan, Plug, Lightbulb, Volume2, Wind, TriangleAlert } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
+import { journalCareB } from "@/lib/expert-content/journal-care-b";
 import { articlePath } from "@/lib/articles";
 import { rangeHoodArticles } from "@/lib/range-hood-articles";
 import { rangeHoodModels } from "@/lib/range-hood-catalog";
@@ -130,7 +131,7 @@ export default function RangeHoodPage() {
       </div></section>
       <section id="articles" className="section rh-band rh-light rh-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="rh-cards">{rangeHoodArticles.map(article=><article className="rh-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="rh-cards">{[...journalCareB.filter(a=>a.category==="rangeHood"),...rangeHoodArticles].map(article=><article className="rh-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section rh-band rh-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>

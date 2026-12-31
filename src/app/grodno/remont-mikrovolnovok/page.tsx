@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, Microwave, Plug, Flame, Timer, Radio, DoorClosed } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
+import { journalCareB } from "@/lib/expert-content/journal-care-b";
 import { articlePath } from "@/lib/articles";
 import { microwaveArticles } from "@/lib/microwave-articles";
 import { microwaveModels } from "@/lib/microwave-catalog";
@@ -124,7 +125,7 @@ export default function MicrowavePage() {
       </div></section>
       <section id="articles" className="section mw-band mw-light mw-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="mw-cards">{microwaveArticles.map(article=><article className="mw-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="mw-cards">{[...journalCareB.filter(a=>a.category==="microwave"),...microwaveArticles].map(article=><article className="mw-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section mw-band mw-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>

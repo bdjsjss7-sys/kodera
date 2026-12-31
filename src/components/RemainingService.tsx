@@ -1,3 +1,5 @@
+import {journalCareB} from "@/lib/expert-content/journal-care-b";
+import {articlePath,categoryInfo} from "@/lib/articles";
 import {waterExpertScenarios} from "@/lib/expert-content/water-guide";
 import {airExpertScenarios} from "@/lib/expert-content/air-guide";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
@@ -165,7 +167,7 @@ function ServiceEditorial({ section, art, image }: VisualContext & { image: numb
         <Link href={remainingLibraryPaths[section.slug]}>Открыть библиотеку <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
     </div>
-    <div className={styles.editorialArticles}>{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+    <div className={styles.editorialArticles}>{journalCareB.filter(a=>servicePath(section.slug)==="/grodno/"+categoryInfo(a.category)[2]+"/").map(a=><article key={a.slug}><h3><Link href={articlePath(a)}>{a.title}</Link></h3><p>{a.description}</p><Link href={articlePath(a)}>Читать материал →</Link></article>)}{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
   </div></section>;
 }
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, ThermometerSnowflake, Droplets, Snowflake, Plug, Volume2, Refrigerator } from "lucide-react";
 import { phone, phoneDisplay } from "@/lib/catalog";
+import { journalCareB } from "@/lib/expert-content/journal-care-b";
 import { articlePath } from "@/lib/articles";
 import { refrigeratorArticles } from "@/lib/refrigerator-articles";
 import { refrigeratorModels } from "@/lib/refrigerator-catalog";
@@ -111,7 +112,7 @@ export default function RefrigeratorPage() {
       </div></section>
       <section id="articles" className="section fr-band fr-light fr-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="fr-cards">{refrigeratorArticles.map(article=><article className="fr-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="fr-cards">{[...journalCareB.filter(a=>a.category==="refrigerator"),...refrigeratorArticles].map(article=><article className="fr-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section fr-band fr-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>
