@@ -1195,3 +1195,6 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
     padding-bottom:20px;
   }
 }
+
+/* Journal stage 9: thematic map and contextual navigation */
+.cd-journal-filter-title{font-size:1rem;font-weight:700;margin:14px 0 4px}.cd-journal-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}.cd-journal-links a{color:#ffd2a3;text-decoration:underline;text-underline-offset:3px}.cd-journal-context a{font-weight:700;text-decoration:underline;color:#9c4100}.cd-journal-reset{display:inline-flex;min-height:40px;padding:8px 14px;border:1px solid #aeb1b5;border-radius:8px;background:white;color:#222;margin:0 0 12px;cursor:pointer}.cd-journal-reset:focus-visible,.cd-journal-links a:focus-visible{outline:2px solid #f47e16;outline-offset:3px}
