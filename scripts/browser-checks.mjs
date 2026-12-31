@@ -143,6 +143,9 @@ async function checkManuals(page, expectedManuals) {
   }
   const input = panel.getByPlaceholder("Введите номер модели");
   const sample = await cards.first().locator("strong").innerText();
+  const sampleBrand=(await cards.first().locator("small").innerText()).split(" · ")[0].trim();
+  await input.fill(sample+" "+sampleBrand);
+  assert.ok((await readCounts())[0]>0);
   await input.fill(sample);
   const [matches] = await readCounts();
   assert.ok(matches > 0);
@@ -208,9 +211,14 @@ async function checkCalculators(page) {
     if (await parts.count() && before !== null) {
       await parts.fill("37");
       assert.equal(await amount(), before + 37, "Запчасти прибавляются к сумме в BYN");
+    } else if (await parts.count()) {
+      assert.match(await result.innerText(),/согласованию/);
+      await parts.fill("37");assert.match(await calculator.innerText(),/37\s*BYN/);assert.doesNotMatch(await result.innerText(),/\d+\s*BYN/);
     } else {
       assert.ok([...seen].filter(value => value !== null).length > 1, "Опции меняют сумму в BYN");
     }
+    const copy=calculator.getByRole("button",{name:"Скопировать данные для мастера"});
+    if(await copy.count()){await copy.click();assert.match(await calculator.innerText(),/Данные скопированы|Скопируйте описание вручную/);}
 
   }
 }
@@ -448,6 +456,9 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.match(await page.locator("#estimate output").innerText(),/согласованию/);
     await page.locator("#estimate a").click();await page.getByText("Подготовить описание",{exact:true}).click();
     assert.match(await page.locator("textarea[readonly]").inputValue(),/× 3/);
+    await page.locator("#contact textarea[name=issue]").fill("Дополнение клиента");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);
+    await page.getByText("Подготовить описание",{exact:true}).click();assert.match(await page.locator("#contact textarea[readonly]").inputValue(),/Дополнение клиента/);
+    await select.nth(1).selectOption({index:2});assert.equal(await select.last().inputValue(),"1");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);
   }
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);
@@ -474,13 +485,13 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.equal(await result.getByRole("link").count(), 0);
   } else if (route.startsWith("/grodno/remont-varochnyh-paneley/")) {
     const calc=page.locator(".hob-calc"), type=calc.locator("select").first(), output=calc.locator("output");
-    await type.selectOption("gazovye");assert.match(await output.innerText(),/газовой службой/);assert.equal(await calc.locator("input").first().isDisabled(),true);
-    await type.selectOption("indukcionnye");assert.match(await output.innerText(),/BYN/);assert.equal(await calc.locator("input").first().isEnabled(),true);
-    const amount=async()=>Number((await output.innerText()).match(/([\d.,]+)\s*BYN/)[1].replace(",","."));
-    const before=await amount();await calc.locator("input").first().fill("37");assert.equal(await amount(),before+37);
+    await type.selectOption("gazovye");assert.match(await output.innerText(),/газовой службой/);assert.equal(await calc.locator("input").first().isDisabled(),true);assert.equal(await calc.locator('a[href="#contact"]').count(),0);
+    await type.selectOption("indukcionnye");assert.match(await output.innerText(),/согласованию/);assert.equal(await calc.locator("input").first().isEnabled(),true);
+    await calc.locator("input").first().fill("37");assert.match(await calc.innerText(),/37\s*BYN/);assert.doesNotMatch(await output.innerText(),/\d+\s*BYN/);await type.selectOption("elektricheskie");assert.equal(await calc.locator("input").first().inputValue(),"");
   } else {
     if (!route.includes("remont-gazovyh-plit")) await checkCalculators(page);
   }
+  if (route === "/poleznoe/") {const search=page.getByRole("searchbox");await search.fill("coderaqa-inexistent-article");assert.match(await page.getByRole("status").innerText(),/Найдено материалов: 0/);await page.getByRole("button",{name:"Сбросить фильтры"}).click();assert.ok(parseInt((await page.getByRole("status").innerText()).replace("Найдено материалов: ",""),10)>0);}
   if (route === "/") {
     const menu = page.locator('summary[aria-label="Меню"]');
     if (await menu.isVisible()) {
@@ -506,6 +517,8 @@ export async function exercisePage(page, route, width, expectedManuals) {
     const rows = search.locator(".ces-list details");
     const total = parseInt(await search.locator(".ces-total").innerText(), 10);
     assert.equal(await rows.count(), total);
+    const brands=search.locator(".ces-controls select");
+    if(await brands.locator("option").count()>2){await brands.selectOption("");const code=await rows.last().locator(".ces-code").innerText();await input.fill(code);assert.ok(parseInt((await search.locator(".ces-count").innerText()).replace("Найдено: ",""),10)>0);await search.locator(".ces-tabs button").last().click();assert.equal(await input.inputValue(),code);await search.getByRole("button",{name:"Сбросить",exact:true}).click();}
     await input.fill("coderaqaunknown8ac7");
     assert.match(await search.locator(".ces-count").innerText(), /Найдено: 0/);
     assert.equal(await search.locator(".ces-list details:not([hidden])").count(), 0);
@@ -528,7 +541,8 @@ export async function exercisePage(page, route, width, expectedManuals) {
       assert.equal(await panel.locator(".robot-system").count(), Math.min(6, count));
     }
     await panel.getByRole("button", { name: "Сбросить" }).click();
-    assert.equal(await input.inputValue(), "");
+    await panel.getByLabel("Производитель").selectOption("Dyson");await input.fill("Samsung не тянет");assert.match(await panel.locator(".vacuum-result-count").innerText(),/Найдено: 0/);
+    await panel.getByRole("button", { name: "Сбросить" }).click();assert.equal(await input.inputValue(), "");
   }
   if (route === "/grodno/remont-robotov-pylesosov/") {
     const search = page.locator(".codera-error-search").first();

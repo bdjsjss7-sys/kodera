@@ -107,6 +107,12 @@ try{
  const tradeGroups=[["santehnika",["santehnika-zalitie-i-avarijnaya-sluzhba","santehnika-napor-i-schetchik","santehnika-zasor-i-podklyuchenie-tehniki"]],["elektrika",["elektrik-avtomat-uzo-difavtomat","elektrik-mertsanie-i-osveshchenie","elektrik-podklyuchenie-moshchnoy-tehniki"]]];
  for(const [kind,slugs] of tradeGroups){const service="/grodno/uslugi-"+kind+"/",html=await get(service);assert.match(html,/noindex/i);for(const id of ["expert-guide","trade-emergency","trade-articles","jobs"])assert(html.includes('id="'+id+'"'));assert.match(html,/href="tel:112"/);assert.match(html,/href="tel:115"/);if(kind==="elektrika")assert.match(html,/href="tel:144"/);assert.match(html,/data-urgent="true"/);for(const slug of slugs){const path="/poleznoe/"+slug+"/";assert(html.includes('href="'+path+'"'));const article=await get(path);assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);assert(article.includes('href="'+service+'#expert-guide"'));assert(article.includes('href="'+service+'#jobs"'));if(slug===slugs[0])assert.match(article,/href="tel:112"/);}}
  console.log("OK: 2 engineering services, 6 articles, emergency links and noindex.");
+ const {matchesSearch}=await import("../src/lib/interactive-search.ts");
+ assert(matchesSearch("бош SMV 46", "Bosch","SMV46"));
+ assert(matchesSearch("S5 Max Roborock","Roborock","S5 Max"));
+ assert(matchesSearch("розетка, греется","Греется розетка"));
+ assert(!matchesSearch("Samsung","Bosch","SMV46"));assert(!matchesSearch("???","Bosch","SMV46"));
+ console.log("OK: lookup normalization, aliases and order-independent queries.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");
