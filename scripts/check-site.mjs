@@ -1,11 +1,12 @@
 import { spawn, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import {auditSeo} from "./check-seo.mjs";
+const safety=spawnSync(process.execPath,["scripts/check-lead-safety.mjs"],{encoding:"utf8"});assert.equal(safety.status,0,safety.stderr||"Offline lead safety");console.log(safety.stdout);
 const catalogAudit=spawnSync(process.execPath,["scripts/audit-manual-catalog.mjs"],{encoding:"utf8"});
 assert.equal(catalogAudit.status,0,catalogAudit.stderr||"Catalog structure and source mapping audit");
 console.log(catalogAudit.stdout);
 const catalogReport=JSON.parse(catalogAudit.stdout);
-const child=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3100"],{stdio:"inherit",env:{...process.env,CODERA_ENABLE_INDEXING:"false"}});
+const child=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3100"],{stdio:"inherit",env:{...process.env,CODERA_ENABLE_INDEXING:"false",CODERA_LEADS_ENABLED:"false"}});
 const base="http://127.0.0.1:3100";
 async function get(path){const r=await fetch(base+path);assert.equal(r.status,200,path);return await r.text()}
 try{
@@ -13,6 +14,8 @@ try{
  for(let i=0;i<60;i++){try{await get("/");ready=true;break}catch{await new Promise(r=>setTimeout(r,1000))}}
  assert(ready,"Production server did not become ready");
  await auditSeo(base,false);
+ const leadStatus=await fetch(base+"/api/leads/");assert.equal(leadStatus.status,200);assert.deepEqual(await leadStatus.json(),{available:false});assert.match(leadStatus.headers.get("cache-control"),/no-store/);assert.match(leadStatus.headers.get("x-robots-tag"),/noindex/);
+ const disabledPost=await fetch(base+"/api/leads/",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});assert.equal(disabledPost.status,503);assert.deepEqual(await disabledPost.json(),{accepted:false,code:"unavailable"});console.log("OK: disabled local lead endpoint; no external delivery.");
  const service=await get("/grodno/remont-kofemashin/");
  assert.match(service,/name="robots" content="noindex, follow"/i);
  assert.match(service,/application\/ld\+json/);

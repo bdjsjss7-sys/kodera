@@ -11,6 +11,7 @@ import { exercisePage, inspectImages, inspectLayout } from "./browser-checks.mjs
 
 const { values } = parseArgs({ options: {
   full: { type: "boolean" },
+  final: { type: "boolean" },
   route: { type: "string", multiple: true },
   url: { type: "string" },
   "baseline-url": { type: "string" },
@@ -37,8 +38,25 @@ const smoke = ["/", "/grodno/remont-kofemashin/", "/grodno/remont-pylesosov/",
   "/grodno/remont-sushilnyh-mashin/", "/grodno/remont-posudomoechnyh-mashin/", "/grodno/remont-elektroplit/", "/instrukcii/",
   "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-vytyazhek/", "/grodno/remont-gazovyh-plit/", "/grodno/remont-duhovyh-shkafov/", "/grodno/remont-varochnyh-paneley/", "/grodno/remont-varochnyh-paneley/indukcionnye/", "/grodno/remont-varochnyh-paneley/elektricheskie/", "/grodno/remont-varochnyh-paneley/gazovye/", "/grodno/remont-holodilnikov/", "/grodno/remont-mikrovolnovok/", "/grodno/remont-parogeneratorov/", "/grodno/remont-kondicionerov/", "/grodno/remont-vodonagrevateley/", "/grodno/uslugi-santehnika/", "/grodno/uslugi-elektrika/", "/poleznoe/", "/instrukcii/kofemashiny/", "/poleznoe/coffee-beans-and-ground-coffee/", "/poleznoe/mikrovolnovka-kondensat-i-uhod/", "/privacy/"];
 const brandPages = paths.filter(path => /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/.test(path));
-const routes = [...new Set(values.route ?? (values.full
-  ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages, "/privacy/", "/poleznoe/"]
+// Final audit: every static page template and deterministic representatives of dynamic templates.
+async function pageTemplates(dir="src/app", prefix="") {
+ const entries=await readdir(dir,{withFileTypes:true});
+ const result=entries.some(e=>e.isFile()&&e.name==="page.tsx")?[prefix||"/"]:[];
+ for(const e of entries.filter(e=>e.isDirectory()&&!e.name.startsWith("_")&&!e.name.startsWith(".")))result.push(...await pageTemplates(join(dir,e.name),prefix+"/"+e.name));
+ return result;
+}
+const templates=values.final?await pageTemplates():[];
+const staticTemplates=templates.filter(p=>!p.includes("[")).map(p=>p==="/"?p:p+"/");
+const dynamicTemplates=templates.filter(p=>p.includes("["));
+const dynamicCoverage=dynamicTemplates.map(template=>{
+ const pattern=new RegExp("^"+template.split("/").map(segment=>segment.startsWith("[")?"[^/]+":segment.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("/")+"/$");
+ const matches=paths.filter(path=>pattern.test(path)).sort();
+ if(!matches.length)throw new Error("Missing prerendered dynamic family: "+template);
+ return {template,generated:matches.length,sample:matches[0]};
+});
+const fullRoutes=[...new Set([...smoke,...inventory.sort(),...paths.filter(path=>/^\/instrukcii\/[^/]+\/$/.test(path)),...brandPages,...staticTemplates])];
+const routes = [...new Set(values.route ?? (values.full||values.final
+  ? [...fullRoutes,...dynamicCoverage.map(x=>x.sample)]
   : smoke))];
 if (routes.some(route => !route.startsWith("/") || route.startsWith("//") || !paths.includes(route))) {
   throw new Error("Маршруты должны присутствовать в production-манифесте.");
@@ -62,7 +80,7 @@ async function checkBrandLinks(page, route) {
   }
 }
 const known = JSON.parse(await readFile(new URL("./browser-known-issues.json", import.meta.url), "utf8"));
-const report = { mode: values.full ? "full" : "smoke", routes, widths, cases: [], visualChanges: 0 };
+const report = { mode: values.final?"final":values.full ? "full" : "smoke", routes, widths, staticTemplates, dynamicCoverage, cases: [], visualChanges: 0 };
 await mkdir(output, { recursive: true });
 
 function collectNetwork(page, origin, result) {
@@ -179,7 +197,7 @@ try {
   if (baseline) await ready(baseline);
   browser = await chromium.launch({ executablePath: process.env.CODERA_CHROMIUM_PATH });
   report.browser = browser.version();
-  const matrix = routes.flatMap(route => widths.map(width => ({ route, width })));
+  const matrix = routes.flatMap(route => (values.final&&!fullRoutes.includes(route)?widths.filter(w=>w===390||w===1440):widths).map(width => ({ route, width })));
   async function runCase({ route, width }, index) {
     const dir = join(output, (route === "/" ? "home" : route.slice(1, -1).replaceAll("/", "__")), String(width));
     await mkdir(dir, { recursive: true });
@@ -203,7 +221,10 @@ try {
       });
       const footer = page.locator("body > .site-legal-footer nav");
       for(const href of ["/#services","/instrukcii/","/poleznoe/","/privacy/"])if(await footer.locator(`a[href="${href}"]`).count()!==1)throw new Error(`Missing shared navigation: ${href}`);
-      await screenshot(page, join(dir, "page.png"));
+      if(!values.final||[390,1440].includes(width)) {
+        if(values.final){await page.screenshot({path:join(dir,"page.jpg"),type:"jpeg",quality:72,fullPage:false,animations:"disabled",caret:"hide"});if(route==="/grodno/remont-gazovyh-plit/"&&width===1440)await page.locator("#gallery").screenshot({path:join(dir,"gas-gallery.png"),animations:"disabled"});}
+        else await screenshot(page, join(dir, "page.png"));
+      }
       const manuals = route === "/instrukcii/" ? paths.filter(path => /^\/instrukcii\/[^/]+\/[^/]+\/$/.test(path)).length
         : /^\/instrukcii\/[^/]+\/$/.test(route) ? paths.filter(path => path.startsWith(route) && path !== route).length
         : undefined;
@@ -211,6 +232,7 @@ try {
       await exercisePage(page, route, width, manuals);
     } catch (error) {
       result.issues.push({ code: "scenario", detail: error.message });
+      if(values.final) await page.screenshot({path:join(dir,"failure.png"),fullPage:false,timeout:5000}).catch(()=>{});
     } finally {
       await context.close();
     }

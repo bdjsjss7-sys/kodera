@@ -9,6 +9,10 @@ on:
         description: Run the full browser audit
         type: boolean
         default: true
+      final:
+        description: Run the final audit including all dynamic template families and HTTP routes
+        type: boolean
+        default: false
       baseline_ref:
         description: Optional trusted ref for before/after screenshots
         type: string
@@ -20,10 +24,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       CODERA_ENABLE_INDEXING: "false"
       NEXT_TELEMETRY_DISABLED: "1"
+      CODERA_LEADS_ENABLED: "false"
+      FINAL_AUDIT: ${{ github.head_ref == 'feat/codera-final-stage-12' || inputs.final == true }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,6 +38,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+        id: preview_build
       - run: node scripts/check-site.mjs
       - run: npx playwright install --with-deps chromium
       - name: Check out visual baseline
@@ -57,7 +64,7 @@ jobs:
           BASELINE_REF: ${{ inputs.baseline_ref }}
         run: |
           args=()
-          if [[ "$FULL" == true ]]; then args+=(--full); fi
+          if [[ "$FINAL_AUDIT" == true ]]; then args+=(--final --jobs 4); elif [[ "$FULL" == true ]]; then args+=(--full); fi
           if [[ -n "$BASELINE_REF" ]]; then
             node .qa-baseline/node_modules/next/dist/bin/next start .qa-baseline -H 127.0.0.1 -p 3115 > "${RUNNER_TEMP}/codera-baseline.log" 2>&1 &
             baseline_pid=$!
@@ -66,14 +73,14 @@ jobs:
           fi
           npm run test:browser -- "${args[@]}"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.FINAL_AUDIT != 'true'
         with:
           name: codera-browser-audit
           path: qa-artifacts/browser/
           retention-days: 7
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.FINAL_AUDIT != 'true'
         with:
           name: codera-seo-visual-sample
           path: |
@@ -88,9 +95,38 @@ jobs:
           if-no-files-found: ignore
 
       - name: Production indexing build and SEO audit
-        if: github.event_name != 'push'
+        if: always() && !cancelled() && steps.preview_build.outcome == 'success' && github.event_name != 'push'
         env:
           CODERA_ENABLE_INDEXING: "true"
         run: |
           npm run build
           node scripts/check-seo.mjs --indexing
+          if [[ "$FINAL_AUDIT" == true ]]; then
+            node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3117 > "$RUNNER_TEMP/codera-final-seo.log" 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+            for i in {1..60}; do if curl -fsS -o /dev/null http://127.0.0.1:3117/; then break; fi; sleep 1; done
+            python3 scripts/audit-seo.py --origin http://127.0.0.1:3117 --output qa-artifacts/final-seo
+          fi
+      - name: Summarize final browser audit
+        if: always() && env.FINAL_AUDIT == 'true'
+        run: node scripts/final-audit-summary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && env.FINAL_AUDIT == 'true'
+        with:
+          name: codera-final-review
+          path: |
+            qa-artifacts/final-review/
+            qa-artifacts/final-seo/report.md
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always() && env.FINAL_AUDIT == 'true'
+        with:
+          name: codera-final-reports
+          path: |
+            qa-artifacts/browser/report.json
+            qa-artifacts/browser/**/failure.png
+            qa-artifacts/final-seo/report.json
+          retention-days: 7
+          if-no-files-found: ignore

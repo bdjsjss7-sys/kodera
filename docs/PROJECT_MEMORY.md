@@ -17,6 +17,7 @@ Codera — самостоятельная русскоязычная платф�
 | [CATALOG_RULES.md](CATALOG_RULES.md) | Происхождение данных, подтверждение и подсчёт записей |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Проверенный снимок, ограничения и расхождения |
 | [RANGE_HOOD_SECTION.md](RANGE_HOOD_SECTION.md) | Маршруты вытяжек, проверки и источники |
+| [FINAL_AUDIT_STAGE_12.md](FINAL_AUDIT_STAGE_12.md) | Полная итоговая проверка, измерения, остаточные риски и переход к персональным правкам |
 | [SEO_STAGE_11.md](SEO_STAGE_11.md) | Навигация, SEO, данные поиска и измерения |
 | [CATALOG_STAGE_10.md](CATALOG_STAGE_10.md) | Статусы документации и структура каталогов |
 | [JOURNAL_STAGE_9.md](JOURNAL_STAGE_9.md) | Журнал, связи с услугами, содержание |

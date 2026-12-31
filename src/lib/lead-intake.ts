@@ -18,7 +18,7 @@ export function getLeadSettings(): LeadSettings | null {
   const consentVersion = process.env.CODERA_LEADS_CONSENT_VERSION ?? "";
   const endpoint = httpsURL(process.env.CODERA_LEADS_WEBHOOK_URL);
   const privacyURL = httpsURL(process.env.CODERA_LEADS_PRIVACY_URL);
-  if (!endpoint || !privacyURL || !/^[!-~]{24,512}$/.test(token) || !/^[\w.-]{1,50}$/.test(consentVersion)) return null;
+  if (!endpoint || !privacyURL || privacyURL.href !== new URL("/privacy/", siteUrl).href || !/^[!-~]{24,512}$/.test(token) || !/^[\w.-]{1,50}$/.test(consentVersion)) return null;
   return { endpoint, token, privacyURL, consentVersion };
 }
 
