@@ -120,7 +120,7 @@ export function MicrowaveCalculator({models, symptoms}: {
     (w.id!=="inverter" || inverter)
   );
   const selectedWork = works.find(w=>w.id===work);
-  const amount = selectedWork && microwaveTariffs[selectedWork.id]?.labourByn;
+  const amount = !unsafe && selectedWork ? microwaveTariffs[selectedWork.id]?.labourByn : undefined;
   const summary = [
     effectiveKind && microwaveKindLabels[effectiveKind as MicrowaveKind], inverter && "Инверторная",
     brand, selectedModel?.model, effectiveMount && (effectiveMount==="built-in" ? "Встраиваемая" : "Отдельностоящая"), controlType && microwaveControlLabels[controlType as keyof typeof microwaveControlLabels], selectedSymptom?.title,

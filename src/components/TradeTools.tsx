@@ -165,7 +165,7 @@ export function TradeTools({
             <select
               value={job}
               disabled={group < 0}
-              onChange={(e) => setJob(e.target.value)}
+              onChange={(e) => {setJob(e.target.value);setCount(1);setSymptom("");}}
             >
               <option value="">Нужна консультация</option>
               {trade.groups[group]?.slice(3).map((item) => (

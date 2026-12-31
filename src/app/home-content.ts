@@ -6,8 +6,8 @@ import { dryerErrors } from "@/lib/dryer-errors";
 import { gasBrands, gasFaults } from "@/lib/gas-range";
 import { hobBrands } from "@/lib/hob";
 import { manuals, manualCategories } from "@/lib/manual-library";
-import { ovenBrands, ovenPrices, ovenFaults } from "@/lib/oven";
-import { rangeBrands, rangeJobs, rangeFaults } from "@/lib/range";
+import { ovenBrands, ovenFaults } from "@/lib/oven";
+import { rangeBrands, rangeFaults } from "@/lib/range";
 import { rangeHoodBrands } from "@/lib/range-hood-routes";
 import { robotPrices, robotFaultGroups } from "@/lib/robot-data";
 import { robotBrands } from "@/lib/robot-routes";
@@ -62,15 +62,12 @@ export const homepageMissingLogos = [...brandIndex.entries()]
 
 const positiveWork = (rows: readonly { name: string; price: number }[]) =>
   rows.filter(row => row.price > 0 && !/^диагностик/i.test(row.name)).slice(0, 4);
-const tuplePrices = (rows: readonly (readonly [string, number])[]) => rows.map(([name, price]) => ({ name, price }));
 
 export const homepagePrices = [
   ["Стиральные машины", "/grodno/remont-stiralnyh-mashin/#prices", positiveWork(washerPrices)],
   ["Посудомоечные машины", "/grodno/remont-posudomoechnyh-mashin/#prices", positiveWork(dishwasherPrices)],
   ["Роботы-пылесосы", "/grodno/remont-robotov-pylesosov/#prices", positiveWork(robotPrices)],
   ["Пылесосы", "/grodno/remont-pylesosov/#prices", positiveWork(vacuumPrices)],
-  ["Духовые шкафы", "/grodno/remont-duhovyh-shkafov/#prices", positiveWork(tuplePrices(ovenPrices))],
-  ["Электроплиты", "/grodno/remont-elektroplit/#prices", positiveWork(tuplePrices(rangeJobs))],
 ] as const;
 
 export const homepageFaults = [
