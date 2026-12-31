@@ -1,4 +1,5 @@
 "use client";
+import {CopyServiceSummary} from "./CopyServiceSummary";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -172,5 +173,6 @@ export function RangeHoodCalculator({models, symptoms}: {
       <p>Стоимость и возможность работ согласуются отдельно.</p>
     </div>
     <a className="btn primary" href={`tel:${phone}`}>Обсудить с мастером</a>
+    {!unsafe&&<CopyServiceSummary category="Кухонная вытяжка" fields={summary}/>}
   </div>;
 }
