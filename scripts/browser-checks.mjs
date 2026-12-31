@@ -483,6 +483,11 @@ export async function exercisePage(page, route, width, expectedManuals) {
     await symptom.selectOption("smell");
     assert.match(await result.innerText(), /Аварийная ситуация/);
     assert.equal(await result.getByRole("link").count(), 0);
+  } else if (route.startsWith("/grodno/remont-varochnyh-paneley/diagnostika/")) {
+    // Fault detail pages deliberately link to the service calculator instead of embedding it.
+    assert.equal(await page.locator(".hob-calc").count(),0);
+    assert.ok(await page.getByRole("heading",{name:"Что можно сделать безопасно"}).isVisible());
+    assert.ok(await page.locator('a[href="/grodno/remont-varochnyh-paneley/#prices"]').isVisible());
   } else if (route.startsWith("/grodno/remont-varochnyh-paneley/")) {
     const calc=page.locator(".hob-calc"), type=calc.locator("select").first(), output=calc.locator("output");
     await type.selectOption("gazovye");assert.match(await output.innerText(),/газовой службой/);assert.equal(await calc.locator("input").first().isDisabled(),true);assert.equal(await calc.locator('a[href="#contact"]').count(),0);
