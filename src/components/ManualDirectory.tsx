@@ -9,12 +9,13 @@ export function ManualDirectory({ category, compact, cooking }: {
   const pool = manuals.filter(record => cooking
     ? record.category === "range" || record.category === "induction"
     : !category || record.category === category
-  ).map(record => ({
+  ).sort((a,b)=>a.brand.localeCompare(b.brand,"ru")||a.model.localeCompare(b.model,"ru",{numeric:true})||a.key.localeCompare(b.key)).map(record => ({
     category: record.category,
     brand: record.brand,
     model: record.model,
     href: manualPath(record),
     exact: Boolean(record.exact),
+    russianLookup: Boolean(record.russianLookup),
     english: Boolean(record.english),
     catalog: Boolean(record.catalog),
     source: Boolean(record.source),

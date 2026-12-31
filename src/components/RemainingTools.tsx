@@ -30,7 +30,7 @@ export function RemainingModels({ models, types }: Pick<RemainingSection, "model
       <input type="checkbox" checked={documented} onChange={event => {
         setDocumented(event.target.checked);
         setLimit(8);
-      }} /> Только модели с подтверждённой инструкцией
+      }} /> Только модели с документом (включая краткие руководства)
     </label>}
     <p role="status">Найдено: {matches.length} из {models.length}</p>
     <ul className={styles.cards}>{matches.slice(0, limit).map(model => (

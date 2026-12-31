@@ -171,7 +171,7 @@ async function checkManuals(page, expectedManuals) {
   const language = panel.getByLabel("Язык инструкции");
   if (await language.count()) {
     await brand.selectOption({ index: 0 });
-    for (const [value, labels] of [["ru", /Русский · руководство/], ["en", /(?:English|Русский) · руководство/]]) {
+    for (const [value, labels] of [["ru", /Русский · руководство/], ["en", /(?:English|Русский) · руководство/], ["lookup", /Русский · запись каталога/]]) {
       await language.selectOption(value);
       const [filtered, totalAfterFilter] = await readCounts();
       assert.equal(totalAfterFilter, pool);
@@ -330,7 +330,7 @@ async function checkRemainingCatalog(page, route) {
   assert.ok(filtered > 0 && filtered < pool);
   assert.equal(await sources.count(), Math.min(8, filtered));
   await reset.click();
-  const documented = panel.getByRole("checkbox", { name: "Только модели с подтверждённой инструкцией" });
+  const documented = panel.getByRole("checkbox", { name: "Только модели с документом (включая краткие руководства)" });
   if (await documented.count()) {
     await documented.check();
     const [matches] = await counts();

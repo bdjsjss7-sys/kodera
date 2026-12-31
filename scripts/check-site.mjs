@@ -1,5 +1,7 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
+const catalogAudit=spawnSync(process.execPath,["scripts/audit-manual-catalog.mjs"],{stdio:"inherit"});
+assert.equal(catalogAudit.status,0,"Catalog structure and source mapping audit");
 const child=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3100"],{stdio:"inherit",env:{...process.env,CODERA_ENABLE_INDEXING:"false"}});
 const base="http://127.0.0.1:3100";
 async function get(path){const r=await fetch(base+path);assert.equal(r.status,200,path);return await r.text()}
@@ -135,6 +137,16 @@ try{
    assert((await get(servicePath)).includes('href="'+path+'"'),"Service backlink "+path);
  }
  console.log("OK: 18 new articles, 72 sections, journal filters and reciprocal service and library links.");
+ const library=await get("/instrukcii/");
+ assert.match(library,/5897 каталожных записей · 15 категорий/);
+ assert.match(library,/2478/);
+ for(const [route,pattern] of [["posudomoechnye-mashiny/dishwasher-zanussi-zdln5531",/запись русского руководства/],["posudomoechnye-mashiny/dishwasher-zanussi-zdln2621",/запись русского руководства/],["roboty-pylesosy/robot-dreame-d9maxgen2",/запись русского руководства/],["roboty-pylesosy/robot-xiaomi-mirobotvacuum",/точный документ пока не подтверждён/]]){
+  const html=await get("/instrukcii/"+route+"/");assert.match(html,pattern);assert.match(html,/noindex/i);
+ }
+ for(const [category,slug] of [["kuhonnye-vytyazhki","remont-vytyazhek"],["holodilniki","remont-holodilnikov"],["mikrovolnovye-pechi","remont-mikrovolnovok"]]){
+  const html=await get("/instrukcii/"+category+"/");assert(html.includes('href="/grodno/'+slug+'/#models"'));
+ }
+ console.log("OK: catalog totals, Russian lookup cards and complete catalog links.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");

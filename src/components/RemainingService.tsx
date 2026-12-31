@@ -276,7 +276,7 @@ export function RemainingLibrary({ section }: { section: RemainingSection }) {
     <nav className={styles.crumbs} aria-label="Хлебные крошки"><Link href="/">Главная</Link><Link href="/instrukcii/">Инструкции</Link><span aria-current="page">{section.label}</span></nav>
     <h1>Инструкции: {section.label.toLowerCase()}</h1>
     <p>Подбирайте руководство по полному обозначению. В карточках ссылки на руководство и на источник модели различаются.</p>
-    <p>{section.models.length} записей каталога · {manuals.length} моделей с подтверждённым руководством · {documents.size} уникальных документов</p>
+    <p>{section.models.length} записей каталога · {manuals.length} записей с документом (включая краткие руководства) · {documents.size} уникальных ссылок</p>
     <h2>Подтверждённые документы</h2>
     {documents.size ? <ul className={styles.faults}>{Array.from(documents, ([url, document]) => (
       <li key={url}><a href={url}>{document.label}</a><p>{document.models.join(", ")}</p></li>

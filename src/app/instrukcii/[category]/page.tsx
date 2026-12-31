@@ -1,3 +1,4 @@
+import {getManualCounts} from "@/lib/manual-library";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ export default async function Page({params}: Props) {
       {isRangeHood && <RangeHoodLibraryStats/>}
       {isRefrigerator && <RefrigeratorLibraryStats/>}
       {isMicrowave && <MicrowaveLibraryStats/>}
-      <ManualDirectory category={entry[0]}/>
+      <p>{getManualCounts(records).models} карточек моделей · {getManualCounts(records).documentedModels} со ссылками на документы · {getManualCounts(records).russianLookupModels} с записью русского руководства в официальном каталоге.</p>{(isRangeHood||isRefrigerator||isMicrowave)&&<p><Link href={`/grodno/${entry[3]}/#models`}>Открыть полный каталог обозначений моделей →</Link></p>}<ManualDirectory category={entry[0]}/>
       <ReferenceLinks title="Все модели по производителям" groups={byBrand}>
         <p>Откройте карточку модели, чтобы увидеть доступные руководства и страницы поддержки.</p>
       </ReferenceLinks>
