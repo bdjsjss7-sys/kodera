@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import {matchesSearch} from "@/lib/interactive-search";
 import { CallPreparation } from "@/app/HomeControls";
 import { phone, phoneDisplay } from "@/lib/catalog";
 import { rates, urgentTradeSymptoms, type Trade } from "@/lib/trades/types";
@@ -21,11 +22,7 @@ export function TradeTools({
   const [count, setCount] = useState(1);
   const [symptom, setSymptom] = useState("");
   const rate = rates[trade.slug][job];
-  const normalize = (value: string) =>
-    value.toLowerCase().replaceAll("ё", "е").trim();
-  const matches = trade.faults.filter(([, name]) =>
-    normalize(name).includes(normalize(search)),
-  );
+  const matches = trade.faults.filter(([, name]) => matchesSearch(search,name));
   function pick(index: number, issue = "", work = "") {
     setGroup(index);
     setJob(work);
@@ -57,6 +54,8 @@ export function TradeTools({
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
+          <p role="status">Найдено: {matches.length} из {trade.faults.length}</p>
+          {search && matches.length>0 && <button type="button" onClick={()=>setSearch("")}>Очистить поиск</button>}
         </div>
         <div className={s.faq + " " + t.list}>
           {matches.map(([index, name, cause, test, work, cost]) => (

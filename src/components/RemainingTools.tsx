@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { RemainingSection } from "@/lib/remaining-types";
 import styles from "./remaining-service.module.css";
 
-const key = (value: string) => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+import {matchesSearch} from "@/lib/interactive-search";
 
 export function RemainingModels({ models, types }: Pick<RemainingSection, "models" | "types">) {
   const [query, setQuery] = useState("");
@@ -13,9 +13,8 @@ export function RemainingModels({ models, types }: Pick<RemainingSection, "model
   const [kind, setKind] = useState("");
   const [limit, setLimit] = useState(8);
   const [documented, setDocumented] = useState(false);
-  const search = key(query);
   const matches = models.filter(model => (!documented || model.manual) && (!brand || model.brand === brand) && (!kind || model.kind === kind)
-    && key(model.brand + model.model).includes(search));
+    && matchesSearch(query,model.brand,model.model));
   const brands = [...new Set(models.map(model => model.brand))].sort();
   return <>
     <div className={styles.filters}>

@@ -10,9 +10,7 @@ import type { MicrowaveSymptom } from "@/lib/microwave-diagnostics";
 import type { MicrowaveErrorCode } from "@/lib/microwave-error-codes";
 
 const PAGE_SIZE = 24;
-const normalize = (text: string) => text.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]/g, "");
-const matches = (query: string, ...fields: string[]) =>
-  query.trim().split(/\s+/).every(word => fields.some(field => normalize(field).includes(normalize(word))));
+import {matchesSearch as matches} from "@/lib/interactive-search";
 const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b, "ru"));
 const modelKey = ({brand, model}: Pick<MicrowaveModel,"brand"|"model">) => JSON.stringify([brand, model]);
 
