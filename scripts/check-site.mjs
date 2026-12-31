@@ -113,6 +113,28 @@ try{
  assert(matchesSearch("розетка, греется","Греется розетка"));
  assert(!matchesSearch("Samsung","Bosch","SMV46"));assert(!matchesSearch("???","Bosch","SMV46"));
  console.log("OK: lookup normalization, aliases and order-independent queries.");
+ // Stage 9 — journal themes, care articles, sources and reciprocal service routes.
+ const {journalCareA}=await import("../src/lib/expert-content/journal-care-a.ts");
+ const {journalCareB}=await import("../src/lib/expert-content/journal-care-b.ts");
+ const journalArticles=[...journalCareA,...journalCareB];
+ const journalRoutes={"coffee":"remont-kofemashin","washer":"remont-stiralnyh-mashin","dishwasher":"remont-posudomoechnyh-mashin","dryer":"remont-sushilnyh-mashin","robot":"remont-robotov-pylesosov","vacuum":"remont-pylesosov","oven":"remont-duhovyh-shkafov","hob":"remont-varochnyh-paneley","range":"remont-elektroplit","gasRange":"remont-gazovyh-plit","rangeHood":"remont-vytyazhek","refrigerator":"remont-holodilnikov","microwave":"remont-mikrovolnovok","steam":"remont-parogeneratorov","air":"remont-kondicionerov","water":"remont-vodonagrevateley","plumbing":"uslugi-santehnika","electrical":"uslugi-elektrika"};
+ assert.equal(journalArticles.length,18);
+ assert.equal(new Set(journalArticles.map(a=>a.category)).size,18);
+ assert.equal(new Set(journalArticles.map(a=>a.slug)).size,18);
+ const journal=await get("/poleznoe/");
+ assert.match(journal,/noindex/i);assert.match(journal,/Темы журнала/);assert(journal.includes('href="/instrukcii/"'));
+ assert((await get("/instrukcii/")).includes('href="/poleznoe/"'));
+ for(const a of journalArticles){
+   assert.equal(a.sections.length,4,a.slug);assert(a.sources.length&&a.sources.every(s=>s.url.startsWith("https://")&&s.appliesTo&&s.checkedOn),a.slug);
+   const path="/poleznoe/"+a.slug+"/",servicePath="/grodno/"+journalRoutes[a.category]+"/";
+   assert(journal.includes('href="'+path+'"'),"Journal link "+path);
+   const article=await get(path);
+   assert.match(article,/noindex/i);assert.match(article,/Документация производителей/);
+   assert(article.includes('href="'+servicePath+'"')||article.includes('href="'+servicePath+'#'),"Article service link "+path);
+   for(let i=0;i<4;i++)assert(article.includes('id="part-'+i+'"'),path);
+   assert((await get(servicePath)).includes('href="'+path+'"'),"Service backlink "+path);
+ }
+ console.log("OK: 18 new articles, 72 sections, journal filters and reciprocal service and library links.");
  assert.match(await get("/robots.txt"),/User-agent: \*/i);
  assert.doesNotMatch(await get("/sitemap.xml"),/<loc>/i);
  console.log("OK: service, 8 expert scenarios, 5 articles, 21 guides, 112 diagnostic records, 21 brand services, robots, sitemap.");

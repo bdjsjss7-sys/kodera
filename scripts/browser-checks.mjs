@@ -491,7 +491,25 @@ export async function exercisePage(page, route, width, expectedManuals) {
   } else {
     if (!route.includes("remont-gazovyh-plit")) await checkCalculators(page);
   }
-  if (route === "/poleznoe/") {const search=page.getByRole("searchbox");await search.fill("coderaqa-inexistent-article");assert.match(await page.getByRole("status").innerText(),/Найдено материалов: 0/);await page.getByRole("button",{name:"Сбросить фильтры"}).click();assert.ok(parseInt((await page.getByRole("status").innerText()).replace("Найдено материалов: ",""),10)>0);}
+  if (route === "/poleznoe/") {
+    const search=page.getByRole("searchbox");
+    const status=page.getByRole("status");
+    const total=Number((await status.innerText()).replace("Найдено материалов: ",""));
+    assert(total>=18);
+    await page.getByRole("group",{name:"Категории"}).getByRole("button",{name:"Кофемашины",exact:true}).click();
+    await page.getByRole("group",{name:"Темы журнала"}).getByRole("button",{name:/^Эксплуатация ·/}).click();
+    assert.equal(await page.locator('a.cd-article-card[href="/poleznoe/coffee-beans-and-ground-coffee/"]').count(),1);
+    assert.ok((await page.locator(".cd-article-card small").allTextContents()).every(t=>t.startsWith("Кофемашины")));
+    await search.fill("coderaqa-inexistent-article");assert.match(await status.innerText(),/Найдено материалов: 0/);
+    await page.getByRole("button",{name:"Сбросить фильтры"}).click();
+    assert.equal(await search.inputValue(),"");
+    assert.equal(Number((await status.innerText()).replace("Найдено материалов: ","")),total);
+  }
+  if (route==="/poleznoe/coffee-beans-and-ground-coffee/"||route==="/poleznoe/mikrovolnovka-kondensat-i-uhod/"){
+    assert.equal(await page.getByRole("navigation",{name:"Содержание"}).locator("a").count(),4);
+    assert.equal(await page.locator('section[id^="part-"]').count(),4);
+    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/noindex/);
+  }
   if (route === "/") {
     const menu = page.locator('summary[aria-label="Меню"]');
     if (await menu.isVisible()) {
