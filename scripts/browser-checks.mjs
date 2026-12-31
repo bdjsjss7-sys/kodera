@@ -432,7 +432,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
   if (/^\/grodno\/uslugi-(santehnika|elektrika)\/$/.test(route)) {
     const diagnosis=page.locator("#diagnosis"), rows=diagnosis.locator("details"), urgent=rows.filter({has:page.locator("[data-urgent]")});
     assert.equal(await rows.count(),25);assert.equal(await page.locator("#jobs article").count(),12);
-    assert.equal(await urgent.count(),route.includes("santehnika")?3:12);
+    assert.equal(await urgent.count(),route.includes("santehnika")?4:13);
     await urgent.first().locator("summary").click();
     assert.equal(await urgent.first().locator('a[href="#estimate"]').count(),0);
     assert.ok(await urgent.first().locator('a[href="#trade-emergency"]').isVisible());
