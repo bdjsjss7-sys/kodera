@@ -41,8 +41,10 @@ const unavailable = "Приём обращения не подтверждён. 
 
 export function CallPreparation({ categories, telephone, selection }: { categories: Category[]; telephone: string; selection?: string }) {
   const [settings, setSettings] = useState<LeadAvailability | null>(null);
-  const [note, setNote] = useState("");
+  const [prepared, setPrepared] = useState<{text:string; selection?:string} | null>(null);
+  const note = prepared?.selection===selection ? prepared?.text ?? "" : "";
   const [status, setStatus] = useState("");
+  const [statusSelection,setStatusSelection] = useState(selection);
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
   const submission = useRef<{ id: string; payload: string } | null>(null);
@@ -64,6 +66,8 @@ export function CallPreparation({ categories, telephone, selection }: { categori
     event.preventDefault();
     if (pending.current) return;
     const form = event.currentTarget;
+    setStatusSelection(selection);
+    setPrepared(null);
     const data = new FormData(form);
     const appliance = String(data.get("appliance") ?? "");
     const category = categories.find(item => item.id === appliance);
@@ -74,7 +78,7 @@ export function CallPreparation({ categories, telephone, selection }: { categori
 
     if (!settings) {
       const fields = [[selection === undefined ? "Техника" : "Услуга", category?.name], ["Производитель", brand], ["Модель", model], ["Неисправность", issue], ["Номер для связи", phone]];
-      setNote(fields.flatMap(([label, value]) => value ? [`${label}: ${value}`] : []).join("\n"));
+      setPrepared({text:fields.flatMap(([label, value]) => value ? [`${label}: ${value}`] : []).join("\n"),selection});
       setStatus("");
       return;
     }
@@ -118,21 +122,21 @@ export function CallPreparation({ categories, telephone, selection }: { categori
     }
   }
 
-  return <form method="dialog" className={styles.contactForm} onSubmit={prepare} aria-busy={sending}>
+  return <form method="dialog" className={styles.contactForm} onSubmit={prepare} onChange={()=>{setPrepared(null);if(!sending)setStatus("");}} aria-busy={sending}>
     <p>{settings
       ? "Оставьте контактный номер и кратко опишите неисправность. Обращение поступит оператору сервиса."
       : "Подготовьте данные для разговора. Поля остаются в браузере. Связь с мастером — по телефону."}</p>
     {selection && <p>{selection}</p>}<div className={styles.formFields}>
-      <label>Город<select name="city" defaultValue="grodno"><option value="grodno">Гродно</option></select></label>
-      <label>{selection === undefined ? "Тип техники" : "Услуга"}<select name="appliance" required defaultValue={selection === undefined ? "" : categories[0].id}><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id} value={id}>{name}</option>)}</select></label>
-      <label>Производитель<input name="brand" maxLength={70} /></label>
-      <label>Модель<input name="model" maxLength={80} /></label>
-      <label>Ваш телефон<input name="phone" type="tel" autoComplete="tel" maxLength={30} required={Boolean(settings)} /></label>
-      <label>Что случилось<textarea name="issue"  maxLength={500 - (selection ? selection.length + 1 : 0)} required={!selection} rows={3} /></label>
+      <label>Город<select name="city" disabled={sending} defaultValue="grodno"><option value="grodno">Гродно</option></select></label>
+      <label>{selection === undefined ? "Тип техники" : "Услуга"}<select name="appliance" disabled={sending} required defaultValue={selection === undefined ? "" : categories[0].id}><option value="" disabled>Выберите технику</option>{categories.map(({id, name}) => <option key={id} value={id}>{name}</option>)}</select></label>
+      <label>Производитель<input name="brand" disabled={sending} maxLength={70} /></label>
+      <label>Модель<input name="model" disabled={sending} maxLength={80} /></label>
+      <label>Ваш телефон<input name="phone" disabled={sending} type="tel" autoComplete="tel" maxLength={30} required={Boolean(settings)} /></label>
+      <label>Что случилось<textarea name="issue" disabled={sending} maxLength={Math.max(0,500 - (selection ? selection.length + 1 : 0))} required={!selection} rows={3} /></label>
     </div>
     {settings && <>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
-      <div className={leadStyles.notice}><label><input name="consent" type="checkbox" required /> Согласен на обработку контактных данных для ответа на обращение.</label><a href={settings.privacyURL}>Политика конфиденциальности</a></div>
+      <div className={leadStyles.notice}><label><input name="consent" disabled={sending} type="checkbox" required /> Согласен на обработку контактных данных для ответа на обращение.</label><a href={settings.privacyURL}>Политика конфиденциальности</a></div>
     </>}
     <div className={styles.formActions}><button type="submit" disabled={sending}>{sending ? "Отправляем…" : settings ? "Отправить заявку" : "Подготовить описание"}</button><a href={telephone}>Позвонить</a></div>
     {!settings && note && <div className={styles.prepared}>
@@ -142,6 +146,6 @@ export function CallPreparation({ categories, telephone, selection }: { categori
         catch { setStatus("Выделите описание и скопируйте вручную."); }
       }}>Скопировать описание</button>
     </div>}
-    <p role="status">{status}</p>
+    <p role="status">{statusSelection===selection?status:""}</p>
   </form>;
 }

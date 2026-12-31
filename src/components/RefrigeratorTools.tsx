@@ -26,7 +26,7 @@ export function RefrigeratorCatalog({models}: {models: readonly RefrigeratorCata
       <label>Производитель<select value={brand} onChange={event => { setBrand(event.target.value); setLimit(PAGE_SIZE); }}><option value="">Все производители</option>{unique(models.map(m=>m.brand)).map(name=><option key={name}>{name}</option>)}</select></label>
       <label>Тип техники<select value={kind} onChange={event => { setKind(event.target.value); setLimit(PAGE_SIZE); }}><option value="">Все типы</option>{unique(models.map(m=>m.kind)).map(k=><option key={k} value={k}>{refrigeratorKindLabels[k as RefrigeratorKind]}</option>)}</select></label>
     </div>
-    <p role="status">Найдено моделей: {filtered.length} из {models.length}</p>
+    {(query||brand||kind)&&<button className="btn" type="button" onClick={()=>{setQuery("");setBrand("");setKind("");setLimit(PAGE_SIZE);}}>Сбросить фильтры</button>}<p role="status">Найдено моделей: {filtered.length} из {models.length}</p>
     {filtered.length ? <ul className="fr-results">{filtered.slice(0,limit).map(m => <li key={modelKey(m)}>
       <strong>{m.brand} {m.model}</strong><span>{refrigeratorKindLabels[m.kind]}{m.region ? ` · ${m.region}` : ""}{m.market ? ` · ${m.market}` : ""}</span>
       <a href={m.source} rel="noreferrer">{m.sourceArchiveId ? `Архив источника · запись № ${m.sourceArchiveId}` : "Источник модели"}</a>{m.manualPath && <Link href={m.manualPath}>Руководство ({m.manualLanguage === "ru" ? "русский" : "английский"})</Link>}
@@ -62,7 +62,7 @@ export function RefrigeratorErrorSearch({items, base}: {items: readonly Refriger
       <label>Производитель<select value={brand} onChange={e=>{setBrand(e.target.value);setModel("");setLimit(PAGE_SIZE);}}><option value="">Все производители</option>{unique(items.map(x=>x.brand)).map(name=><option key={name}>{name}</option>)}</select></label>
       <label>Модель или серия<input type="search" value={model} onChange={e=>{setModel(e.target.value);setLimit(PAGE_SIZE);}}/></label>
     </div>
-    <p role="status">Найдено кодов: {filtered.length} из {items.length}</p>
+    {(query||brand||model)&&<button className="btn" type="button" onClick={()=>{setQuery("");setBrand("");setModel("");setLimit(PAGE_SIZE);}}>Сбросить фильтры</button>}<p role="status">Найдено кодов: {filtered.length} из {items.length}</p>
     {filtered.length ? <ul className="fr-results">{filtered.slice(0,limit).map(e=><li key={e.id}><Link href={`${base}${e.id}/`}><strong>{e.brand} · {e.code}</strong></Link><span>{e.title}</span><small>{e.applicability}</small></li>)}</ul> : <p>Совпадений нет. Сверьте написание кода и область его применимости.</p>}
     {limit < filtered.length && <button className="btn primary" type="button" onClick={()=>setLimit(limit+PAGE_SIZE)}>Показать ещё {Math.min(PAGE_SIZE,filtered.length-limit)}</button>}
   </div>;

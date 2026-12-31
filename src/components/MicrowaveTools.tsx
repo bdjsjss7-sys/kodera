@@ -68,7 +68,7 @@ export function MicrowaveErrorSearch({items, base, pageSize=PAGE_SIZE}: {items: 
       <label>Производитель<select value={brand} onChange={e=>{setBrand(e.target.value);setModel("");setLimit(pageSize);}}><option value="">Все производители</option>{unique(items.map(x=>x.brand)).map(name=><option key={name}>{name}</option>)}</select></label>
       <label>Модель или серия<input type="search" value={model} onChange={e=>{setModel(e.target.value);setLimit(pageSize);}}/></label>
     </div>
-    <p role="status">Найдено кодов: {filtered.length} из {items.length}</p>
+    {(query||brand||model)&&<button className="btn" type="button" onClick={()=>{setQuery("");setBrand("");setModel("");setLimit(pageSize);}}>Сбросить фильтры</button>}<p role="status">Найдено кодов: {filtered.length} из {items.length}</p>
     {filtered.length ? <ul className="mw-results">{filtered.slice(0,limit).map(e=><li key={e.id}><Link href={`${base}${e.id}/`}><strong>{e.brand} · {e.code}</strong></Link><span>{e.title}</span><small>{e.applicability}</small></li>)}</ul> : <p>Совпадений нет. Сверьте написание кода и область его применимости.</p>}
     {limit < filtered.length && <button className="btn primary" type="button" onClick={()=>setLimit(limit+pageSize)}>Показать ещё {Math.min(pageSize,filtered.length-limit)}</button>}
   </div>;

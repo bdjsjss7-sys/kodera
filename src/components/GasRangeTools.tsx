@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import {matchesSearch} from "@/lib/interactive-search";
 import Link from "next/link";
 import { Search, ArrowUpRight, AlertTriangle } from "lucide-react";
 import { gasFaults, gasFaultPath } from "@/lib/gas-range";
@@ -24,7 +25,6 @@ export function GasRangeTools() {
   const [all, setAll] = useState(false);
   const [type, setType] = useState("");
   const [symptom, setSymptom] = useState("");
-  const norm = (value: string) => value.toLocaleLowerCase("ru-BY").replace(/ё/g, "е");
   const aliases: Record<string, string> = {
     ignition: "нет искры не зажигается электроподжиг",
     flame: "тухнет не держит",
@@ -32,9 +32,7 @@ export function GasRangeTools() {
     smell: "утечка пахнет газом опасно",
     spark: "трещит щелкает искра электричество",
   };
-  const terms = norm(q.trim()).split(/\s+/).filter(Boolean);
-  const rows = gasFaults.filter((fault) => terms.every((term) =>
-    norm(fault.join(" ") + " " + (aliases[fault[0]] || "")).includes(term)));
+  const rows = gasFaults.filter(fault=>matchesSearch(q,fault.slice(1).join(" "),aliases[fault[0]]||""));
   const selected = gasFaults.find((fault) => fault[0] === symptom);
   const urgent = symptom === "smell" || symptom === "flame" || symptom === "uneven" || symptom === "oven" || symptom === "knob" || symptom === "temperature";
   return <>
@@ -42,7 +40,7 @@ export function GasRangeTools() {
       <span className="oven-kicker">ИНТЕРАКТИВНАЯ ДИАГНОСТИКА</span>
       <h2>Выберите симптом плиты</h2>
       <p>Описания помогают подготовить обращение. Они не подтверждают неисправность или возможность ремонта.</p>
-      <label className="oven-label">Поиск по симптомам<div className="oven-search-box"><Search size={20}/><input type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Например, конфорка гаснет"/></div></label>
+      <label className="oven-label">Поиск по симптомам<div className="oven-search-box"><Search size={20}/><input type="search" value={q} onChange={(event) => {setQ(event.target.value);setAll(false);}} placeholder="Например, конфорка гаснет"/></div></label>
       <p role="status">Найдено: {rows.length}</p>
       <div className="oven-fault-grid">{(all || q ? rows : rows.slice(0, 6)).map(([id, title, description]) => <Link key={id} href={gasFaultPath(id)} className={id === "smell" ? "gas-fault-danger" : undefined}>
         <strong>{title}</strong><p>{description}</p><span>Безопасные действия и сведения о симптоме <ArrowUpRight size={15}/></span>
