@@ -45,6 +45,8 @@ export function CallPreparation({ categories, telephone, selection }: { categori
   const note = prepared?.selection===selection ? prepared?.text ?? "" : "";
   const [status, setStatus] = useState("");
   const [statusSelection,setStatusSelection] = useState(selection);
+  const [previousSelection,setPreviousSelection] = useState(selection);
+  if(previousSelection!==selection){setPreviousSelection(selection);setPrepared(null);setStatus("");}
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
   const submission = useRef<{ id: string; payload: string } | null>(null);

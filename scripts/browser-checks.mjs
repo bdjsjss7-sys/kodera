@@ -218,7 +218,7 @@ async function checkCalculators(page) {
       assert.ok([...seen].filter(value => value !== null).length > 1, "Опции меняют сумму в BYN");
     }
     const copy=calculator.getByRole("button",{name:"Скопировать данные для мастера"});
-    if(await copy.count()){await copy.click();assert.match(await calculator.innerText(),/Данные скопированы|Скопируйте описание вручную/);}
+    if(await copy.count()){await copy.click();await calculator.getByText(/Данные скопированы|Скопируйте описание вручную/).waitFor();}
 
   }
 }
@@ -458,7 +458,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
     assert.match(await page.locator("textarea[readonly]").inputValue(),/× 3/);
     await page.locator("#contact textarea[name=issue]").fill("Дополнение клиента");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);
     await page.getByText("Подготовить описание",{exact:true}).click();assert.match(await page.locator("#contact textarea[readonly]").inputValue(),/Дополнение клиента/);
-    await select.nth(1).selectOption({index:2});assert.equal(await select.last().inputValue(),"1");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);
+    const original=await select.nth(1).inputValue();await select.nth(1).selectOption({index:2});assert.equal(await select.last().inputValue(),"1");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);await select.nth(1).selectOption(original);await select.last().selectOption("3");assert.equal(await page.locator("#contact textarea[readonly]").count(),0);
   }
   if (/^\/(?:grodno\/remont-(?:parogeneratorov|kondicionerov|vodonagrevateley)|instrukcii\/(?:parogeneratory|kondicionery|vodonagrevateli))\/$/.test(route)) {
     await checkRemainingCatalog(page, route);
