@@ -518,6 +518,7 @@ export async function exercisePage(page, route, width, expectedManuals) {
       const mobileNav = page.getByRole("navigation", { name: "Мобильная навигация" });
       assert.equal(await mobileNav.isVisible(), true);
       assert.equal(await mobileNav.getByRole("link", { name: "Инструкции" }).getAttribute("href"), "/instrukcii/");
+      assert.equal(await mobileNav.getByRole("link", { name: "Журнал" }).getAttribute("href"), "/poleznoe/");
       await page.keyboard.press("Enter");
       assert.equal(await mobileNav.isVisible(), false);
     }

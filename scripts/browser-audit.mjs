@@ -35,10 +35,10 @@ const inventory = (await Promise.all(["grodno", "spravochnik"].map(async prefix 
 const smoke = ["/", "/grodno/remont-kofemashin/", "/grodno/remont-pylesosov/",
   "/grodno/remont-robotov-pylesosov/", "/grodno/remont-stiralnyh-mashin/",
   "/grodno/remont-sushilnyh-mashin/", "/grodno/remont-posudomoechnyh-mashin/", "/grodno/remont-elektroplit/", "/instrukcii/",
-  "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-vytyazhek/", "/grodno/remont-gazovyh-plit/", "/grodno/remont-duhovyh-shkafov/", "/grodno/remont-varochnyh-paneley/", "/grodno/remont-varochnyh-paneley/indukcionnye/", "/grodno/remont-varochnyh-paneley/elektricheskie/", "/grodno/remont-varochnyh-paneley/gazovye/", "/grodno/remont-holodilnikov/", "/grodno/remont-mikrovolnovok/", "/grodno/remont-parogeneratorov/", "/grodno/remont-kondicionerov/", "/grodno/remont-vodonagrevateley/", "/grodno/uslugi-santehnika/", "/grodno/uslugi-elektrika/", "/poleznoe/", "/instrukcii/kofemashiny/", "/poleznoe/coffee-beans-and-ground-coffee/", "/poleznoe/mikrovolnovka-kondensat-i-uhod/"];
+  "/spravochnik/posudomoechnye-mashiny/", "/grodno/remont-vytyazhek/", "/grodno/remont-gazovyh-plit/", "/grodno/remont-duhovyh-shkafov/", "/grodno/remont-varochnyh-paneley/", "/grodno/remont-varochnyh-paneley/indukcionnye/", "/grodno/remont-varochnyh-paneley/elektricheskie/", "/grodno/remont-varochnyh-paneley/gazovye/", "/grodno/remont-holodilnikov/", "/grodno/remont-mikrovolnovok/", "/grodno/remont-parogeneratorov/", "/grodno/remont-kondicionerov/", "/grodno/remont-vodonagrevateley/", "/grodno/uslugi-santehnika/", "/grodno/uslugi-elektrika/", "/poleznoe/", "/instrukcii/kofemashiny/", "/poleznoe/coffee-beans-and-ground-coffee/", "/poleznoe/mikrovolnovka-kondensat-i-uhod/", "/privacy/"];
 const brandPages = paths.filter(path => /^\/grodno\/remont-pylesosov\/brand\/[^/]+\/$/.test(path));
 const routes = [...new Set(values.route ?? (values.full
-  ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages]
+  ? ["/", ...inventory.sort(), "/instrukcii/", ...paths.filter(path => /^\/instrukcii\/[^/]+\/$/.test(path)), ...brandPages, "/privacy/", "/poleznoe/"]
   : smoke))];
 if (routes.some(route => !route.startsWith("/") || route.startsWith("//") || !paths.includes(route))) {
   throw new Error("Маршруты должны присутствовать в production-манифесте.");
@@ -196,6 +196,13 @@ try {
       result.images = await inspectImages(page, { scrollToLazyImages: route === "/" });
       result.issues.push(...result.images.flatMap(image => image.issues));
       result.issues.push(...await inspectLayout(page));
+      result.performance = await page.evaluate(() => {
+        const nav=performance.getEntriesByType("navigation")[0];
+        const local=performance.getEntriesByType("resource").filter(e=>new URL(e.name).origin===location.origin);
+        return {domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),responseStartMs:Math.round(nav.responseStart),documentEncodedBytes:nav.encodedBodySize,documentDecodedBytes:nav.decodedBodySize,localResourceCount:local.length,localTransferBytes:local.reduce((sum,e)=>sum+e.transferSize,0)};
+      });
+      const footer = page.locator("body > .site-legal-footer nav");
+      for(const href of ["/#services","/instrukcii/","/poleznoe/","/privacy/"])if(await footer.locator(`a[href="${href}"]`).count()!==1)throw new Error(`Missing shared navigation: ${href}`);
       await screenshot(page, join(dir, "page.png"));
       const manuals = route === "/instrukcii/" ? paths.filter(path => /^\/instrukcii\/[^/]+\/[^/]+\/$/.test(path)).length
         : /^\/instrukcii\/[^/]+\/$/.test(route) ? paths.filter(path => path.startsWith(route) && path !== route).length

@@ -22,12 +22,11 @@ export const metadata: Metadata = {
 
 const navigation = [
   ["#services", "Услуги"],
-  [servicePath("uslugi-santehnika"), "Сантехник"],
-  [servicePath("uslugi-elektrika"), "Электрик"],
   ["#prices", "Цены"],
   ["#brands", "Марки"],
   ["#resources", "Диагностика"],
   ["/instrukcii/", "Инструкции"],
+  ["/poleznoe/", "Журнал"],
 ] as const;
 
 const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
@@ -161,6 +160,8 @@ export default function Home() {
               <summary aria-label="Меню"><Menu size={23} aria-hidden="true" /></summary>
               <nav aria-label="Мобильная навигация">
                 {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+                <a href={servicePath("uslugi-santehnika")}>Сантехник</a>
+                <a href={servicePath("uslugi-elektrika")}>Электрик</a>
                 <a href="#cities">Города</a>
               </nav>
             </details>
@@ -173,7 +174,7 @@ export default function Home() {
           <div className={`${styles.shell} ${styles.heroInner}`}>
             <div className={styles.heroCopy}>
               <a className={styles.location} href="#cities"><MapPin size={15} aria-hidden="true" /> Выездной сервис в Гродно</a>
-              <h1 id="home-title">Ремонт бытовой техники <em>на дому</em></h1>
+              <h1 id="home-title">Ремонт бытовой техники <em>на дому в Гродно</em></h1>
               <p>Опишите поломку мастеру или найдите свою технику в каталоге. Объём работ и стоимость согласуем до ремонта.</p>
               <div className={styles.heroActions}>
                 <a className={styles.primary} href="#contact">Связаться с мастером <Phone size={17} aria-hidden="true" /></a>
@@ -197,7 +198,7 @@ export default function Home() {
           <header className={styles.sectionHeading}><h2>Услуги в Гродно</h2><p>Выберите ремонт техники, сантехнические работы или электромонтаж.</p></header>
           <div className={styles.serviceGrid}>
             {serviceCards.map(([slug, name]) => (
-              <Link className={styles.service} key={slug} href={servicePath(slug)}>
+              <Link className={styles.service} key={slug} href={servicePath(slug)} prefetch={false}>
                 <div className={styles.servicePhoto}>
                   <Image src={serviceImages[slug]} alt="" fill style={{ objectPosition: serviceImagePositions[slug] }} sizes="(max-width: 620px) 45vw, (max-width: 990px) 30vw, (max-width: 1500px) 23vw, 330px" />
                 </div>
@@ -262,7 +263,7 @@ export default function Home() {
             <header className={styles.sectionHeading}><h2>Разберитесь в неисправности</h2></header>
             <div className={styles.resourceGrid}>{resources.map(([Icon, title, copy, links]) => <article key={title}>
               <Icon size={23} aria-hidden="true" /><h3>{title}</h3><p>{copy}</p>
-              <div>{links.map(([href, label]) => <Link key={href} href={href}>{label}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}</div>
+              <div>{links.map(([href, label]) => <Link key={href} href={href} prefetch={false}>{label}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}</div>
             </article>)}</div>
           </div>
         </section>
@@ -291,7 +292,7 @@ export default function Home() {
         <div><Link href="/" aria-label="Codera — главная"><Image src="/brand/codera-horizontal-dark.svg" width={265} height={76} alt="" unoptimized /></Link><p>Выездной ремонт бытовой техники в Гродно.</p></div>
         <nav aria-label="Навигация в подвале">
           <a href="#services">Услуги</a><a href={servicePath("uslugi-santehnika")}>Сантехник</a><a href={servicePath("uslugi-elektrika")}>Электрик</a><a href="#prices">Цены</a><a href="#cities">Города</a>
-          <a href="#resources">Справочники</a><Link href="/instrukcii/">Инструкции</Link>
+          <a href="#resources">Справочники</a><Link href="/instrukcii/" prefetch={false}>Инструкции</Link><Link href="/poleznoe/" prefetch={false}>Журнал</Link>
           <a href="#models">Поиск модели</a><a href="#conditions">Гарантия и вопросы</a>
         </nav>
         <a className={styles.footerPhone} href={telephone}>{phoneDisplay}</a>

@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
+import {auditSeo} from "./check-seo.mjs";
 const catalogAudit=spawnSync(process.execPath,["scripts/audit-manual-catalog.mjs"],{encoding:"utf8"});
 assert.equal(catalogAudit.status,0,catalogAudit.stderr||"Catalog structure and source mapping audit");
 console.log(catalogAudit.stdout);
@@ -11,6 +12,7 @@ try{
  let ready=false;
  for(let i=0;i<60;i++){try{await get("/");ready=true;break}catch{await new Promise(r=>setTimeout(r,1000))}}
  assert(ready,"Production server did not become ready");
+ await auditSeo(base,false);
  const service=await get("/grodno/remont-kofemashin/");
  assert.match(service,/name="robots" content="noindex, follow"/i);
  assert.match(service,/application\/ld\+json/);

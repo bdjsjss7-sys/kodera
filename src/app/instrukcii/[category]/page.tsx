@@ -1,3 +1,4 @@
+import {absoluteUrl,socialMetadata,serializeJsonLd} from "@/lib/seo";
 import {getManualCounts} from "@/lib/manual-library";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   if (entry[0]==="rangeHood") return rangeHoodMetadata(title,description,path);
   if (entry[0]==="refrigerator") return refrigeratorMetadata(title,description,path);
   if (entry[0]==="microwave") return microwaveMetadata(title,description,path);
-  return {title,description,alternates:{canonical:path},robots:{index:false,follow:true}};
+  return {title,description,...socialMetadata(path,title+" | Codera",description,entry[4]),robots:{index:false,follow:true}};
 }
 
 export default async function Page({params}: Props) {
@@ -53,6 +54,7 @@ export default async function Page({params}: Props) {
     byBrand.set(record.brand, links);
   }
   return <main className="manual-page">
+    {!isRangeHood&&!isRefrigerator&&!isMicrowave&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs.map((crumb,i)=>({"@type":"ListItem",position:i+1,name:crumb.name,item:absoluteUrl(crumb.path)}))})}}/>}
     {isRangeHood && <RangeHoodSchema crumbs={crumbs}/>}
     {isRefrigerator && <RefrigeratorSchema crumbs={crumbs}/>}
     {isMicrowave && <MicrowaveSchema crumbs={crumbs}/>}

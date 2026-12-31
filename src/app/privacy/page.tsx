@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Политика обработки персональных данных",
   description: "Политика обработки персональных данных сайта Codera в соответствии с законодательством Республики Беларусь.",
   alternates: { canonical: new URL("/privacy/", siteUrl) },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 const sections: [string, ReactNode][] = [

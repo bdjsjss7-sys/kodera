@@ -1,4 +1,5 @@
 import { manuals, manualPath } from "@/lib/manual-library";
+import { packDirectoryRow } from "@/lib/manual-directory-payload";
 import { ManualDirectoryClient } from "./ManualDirectoryClient";
 
 export function ManualDirectory({ category, compact, cooking }: {
@@ -19,6 +20,6 @@ export function ManualDirectory({ category, compact, cooking }: {
     english: Boolean(record.english),
     catalog: Boolean(record.catalog),
     source: Boolean(record.source),
-  }));
-  return <ManualDirectoryClient pool={pool} category={category} compact={compact} cooking={cooking} />;
+  })).map(packDirectoryRow);
+  return <ManualDirectoryClient rowsPacked={pool} category={category} compact={compact} cooking={cooking} />;
 }

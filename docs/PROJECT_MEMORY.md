@@ -17,6 +17,9 @@ Codera — самостоятельная русскоязычная платф�
 | [CATALOG_RULES.md](CATALOG_RULES.md) | Происхождение данных, подтверждение и подсчёт записей |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Проверенный снимок, ограничения и расхождения |
 | [RANGE_HOOD_SECTION.md](RANGE_HOOD_SECTION.md) | Маршруты вытяжек, проверки и источники |
+| [SEO_STAGE_11.md](SEO_STAGE_11.md) | Навигация, SEO, данные поиска и измерения |
+| [CATALOG_STAGE_10.md](CATALOG_STAGE_10.md) | Статусы документации и структура каталогов |
+| [JOURNAL_STAGE_9.md](JOURNAL_STAGE_9.md) | Журнал, связи с услугами, содержание |
 | [INTERACTIVE_STAGE_8.md](INTERACTIVE_STAGE_8.md) | Интерактив, поиск, калькуляторы и подготовка обращения |
 | [TRADE_EXPERT_STAGE_7.md](TRADE_EXPERT_STAGE_7.md) | Инженерные работы, аварийная безопасность и контрольные точки |
 | [REMAINING_EXPERT_STAGE_6.md](REMAINING_EXPERT_STAGE_6.md) | Контрольные точки холодильников, СВЧ, парогенераторов, кондиционеров и водонагревателей |

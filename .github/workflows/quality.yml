@@ -75,12 +75,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: codera-catalog-visual-sample
+          name: codera-seo-visual-sample
           path: |
             qa-artifacts/browser/instrukcii/390/page.png
             qa-artifacts/browser/instrukcii/1440/page.png
-            qa-artifacts/browser/instrukcii__kofemashiny/390/page.png
-            qa-artifacts/browser/instrukcii__kofemashiny/1440/page.png
+            qa-artifacts/browser/home/390/page.png
+            qa-artifacts/browser/home/1440/page.png
+            qa-artifacts/browser/privacy/390/page.png
+            qa-artifacts/browser/privacy/1440/page.png
             qa-artifacts/browser/report.json
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Production indexing build and SEO audit
+        if: github.event_name != 'push'
+        env:
+          CODERA_ENABLE_INDEXING: "true"
+        run: |
+          npm run build
+          node scripts/check-seo.mjs --indexing
