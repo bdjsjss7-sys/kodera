@@ -131,6 +131,7 @@
 .gas-range-page .gas-photo-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid #41372f;border-radius:16px;background:#211f1d}
 .gas-range-page .gas-photo-media{aspect-ratio:1.45;overflow:hidden;background:#26221e}
 .gas-range-page .gas-photo-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gas-range-page .gas-photo-media img.gas-photo-freestanding{object-position:center 25%}
 .gas-range-page .gas-photo-grid figure:hover .gas-photo-media img{transform:scale(1.035)}
 .gas-range-page .gas-photo-grid figcaption{display:grid;gap:6px;padding:17px 18px 20px}
 .gas-range-page .gas-photo-grid figcaption strong{font-size:17px;line-height:1.3;color:#fff}
@@ -223,3 +224,14 @@
  .gas-range-page .gas-hero-contact ul{gap:9px;margin:15px 0}
 }
 @media(prefers-reduced-motion:reduce){.gas-range-page .gas-hero-contact{backdrop-filter:none}}
+
+.hob-page .hob-hero.hob-hero-plain {
+  min-height: 0;
+  background: radial-gradient(ellipse at 86% 22%, #4a2d1d, #171514 55%, #101010 100%);
+}
+.hob-page .hob-editorial-photo.hob-editorial-copy {
+  display: block;
+}
+.hob-page .hob-editorial-copy > div {
+  max-width: 75ch;
+}

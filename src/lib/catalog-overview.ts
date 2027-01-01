@@ -6,9 +6,9 @@ import {steamSection} from "@/lib/remaining-steam";
 import {acSection} from "@/lib/remaining-ac";
 import {waterSection} from "@/lib/remaining-water";
 export const remainingCatalogs=[
- {path:"/instrukcii/parogeneratory/",title:"Парогенераторы и гладильные системы",image:"/service-editorial/steam-hero.webp",models:steamSection.models},
- {path:"/instrukcii/kondicionery/",title:"Кондиционеры",image:"/service-editorial/air-hero.webp",models:acSection.models},
- {path:"/instrukcii/vodonagrevateli/",title:"Водонагреватели",image:"/service-editorial/water-hero.webp",models:waterSection.models},
+ {path:"/instrukcii/parogeneratory/",title:"Парогенераторы и гладильные системы",image:"/manual-covers/parogeneratory.webp",models:steamSection.models},
+ {path:"/instrukcii/kondicionery/",title:"Кондиционеры",image:"/manual-covers/kondicionery.webp",models:acSection.models},
+ {path:"/instrukcii/vodonagrevateli/",title:"Водонагреватели",image:"/manual-covers/vodonagrevateli.webp",models:waterSection.models},
 ] as const;
 export function getLibraryOverview(){
  const byCategory:Record<string,number>=Object.fromEntries(manualCategories.map(c=>[c[0],manuals.filter(m=>m.category===c[0]).length]));
