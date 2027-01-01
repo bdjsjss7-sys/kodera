@@ -2,10 +2,6 @@
   .coffee {
     --coffee-service-photo: url("/coffee-hero-mobile.webp");
   }
-
-  .coffee :global(.cd-article-image) {
-    background-image: var(--coffee-service-photo) !important;
-  }
 }
 
 .expert { color: #14171b; }

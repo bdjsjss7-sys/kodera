@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MicrowaveDetail } from "@/components/MicrowaveShell";
@@ -29,9 +28,11 @@ export default async function Page({params}: Props) {
   const type = lookup((await params).kind);
   const models = microwaveModelsWithManualPaths(microwaveModels.filter(m=>type.matches(m)));
   return <MicrowaveDetail title={type.title} description={type.description} crumbs={[homeCrumb,microwaveCrumb,{name:type.title,path:microwaveTypePath(type.id)}]}>
-    <section className="mw-media">
-      <div><h2>Что сообщить мастеру</h2><p>{type.details}</p><p><Link href={`${microwavePath}#diagnostics`}>Найти симптом</Link></p></div>
-      <Image unoptimized src={`/microwaves/${type.id}.webp`} width={512} height={512} alt={type.title}/>
+    <section>
+      <h2>Что сообщить мастеру</h2>
+      <p>{type.details}</p>
+      <p><Link href={`${microwavePath}#diagnostics`}>Найти симптом</Link></p>
+      <p><Link href={`${microwavePath}#types-${type.id}`}>Посмотреть иллюстрацию этого типа →</Link></p>
     </section>
     {models.length>0 && <section><h2>Модели этого типа</h2><MicrowaveCatalog models={models}/></section>}
     <p><Link href={`${microwavePath}#prices`}>Перейти к оценке стоимости</Link></p>

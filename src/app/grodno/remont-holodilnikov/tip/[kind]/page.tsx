@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RefrigeratorDetail } from "@/components/RefrigeratorShell";
@@ -29,9 +28,11 @@ export default async function Page({params}: Props) {
   const type = lookup((await params).kind);
   const models = refrigeratorModelsWithManualPaths(refrigeratorModels.filter(m=>m.kind===type.kind));
   return <RefrigeratorDetail title={type.title} description={type.description} crumbs={[homeCrumb,refrigeratorCrumb,{name:type.title,path:refrigeratorTypePath(type.id)}]}>
-    <section className="fr-media">
-      <div><h2>Что сообщить мастеру</h2><p>{type.details}</p><p><Link href={`${refrigeratorPath}#diagnostics`}>Найти симптом</Link></p></div>
-      <Image unoptimized src={`/refrigerators/${type.id}.webp`} width={512} height={512} alt={type.title}/>
+    <section>
+      <h2>Что сообщить мастеру</h2>
+      <p>{type.details}</p>
+      <p><Link href={`${refrigeratorPath}#diagnostics`}>Найти симптом</Link></p>
+      <p><Link href={`${refrigeratorPath}#types-${type.id}`}>Посмотреть иллюстрацию этого типа →</Link></p>
     </section>
     {models.length>0 && <section><h2>Модели этого типа</h2><RefrigeratorCatalog models={models}/></section>}
     <p><Link href={`${refrigeratorPath}#prices`}>Перейти к оценке стоимости</Link></p>

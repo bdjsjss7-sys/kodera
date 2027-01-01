@@ -5,19 +5,6 @@
   color: #fff;
   background: #101113;
 }
-/* Let the same scene extend beneath the copy and preserve the subject in the sharp layer. */
-@media (min-width: 921px) {
-  .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-      linear-gradient(90deg, #101113dc 0%, #101113ed 33%, #101113 48%),
-      linear-gradient(0deg, #101113 0%, #10111300 26%),
-      var(--appliance-scene) center 52% / cover no-repeat;
-  }
-}
 .content { position: relative; }
 .crumbs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 16px; color: #bcbcc2; font-size: .79rem; }
 .crumbs a:hover { color: #fff; }

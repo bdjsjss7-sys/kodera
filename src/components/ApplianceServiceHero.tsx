@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ArrowDown, ChevronRight, ClipboardCheck, Home, MapPin, Phone, ShieldCheck, Wrench } from "lucide-react";
 import { phone } from "@/lib/catalog";
 import styles from "./appliance-service-hero.module.css";
@@ -21,7 +20,7 @@ type Props = {
 
 export function ApplianceServiceHero({ noun, description, note, image, mobileImage }: Props) {
   return (
-    <section className={styles.hero} aria-labelledby="appliance-service-title" style={{ "--appliance-scene": `url("${image}")` } as CSSProperties}>
+    <section className={styles.hero} aria-labelledby="appliance-service-title">
       <div className={`container ${styles.content}`}>
         <nav className={styles.crumbs} aria-label="Хлебные крошки">
           <Link href="/">Главная</Link>

@@ -14,7 +14,7 @@ const topics=[
   {id:"choice",title:"Выбор и ремонт",kinds:["Выбор техники","Выбор решения","Выбор ремонта"]},
 ] as const;
 const topicFor=(kind:string)=>topics.find(t=>(t.kinds as readonly string[]).includes(kind))?.id??"other";
-export function ArticleDirectory(){
+export function ArticleDirectory({ photos }: { photos: Record<string, string | undefined> }){
   const [category,setCategory]=useState("all");
   const [topic,setTopic]=useState("all");
   const [query,setQuery]=useState("");
@@ -40,7 +40,7 @@ export function ArticleDirectory(){
     {selected&&<p className="cd-journal-context"><Link href={"/grodno/"+selected[2]+"/"}>К странице услуги: {selected[1]} →</Link></p>}
     <p role="status">Найдено материалов: {list.length}</p>
     {(query||category!=="all"||topic!=="all")&&<button type="button" className="cd-journal-reset" onClick={()=>{setQuery("");setCategory("all");setTopic("all")}}>Сбросить фильтры</button>}
-    <div className="cd-article-grid">{list.map(a=><ArticleCard key={a.slug} article={a}/>)}</div>
+    <div className="cd-article-grid">{list.map(a=><ArticleCard key={a.slug} article={a} image={photos[a.slug]}/>)}</div>
     {!list.length&&<p>Попробуйте другой запрос, тему или категорию.</p>}
   </>;
 }

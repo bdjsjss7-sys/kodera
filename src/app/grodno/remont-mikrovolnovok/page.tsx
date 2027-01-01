@@ -66,7 +66,7 @@ export default function MicrowavePage() {
       <div className="container"><KitchenExpertGuide title="Как различить сбои нагрева, управления и дверцы СВЧ" scenarios={microwaveExpertScenarios} manuals={microwaveManuals} safetyText="Не вскрывайте СВЧ-печь: опасное напряжение может сохраняться после отключения. Если дверца повреждена или печь работает с открытой дверью, не используйте её."/></div>
       <section id="types" className="section container">
         <Heading title="Типы микроволновых печей">Способ установки, режимы нагрева и управление помогают уточнить, какой узел проверять.</Heading>
-        <div className="mw-cards mw-type-cards">{microwaveTypes.map(type=><article className="mw-card" key={type.id}>
+        <div className="mw-cards mw-type-cards">{microwaveTypes.map(type=><article className="mw-card" key={type.id} id={`types-${type.id}`}>
           <Image unoptimized src={`/microwaves/${type.id}.webp`} width={512} height={512} alt={type.title}/>
           <h3><Link href={microwaveTypePath(type.id)}>{type.title}</Link></h3><p>{type.description}</p>
         </article>)}</div>

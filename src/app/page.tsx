@@ -50,33 +50,6 @@ const descriptions: Record<(typeof applianceTypes)[number][0], string> = {
   "remont-vodonagrevateley": "Нагрев воды, протечки и индикация",
 };
 
-const serviceImages: Record<(typeof applianceTypes)[number][0], string> = {
-  "uslugi-santehnika": "/trades/uslugi-santehnika/0.webp",
-  "uslugi-elektrika": "/trades/uslugi-elektrika/1.webp",
-  "remont-kofemashin": "/coffee-hero-hq.webp",
-  "remont-stiralnyh-mashin": "/codera-washer-hero.webp",
-  "remont-posudomoechnyh-mashin": "/codera-dishwasher-hero.webp",
-  "remont-sushilnyh-mashin": "/codera-dryer-hero.webp",
-  "remont-duhovyh-shkafov": "/codera-oven-hero.webp",
-  "remont-varochnyh-paneley": "/codera-hob-hero.webp",
-  "remont-elektroplit": "/range/classic.webp",
-  "remont-gazovyh-plit": "/hob/gas.webp",
-  "remont-vytyazhek": "/range-hoods/hero.webp",
-  "remont-robotov-pylesosov": "/codera-robot-hero.webp",
-  "remont-pylesosov": "/codera-vacuum-hero.webp",
-  "remont-holodilnikov": "/refrigerators/hero.webp",
-  "remont-mikrovolnovok": "/microwaves/hero.webp",
-  "remont-parogeneratorov": "/new-services/remont-parogeneratorov.webp",
-  "remont-kondicionerov": "/new-services/remont-kondicionerov.webp",
-  "remont-vodonagrevateley": "/new-services/remont-vodonagrevateley.webp",
-};
-
-const serviceImagePositions: Partial<Record<(typeof applianceTypes)[number][0], string>> = {
-  "remont-parogeneratorov": "center 27%",
-  "remont-kondicionerov": "center 18%",
-  "remont-vodonagrevateley": "center 77%",
-};
-
 const previewServices = new Set<(typeof applianceTypes)[number][0]>(previewServiceSlugs);
 const visibleServices = new Set([...publishedServiceSlugs, ...previewServiceSlugs]);
 const serviceCards = applianceTypes.filter(([slug]) => visibleServices.has(slug)).sort(([a], [b]) => Number(b.startsWith("uslugi-")) - Number(a.startsWith("uslugi-")));
@@ -200,7 +173,7 @@ export default function Home() {
             {serviceCards.map(([slug, name]) => (
               <Link className={styles.service} key={slug} href={servicePath(slug)} prefetch={false}>
                 <div className={styles.servicePhoto}>
-                  <Image src={serviceImages[slug]} alt="" fill style={{ objectPosition: serviceImagePositions[slug] }} sizes="(max-width: 620px) 45vw, (max-width: 990px) 30vw, (max-width: 1500px) 23vw, 330px" />
+                  <Image src={`/home/services/${slug}.webp`} alt="" fill sizes="(max-width: 620px) 45vw, (max-width: 990px) 30vw, (max-width: 1500px) 23vw, 330px" />
                 </div>
                 <span className={styles.serviceLabel}>
                   <span>

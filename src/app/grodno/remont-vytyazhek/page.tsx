@@ -72,7 +72,7 @@ export default function RangeHoodPage() {
       </div></section>
       <div className="container"><KitchenExpertGuide title="Как различить автоматику, шум и остановку вытяжки" scenarios={hoodExpertScenarios} manuals="/instrukcii/kuhonnye-vytyazhki/"/></div><section id="types" className="section container">
         <Heading title="Типы кухонных вытяжек">Конструкция, монтаж, управление и режим вентиляции описывают разные свойства одной модели.</Heading>
-        <div className="rh-cards rh-type-cards">{rangeHoodTypes.map(type=><article className="rh-card" key={type.id}>
+        <div className="rh-cards rh-type-cards">{rangeHoodTypes.map(type=><article className="rh-card" key={type.id} id={`types-${type.id}`}>
           <Image unoptimized src={`/range-hoods/${type.id}.webp`} width={512} height={512} alt={type.title}/>
           <h3><Link href={rangeHoodTypePath(type.id)}>{type.title}</Link></h3><p>{type.description}</p>
         </article>)}</div>

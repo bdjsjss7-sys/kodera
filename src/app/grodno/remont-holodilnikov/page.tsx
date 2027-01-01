@@ -57,7 +57,7 @@ export default function RefrigeratorPage() {
       <div className="container"><KitchenExpertGuide title="Как различить похожие симптомы холодильника" scenarios={refrigeratorExpertScenarios} manuals={refrigeratorManuals} safetyText="Не повреждайте и не вскрывайте холодильный контур, не удаляйте лёд острыми предметами. При повреждении трубок избегайте источников возгорания, безопасно проветрите помещение и вызовите специалиста."/></div>
       <section id="types" className="section container">
         <Heading title="Холодильники и морозильная техника">Устройство камер, тип установки и система оттайки влияют на порядок проверки.</Heading>
-        <div className="fr-cards fr-type-cards">{refrigeratorTypes.map(type=><article className="fr-card" key={type.id}>
+        <div className="fr-cards fr-type-cards">{refrigeratorTypes.map(type=><article className="fr-card" key={type.id} id={`types-${type.id}`}>
           <Image unoptimized src={`/refrigerators/${type.id}.webp`} width={512} height={512} alt={type.title}/>
           <h3><Link href={refrigeratorTypePath(type.id)}>{type.title}</Link></h3><p>{type.description}</p>
         </article>)}</div>
