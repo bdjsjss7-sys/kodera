@@ -1,3 +1,4 @@
+import { ServiceArticlePhoto } from "@/components/ServiceArticlePhoto";
 import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {refrigeratorExpertScenarios} from "@/lib/expert-content/refrigerator-guide";
@@ -113,7 +114,7 @@ export default function RefrigeratorPage() {
       </div></section>
       <section id="articles" className="section fr-band fr-light fr-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="fr-cards">{[...journalCareB.filter(a=>a.category==="refrigerator"),...refrigeratorArticles].map(article=><article className="fr-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="fr-cards">{[...journalCareB.filter(a=>a.category==="refrigerator"),...refrigeratorArticles].map(article=><article className="fr-card" key={article.slug}><ServiceArticlePhoto slug={article.slug} /><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section fr-band fr-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>

@@ -1,3 +1,4 @@
+import { ServiceArticlePhoto } from "@/components/ServiceArticlePhoto";
 import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {microwaveExpertScenarios} from "@/lib/expert-content/microwave-guide";
@@ -126,7 +127,7 @@ export default function MicrowavePage() {
       </div></section>
       <section id="articles" className="section mw-band mw-light mw-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="mw-cards">{[...journalCareB.filter(a=>a.category==="microwave"),...microwaveArticles].map(article=><article className="mw-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="mw-cards">{[...journalCareB.filter(a=>a.category==="microwave"),...microwaveArticles].map(article=><article className="mw-card" key={article.slug}><ServiceArticlePhoto slug={article.slug} /><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section mw-band mw-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>

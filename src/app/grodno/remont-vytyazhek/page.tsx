@@ -1,3 +1,4 @@
+import { ServiceArticlePhoto } from "@/components/ServiceArticlePhoto";
 import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {hoodExpertScenarios} from "@/lib/expert-content/hood-guide";
@@ -132,7 +133,7 @@ export default function RangeHoodPage() {
       </div></section>
       <section id="articles" className="section rh-band rh-light rh-paired-end"><div className="container">
         <Heading title="Полезные материалы"/>
-        <div className="rh-cards">{[...journalCareB.filter(a=>a.category==="rangeHood"),...rangeHoodArticles].map(article=><article className="rh-card" key={article.slug}><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
+        <div className="rh-cards">{[...journalCareB.filter(a=>a.category==="rangeHood"),...rangeHoodArticles].map(article=><article className="rh-card" key={article.slug}><ServiceArticlePhoto slug={article.slug} /><h3><Link href={articlePath(article)}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="faq" className="section faq-section rh-band rh-dark"><div className="container faq-grid">
         <Heading title="Часто задаваемые вопросы"/>

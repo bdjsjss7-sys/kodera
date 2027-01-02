@@ -45,6 +45,9 @@ try{
 // Stage 3: confirm rendered expert content, article links and retained diagnostic addresses.
  const robotService="/grodno/remont-robotov-pylesosov/", vacuumService="/grodno/remont-pylesosov/";
  const robotHtml=await get(robotService), vacuumHtml=await get(vacuumService);
+ const illustratedRobotCards=new Set(Array.from(robotHtml.matchAll(/%2Frobot-service-cards%2F([a-z]+)\.webp/g),match=>match[1]));
+ assert.deepEqual([...illustratedRobotCards].sort(),["battery","brushes","diagnosis","filter","intake","sensors","software","tanks","testing"]);
+
  for(const [html,count,prefix] of [[robotHtml,8,"robot"],[vacuumHtml,6,"vacuum"]]){
   assert.match(html,/id="expert-guide"/);assert.match(html,/Что сообщить мастеру/);
   const marker=new RegExp('id="'+prefix+'-(map|dock|power|air|empty|mop|tray|dry|pulse|runtime|brush|dust|tank|wet)"','g');

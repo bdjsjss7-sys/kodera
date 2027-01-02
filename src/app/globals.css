@@ -55,7 +55,7 @@ body{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
 .coffee-page .feature-photo .photo-message{background:#120e0a77;padding:10px 15px;border-radius:12px;backdrop-filter:blur(5px)}
 .coffee-page .steps-grid{gap:15px}
 .coffee-page .step-card{box-shadow:0 5px 25px #0f0f0f06}
-.coffee-page .final-banner{background:radial-gradient(ellipse at 87% 35%,#482b1a,#1c130e 52%,#110b08);border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
+.coffee-page .final-banner{background:linear-gradient(90deg,#110b08 12%,#110b08ed 47%,#110b087a 75%,#110b085e),url("/service-editorial/coffee-check-banner.webp") center/cover no-repeat;border:1px solid #4a2915;box-shadow:0 14px 45px #1515151c}
 .coffee-page .final-banner h2{font-size:32px}
 .coffee-page .final-art{min-width:75px}
 @media(max-width:1200px){.coffee-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.coffee-page .hero-contact{grid-column:1/-1;max-width:500px;margin:6px 0 0}.coffee-page .hero-visual{margin:0}.coffee-page .top-inner nav{display:none}}
