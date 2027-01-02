@@ -1,3 +1,4 @@
+import { ServiceGuidePhoto } from "./ServiceGuidePhoto";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
@@ -34,7 +35,7 @@ export function ArticleCard({ article, image }: ArticleCardProps) {
   );
 }
 
-export function ArticleCards({ category }: { category?: ArticleCategory }) {
+export function ArticleCards({ category, showCover = false }: { category?: ArticleCategory; showCover?: boolean }) {
   const list = category
     ? articles.filter(article => article.category === category)
     : articles.filter((_, index) => index % 3 === 0);
@@ -50,6 +51,7 @@ export function ArticleCards({ category }: { category?: ArticleCategory }) {
           </div>
           <Link className="cd-article-all" href="/poleznoe/">Все материалы <ArrowUpRight size={18} aria-hidden /></Link>
         </div>
+        {showCover && category && <ServiceGuidePhoto category={category} />}
         <div className="cd-article-grid">
           {list.map(article => <ArticleCard key={article.slug} article={article} />)}
         </div>

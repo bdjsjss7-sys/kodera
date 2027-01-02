@@ -1,3 +1,4 @@
+import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {hoodExpertScenarios} from "@/lib/expert-content/hood-guide";
 import Image from "next/image";
@@ -145,6 +146,7 @@ export default function RangeHoodPage() {
           <li><Link href="/grodno/remont-kofemashin/">Ремонт кофемашин</Link></li>
         </ul>
       </section>
+      <section className="container"><h2>Полезно знать</h2><ServiceGuidePhoto category="rangeHood" /></section>
       <section id="contact" className="section rh-band rh-dark final-section"><div className="container"><div className="final-banner rh-contact-banner">
         <div className="final-art"><Fan size={60} aria-hidden="true"/></div>
         <div><h2>Нужен ремонт кухонной вытяжки в Гродно?</h2><p>Назовите модель и опишите симптом, чтобы уточнить возможность выезда.</p></div>

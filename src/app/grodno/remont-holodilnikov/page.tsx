@@ -1,3 +1,4 @@
+import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {refrigeratorExpertScenarios} from "@/lib/expert-content/refrigerator-guide";
 import Image from "next/image";
@@ -126,6 +127,7 @@ export default function RefrigeratorPage() {
           <li><Link href="/grodno/remont-kofemashin/">Ремонт кофемашин</Link></li>
         </ul>
       </section>
+      <section className="container"><h2>Полезно знать</h2><ServiceGuidePhoto category="refrigerator" /></section>
       <section id="contact" className="section fr-band fr-dark final-section"><div className="container"><div className="final-banner fr-contact-banner">
         <div className="final-art"><Refrigerator size={60} aria-hidden="true"/></div>
         <div><h2>Нужен ремонт холодильника в Гродно?</h2><p>Назовите модель и опишите симптом, чтобы уточнить возможность выезда.</p></div>

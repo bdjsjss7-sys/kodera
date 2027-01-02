@@ -1,3 +1,4 @@
+import { ServiceGuidePhoto } from "@/components/ServiceGuidePhoto";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
 import {microwaveExpertScenarios} from "@/lib/expert-content/microwave-guide";
 import Image from "next/image";
@@ -139,6 +140,7 @@ export default function MicrowavePage() {
           <li><Link href="/grodno/remont-kofemashin/">Ремонт кофемашин</Link></li>
         </ul>
       </section>
+      <section className="container"><h2>Полезно знать</h2><ServiceGuidePhoto category="microwave" /></section>
       <section id="contact" className="section mw-band mw-dark final-section"><div className="container"><div className="final-banner mw-contact-banner">
         <div className="final-art"><Microwave size={60} aria-hidden="true"/></div>
         <div><h2>Нужен ремонт микроволновой печи в Гродно?</h2><p>Назовите модель и опишите симптом, чтобы уточнить возможность выезда.</p></div>

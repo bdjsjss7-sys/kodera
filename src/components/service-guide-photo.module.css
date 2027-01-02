@@ -1,0 +1,3 @@
+.photo { position: relative; width: min(100%, 640px); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; margin: 0 0 1.5rem; background: #e8e4df; }
+.photo img { object-fit: cover; }
+.photo[data-category="vacuum"] img { object-position: center 82%; }

@@ -1,0 +1,4 @@
+.figure { margin: 0 0 1.25rem; }
+.image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #e8e4df; }
+.image img { object-fit: cover; }
+.figure figcaption { margin-top: .5rem; color: #59524c; font-size: .85rem; }
