@@ -4,7 +4,7 @@ import Link from "next/link";
 import {Search} from "lucide-react";
 import {matchesSearch} from "@/lib/interactive-search";
 import {articles,articleCategories} from "@/lib/articles";
-import {ArticleCard} from "./ArticleCards";
+import {ArticleCard} from "./ArticleCard";
 
 const topics=[
   {id:"care",title:"Уход и обслуживание",kinds:["Обслуживание"]},

@@ -1,0 +1,13 @@
+.card .photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin-bottom: 15px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e4df;
+}
+
+.photo img {
+  object-fit: cover;
+}

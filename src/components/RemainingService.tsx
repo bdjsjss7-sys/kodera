@@ -1,6 +1,6 @@
+import { ServiceArticlePhoto } from "@/components/ServiceArticlePhoto";
 import { ServiceGuidePhoto } from "./ServiceGuidePhoto";
-import {journalCareB} from "@/lib/expert-content/journal-care-b";
-import {articlePath,categoryInfo} from "@/lib/articles";
+import {articlePath,articles,categoryInfo} from "@/lib/articles";
 import {waterExpertScenarios} from "@/lib/expert-content/water-guide";
 import {airExpertScenarios} from "@/lib/expert-content/air-guide";
 import {KitchenExpertGuide} from "@/components/KitchenExpertGuide";
@@ -169,7 +169,7 @@ function ServiceEditorial({ section, art, image }: VisualContext & { image: numb
       </div>
     </div>
     <ServiceGuidePhoto category={section.slug === "remont-parogeneratorov" ? "steam" : section.slug === "remont-kondicionerov" ? "air" : "water"} />
-    <div className={styles.editorialArticles}>{journalCareB.filter(a=>servicePath(section.slug)==="/grodno/"+categoryInfo(a.category)[2]+"/").map(a=><article key={a.slug}><h3><Link href={articlePath(a)}>{a.title}</Link></h3><p>{a.description}</p><Link href={articlePath(a)}>Читать материал →</Link></article>)}{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+    <div className={styles.editorialArticles}>{articles.filter(a=>servicePath(section.slug)==="/grodno/"+categoryInfo(a.category)[2]+"/").map(a=><article key={a.slug}><ServiceArticlePhoto slug={a.slug} /><h3><Link href={articlePath(a)}>{a.title}</Link></h3><p>{a.description}</p><Link href={articlePath(a)}>Читать материал →</Link></article>)}{section.articles.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
   </div></section>;
 }
 

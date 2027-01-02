@@ -1,0 +1,40 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(16px, 3vw, 36px);
+  align-items: center;
+  margin-block: 24px;
+}
+
+.layout h2 {
+  margin-top: 0;
+}
+
+.photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ded8d0;
+  border-radius: 12px;
+  background: #faf8f5;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  padding: 10px 14px;
+  color: #5c5147;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
